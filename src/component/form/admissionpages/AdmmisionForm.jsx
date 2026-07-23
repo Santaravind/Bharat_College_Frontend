@@ -19,6 +19,7 @@ const AdmissionForm = () => {
     fatherName: "",
     motherName: "",
     age: "",
+    gender:"",
     castCategory: "",
     aadharNumber: "",
 
@@ -217,6 +218,7 @@ useEffect(() => {
       if (!formData.fatherName) newErrors.fatherName = "Father's name is required";
       if (!formData.motherName) newErrors.motherName = "Mother's name is required";
       if (!formData.castCategory) newErrors.castCategory = 'Cast category is required';
+       if (!formData.gender) newErrors.gender = 'Gender is required';
       if (!formData.aadharNumber) {
         newErrors.aadharNumber = 'Aadhar number is required';
       } else if (formData.aadharNumber.length !== 12) {

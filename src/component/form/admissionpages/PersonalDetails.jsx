@@ -134,6 +134,27 @@ const PersonalDetails = ({ formData, errors, onChange, uploadingPhoto }) => {
             className="w-full px-3 py-2 border border-gray-300 rounded-md bg-gray-100"
           />
         </div>
+       <div>
+              <label className="block text-sm font-medium text-gray-700 mb-2">
+                Gender *
+              </label>
+              <select
+                name="gender"
+                value={formData.gender}
+                onChange={onChange}
+                className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 ${
+                  errors.gender ? 'border-red-500' : 'border-gray-300'
+                }`}
+              >
+                <option value="">Select Gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+              {errors.gender && (
+                <p className="text-red-500 text-sm mt-1">{errors.gender}</p>
+              )}
+            </div>
 
         <div>
           <label className="block text-sm font-medium text-gray-700 mb-2">

@@ -56,7 +56,7 @@
 // const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby34M4zPdL0qncjHMdJHK0ytXcFJimlwenorUf-77QLv_CQmP5xPBRhe069zTaRxzBqAQ/exec';
 // const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzdqJF32oAtiVOAX_7JQ49n944yd-lsyrVE5nx6_OqT3eKOujrTyPF-CxLQMqI_DUVw9A/exec';
 
-const SCRIPT_URL='https://script.google.com/macros/s/AKfycbyFFCaOkko2eBsd2l1tvLAR0Qie1ZFKqePJejHdquY0dnJUHLl05tQA6IPTuTDgZCSpSw/exec'
+const SCRIPT_URL='https://script.google.com/macros/s/AKfycbz3q0Gc1n2jtle6n5qmPMZaGsn4pUmXADm5GeQEGoJrqwbaj1jdTmmfDDCk-hWQxse9Iw/exec'
 // Helper function to handle fetch with retry logic
 const fetchWithRetry = async (url, options = {}, retries = 3, delay = 2000) => {
   try {
