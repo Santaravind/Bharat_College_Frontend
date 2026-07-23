@@ -904,6 +904,7 @@ const transformBackendData = (backendData) => {
     fatherName: backendData["Father's Name "] || backendData.fatherName || '',
     motherName: backendData["Mother's Name"] || backendData.motherName ||'',
     age: backendData['Age '] || backendData.age || '',
+    gender:backendData['Gender']||backendData.gender||' ',
     castCategory: backendData['Cast Category'] || backendData.castCategory || '',
     aadharNumber: backendData['Aadhar Number '] || backendData.aadharNumber || '',
     
@@ -917,7 +918,7 @@ const transformBackendData = (backendData) => {
     state: backendData['State '] || backendData.state || '',
     pinCode: backendData['PIN Code'] || backendData.pinCode || '',
     permanentAddress: backendData[' Permanent Address '] || backendData.permanentAddress || '',
-    
+  
     // Course Details
     courseProgram: backendData['Course Program'] || backendData.courseProgram || '',
     
@@ -952,7 +953,7 @@ const transformBackendData = (backendData) => {
     },
     
     // Default values
-    gender: 'Male' // Default gender since it's not in your data
+    // gender: 'Male' // Default gender since it's not in your data
   };
 };
   const handlePrint = () => {
