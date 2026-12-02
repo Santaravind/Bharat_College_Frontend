@@ -1147,6 +1147,8 @@ import { googleserv } from "./googleserver/Googleserv.js";
 import toast from "react-hot-toast";
 import { IoLocationSharp } from "react-icons/io5";
 import logo from '../assets/logo2.png'
+import certLogo from '../assets/logonobg.png'
+import msme from '../assets/msme.png'
 import ISO from '../assets/ISO.png'
 import VRQR from '../assets/VRQR.png'
 import Result from '../assets/resultStamp.png'
@@ -2645,772 +2647,614 @@ const Certificate = () => {
 
 // Replace the existing printContent variable inside handlePrint() with this:
 
+const escapeHtml = (val) =>
+  String(val ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+
+const studentName = escapeHtml((result?.studentName || "CANDIDATE NAME").toUpperCase());
+const enrollmentNo = escapeHtml(result?.enrollmentNo || "N/A");
+const courseName = escapeHtml((result?.courseName || "CERTIFICATE IN FIRE ENGINEERING & SAFETY MANAGEMENT").toUpperCase());
+const session = escapeHtml(result?.session || "N/A");
+const certificateDate = escapeHtml(result?.certificateDate || "");
+const rawGrade = String(result?.grade || "FIRST").trim().toUpperCase();
+const divisionPhrase = /DIVISION|DISTINCTION/i.test(rawGrade)
+  ? `<strong>${escapeHtml(rawGrade)}</strong>`
+  : `<strong>${escapeHtml(rawGrade)}</strong> division`;
+
+const borderPatternSvg = encodeURIComponent(
+  `<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'>
+    <rect width='24' height='24' fill='#efe4c8'/>
+    <path d='M0 12 L12 0 L24 12 L12 24 Z' fill='none' stroke='#c8ae74' stroke-width='0.9' opacity='0.65'/>
+    <circle cx='12' cy='12' r='3.2' fill='none' stroke='#b39149' stroke-width='0.8' opacity='0.55'/>
+    <circle cx='0' cy='0' r='2' fill='none' stroke='#c8ae74' stroke-width='0.7' opacity='0.45'/>
+    <circle cx='24' cy='0' r='2' fill='none' stroke='#c8ae74' stroke-width='0.7' opacity='0.45'/>
+    <circle cx='0' cy='24' r='2' fill='none' stroke='#c8ae74' stroke-width='0.7' opacity='0.45'/>
+    <circle cx='24' cy='24' r='2' fill='none' stroke='#c8ae74' stroke-width='0.7' opacity='0.45'/>
+  </svg>`,
+);
+
 const printContent = `<!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Certificate - ${result?.studentName || 'Student'}</title>
-    <meta charset="UTF-8">
-    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Montserrat:wght@400;600&family=Crimson+Text:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
-    <style>
-        @page {
-            size: A4 portrait;
-            margin: 0;
-        }
+<meta charset="UTF-8">
+<title>Certificate - ${studentName}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #fcf8ee;
+    --paper-deep: #f4ead2;
+    --maroon: #5c1616;
+    --navy: #162b4d;
+    --ink: #1b2028;
+    --muted: #4c5563;
+    --gold: #b4862c;
+    --gold-bright: #dfb75c;
+  }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+  @page {
+    size: A4 landscape;
+    margin: 0;
+  }
 
-        body {
-            font-family: 'Poppins', sans-serif;
-            background: #888;
-            width: 210mm;
-            height: 297mm;
-            -webkit-print-color-adjust: exact;
-            print-color-adjust: exact;
-        }
+  *, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 
-        .cert-wrap {
-            width: 210mm;
-            height: 297mm;
-            background: #fff;
-            position: relative;
-            overflow: hidden;
-            border: 14px solid #e87c1e;
-        }
+  body {
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    background: #2b303a;
+    color: var(--ink);
+    display: flex;
+    justify-content: center;
+    padding: 14px 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
 
-        /* Thin inner border */
-        .cert-wrap::before {
-            content: '';
-            position: absolute;
-            inset: 6px;
-            border: 1.5px solid #c8922a;
-            pointer-events: none;
-            z-index: 2;
-        }
+  .page {
+    width: 297mm;
+    height: 210mm;
+    background: #ffffff;
+    padding: 7mm;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+  }
 
-        /* Watermark text fill */
-        /* Main wrapper for all watermark elements */
-    .watermark-container {
-        position: absolute;
-        inset: 0;
-        z-index: 0; /* Keeps it behind all certificate content */
-        pointer-events: none;
-        overflow: hidden;
+  .outer-mat {
+    width: 100%;
+    height: 100%;
+    padding: 4.5mm;
+    background-image: url("data:image/svg+xml,${borderPatternSvg}");
+    background-repeat: repeat;
+    border: 2px solid var(--gold);
+    box-shadow: inset 0 0 0 1px rgba(92, 22, 22, 0.25);
+  }
+
+  .frame {
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 48%, #fffdf7 0%, var(--paper) 76%, #f5ecda 100%);
+    border: 2.25px solid var(--navy);
+    outline: 1.5px solid var(--gold);
+    outline-offset: -6px;
+    padding: 8mm 12mm 7mm;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .frame::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 0.75px solid rgba(180, 134, 44, 0.45);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .frame > *:not(.watermark):not(.corner) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .corner {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-color: var(--maroon);
+    border-style: solid;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .corner.tl { top: 6px; left: 6px; border-width: 2.5px 0 0 2.5px; }
+  .corner.tr { top: 6px; right: 6px; border-width: 2.5px 2.5px 0 0; }
+  .corner.bl { bottom: 6px; left: 6px; border-width: 0 0 2.5px 2.5px; }
+  .corner.br { bottom: 6px; right: 6px; border-width: 0 2.5px 2.5px 0; }
+
+  .watermark {
+    position: absolute;
+    top: 53%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 370px;
+    height: 370px;
+    object-fit: contain;
+    opacity: 0.055;
+    filter: sepia(0.35) saturate(0.7);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ───── HEADER ───── */
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1.75px solid var(--gold);
+    position: relative;
+  }
+  .header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 1px;
+    background: rgba(22, 43, 77, 0.35);
+  }
+
+  .emblem-wrap {
+    width: 96px;
+    height: 96px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .emblem-wrap img {
+    width: 94px;
+    height: 94px;
+    object-fit: contain;
+  }
+
+  .title {
+    flex: 1;
+    text-align: center;
+    padding-right: 54px;
+  }
+  .title h1 {
+    font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--maroon);
+    line-height: 1.12;
+    letter-spacing: 1px;
+  }
+  .title h2 {
+    font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.18;
+    letter-spacing: 0.75px;
+    margin-top: 3px;
+  }
+  .title .accred {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-top: 5px;
+    line-height: 1.42;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+  }
+
+  /* ───── HERO ROW: QR | CERTIFICATE + CANDIDATE | PHOTO ───── */
+  .hero-row {
+    display: grid;
+    grid-template-columns: 205px 1fr 205px;
+    align-items: start;
+    gap: 14px;
+    margin-top: 20px;
+  }
+
+  .qr-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding-left: 4px;
+  }
+  .qr-frame {
+    position: relative;
+    padding: 7px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.78);
+  }
+  .qr-frame::before,
+  .qr-frame::after {
+    content: "";
+    position: absolute;
+    width: 13px;
+    height: 13px;
+    border-color: var(--navy);
+    border-style: solid;
+    pointer-events: none;
+  }
+  .qr-frame::before { top: 0; left: 0; border-width: 2px 0 0 2px; }
+  .qr-frame::after { top: 0; right: 0; border-width: 2px 2px 0 0; }
+  .qr-corners-bottom {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .qr-corners-bottom::before,
+  .qr-corners-bottom::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    width: 13px;
+    height: 13px;
+    border-color: var(--navy);
+    border-style: solid;
+  }
+  .qr-corners-bottom::before { left: 0; border-width: 0 0 2px 2px; }
+  .qr-corners-bottom::after { right: 0; border-width: 0 2px 2px 0; }
+  .qr-frame img {
+    width: 94px;
+    height: 94px;
+    object-fit: contain;
+  }
+  .enroll-tag {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+  .enroll-tag b {
+    color: var(--navy);
+    font-weight: 800;
+  }
+
+  .center-hero {
+    text-align: center;
+    padding-top: 2px;
+  }
+  .cert-word {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: 4.5px;
+    line-height: 1.05;
+  }
+  .cert-rule {
+    width: 260px;
+    height: 2px;
+    margin: 7px auto 12px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .cert-intro {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .candidate-name {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 27px;
+    font-weight: 800;
+    color: var(--maroon);
+    letter-spacing: 1.2px;
+    display: inline-block;
+    padding: 3px 26px 5px;
+    border-bottom: 1.75px solid var(--gold);
+  }
+
+  .photo-col {
+    display: flex;
+    justify-content: flex-end;
+    padding-right: 4px;
+  }
+  .photo-wrap {
+    padding: 3.5px;
+    border: 1.75px solid var(--navy);
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(22, 43, 77, 0.14);
+  }
+  .photo-box {
+    width: 106px;
+    height: 126px;
+    border: 1px solid var(--gold);
+    background: #f9f6ee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.7px;
+    overflow: hidden;
+  }
+  .photo-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* ───── BODY PROSE ───── */
+  .cert-body {
+    text-align: center;
+    margin: 20px auto 0;
+    max-width: 95%;
+    line-height: 1.65;
+  }
+  .prose-line {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 21.5px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 3px;
+  }
+  .course-banner {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 19.5px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: 0.85px;
+    margin: 9px auto;
+    padding: 7px 26px;
+    display: inline-block;
+    background: linear-gradient(90deg, rgba(244,234,210,0.15), rgba(244,234,210,0.9), rgba(244,234,210,0.15));
+    border-top: 1.25px solid rgba(180, 134, 44, 0.65);
+    border-bottom: 1.25px solid rgba(180, 134, 44, 0.65);
+  }
+  .prose-line strong {
+    font-family: 'Inter', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--maroon);
+    letter-spacing: 0.45px;
+  }
+
+  .spacer {
+    flex: 1;
+    min-height: 8px;
+  }
+
+  /* ───── FOOTER ───── */
+  .footer {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: end;
+    gap: 18px;
+    padding-top: 8px;
+  }
+
+  .sig-col {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+  }
+  .sig-col.right {
+    justify-content: flex-end;
+  }
+
+  .sig-unit {
+    position: relative;
+    text-align: center;
+    width: 190px;
+  }
+  .sig-space {
+    height: 46px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    position: relative;
+  }
+  .sig-img {
+    max-height: 44px;
+    max-width: 140px;
+    object-fit: contain;
+  }
+  .sig-line {
+    border-top: 1.5px solid var(--navy);
+    margin-top: 3px;
+    padding-top: 4px;
+  }
+  .sig-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: 0.5px;
+  }
+
+  .center-badges {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding-bottom: 2px;
+  }
+  .badge-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+  }
+  .badge-row img {
+    height: 44px;
+    width: auto;
+    max-width: 92px;
+    object-fit: contain;
+  }
+  .issue-date {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    letter-spacing: 0.35px;
+  }
+
+  @media print {
+    body {
+      background: none;
+      padding: 0;
     }
-
-    /* Repeated Text Styling */
-    .watermark-text-layer {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        padding: 10px;
-        opacity: 0.07; /* Overall subtleness for the text layer */
+    .page {
+      margin: 0;
+      box-shadow: none;
     }
-
-    .watermark-text-layer span {
-        font-family: 'Poppins', sans-serif;
-        font-size: 11px;
-        font-weight: 700;
-        color: rgba(0, 0, 0, 0.03); /* Extremely faint */
-        margin: 8px 12px;
-        transform: rotate(-25deg); /* Professional slanted look */
-    }
-
-    /* Central Logo Styling */
-    .watermark-logo-center {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%); /* Perfect centering */
-        width: 130mm; /* Large size for A4 */
-        display: flex;
-        justify-content: center;
-        align-items: center;
-    }
-
-    .watermark-logo-center img {
-        width: 100%;
-        height: auto;
-        /* Adjusted for "barely there" look (range 0.05 to 0.08 is best) */
-        opacity: 0.08; 
-        /* Greyscale ensures it doesn't clash with colored text */
-        filter: grayscale(100%); 
-    }
-
-        /* Corner ornaments using CSS */
-        .corner {
-            position: absolute;
-            margin-top:10px;
-            width: 55px;
-            height: 55px;
-            z-index: 3;
-        }
-        .corner svg { width: 100%; height: 100%; }
-        .corner-tl { top: 14px; left: 14px; }
-        .corner-tr { top: 14px; right: 14px; transform: scaleX(-1); }
-        .corner-bl { bottom: 14px; left: 14px; transform: scaleY(-1); }
-        .corner-br { bottom: 14px; right: 14px; transform: scale(-1); }
-
-        /* Main content */
-        .content {
-            position: relative;
-            z-index: 10;
-            padding: 18px 28px 12px 28px;
-        }
-
-        /* Top row: reg no and date */
-        .top-meta {
-            display: flex;
-            justify-content: space-between;
-            font-size: 10pt;
-            font-weight: 400;
-            color: #1a1a1a;
-            margin-top:50px;
-            margin-bottom: 10px;
-            font-family: 'Poppins', sans-serif;
-        }
-
-        /* Header 
-     .header {
-        display: flex;
-        /* Ensures vertical centering */
-        align-items: center; 
-        /* Ensures the logo and text stay within the A4 width */
-        width: 100%;
-        max-width: 190mm; 
-        
-        margin: 20px auto;
-        gap: 20px;
-        /* Important for print: ensures flex isn't broken by overflow */
-        box-sizing: border-box;
-    }
-
-    .header-logo {
-        /* Specific dimensions ensure it shows up */
-        width: 120px; 
-        height: 120px;
-        min-width: 110px; /* Prevents flex-shrink from squishing the logo */
-        object-fit: contain;
-        filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.1));
-    }
-
-    .header-text {
-        text-align: center;
-        margin-top:20px;
-        /* Takes up the remaining space */
-        flex: 1; 
-    }
-
-    .eng-title {
-        font-family: 'Cinzel', serif;
-        font-size: 20pt; /* Slightly reduced for better fit */
-        font-weight: 700;
-        color: #1a3a6b;
-        text-transform: uppercase;
-        margin: 0;
-        letter-spacing: 1px;
-    }
-
-    .dept-title {
-        font-family: 'Crimson Text', serif;
-        font-size: 14pt;
-        font-weight: 600;
-        font-style: italic;
-        color: #d35400;
-        margin: 2px 0;
-    }
-
-    .divider {
-        height: 1.5px;
-        background: linear-gradient(to right, transparent, #1a3a6b, transparent);
-        margin: 8px auto;
-        width: 90%;
-    }
-
-    .sub-title {
-        font-family: 'Montserrat', sans-serif;
-        font-size: 7.5pt;
-        color: #030E3A;
-        line-height: 1.4;
-        text-transform: uppercase;
-    }
-    
-    /* Ensure paragraphs inside sub-title don't have huge margins */
-    .sub-title p {
-        margin: 2px 0;
-    }
-        .header {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 25px;
-        margin-top: 20px;
-        margin-bottom: 15px;
-        padding: 0 20px;
-    }
-
-    .header-logo {
-        width: 120px;
-        height: 120px;
-        object-fit: contain;
-        flex-shrink: 0;
-        /* Adds a subtle professional shadow to the logo 
-        filter: drop-shadow(0px 2px 4px rgba(0,0,0,0.1));*/
-    }
-
-    .header-text {
-        text-align: center;
-        flex-grow: 1;
-    }
-
-    .eng-title {
-        font-family: 'Cinzel', serif; /* Classic, prestigious font for institutions */
-        font-size: 22pt;
-        font-weight: 700;
-        color: #1a3a6b;
-        text-transform: uppercase;
-        margin: 0;
-        letter-spacing: 1px;
-        line-height: 1.1;
-    }
-
-    .dept-title {
-        font-family: 'Crimson Text', serif;
-        font-size: 15pt;
-        font-weight: 600;
-        font-style: italic;
-        color: #d35400; /* Subtle contrast color (Deep Orange/Gold) */
-        margin: 5px 0;
-    }
-
-    .divider {
-        height: 2px;
-        background: linear-gradient(to right, transparent, #1a3a6b, transparent);
-        margin: 8px auto;
-        width: 80%;
-    }
-
-    .sub-title {
-        font-family: 'Montserrat', sans-serif;
-        font-size: 8pt;
-        color: #030E3A;
-        line-height: 1.6;
-        margin-top: 5px;
-        text-transform: uppercase;
-        letter-spacing: 0.3px;
-    }
-
-    .sub-title strong {
-        color: #000;
-        font-weight: 600;
-    }
-
-        /* CERTIFICATE big word */
-        .cert-title-box {
-            text-align: center;
-            margin: 10px 0 8px 0;
-        }
-        .cert-title-word {
-            font-family: 'Crimson Text', serif;
-            font-size: 46pt;
-            font-weight: 700;
-            letter-spacing: 4px;
-            color: #b5610a;
-            line-height: 1.1;
-        }
-
-        /* Photo + QR row */
-        .media-row {
-            display: flex;
-           
-            justify-content: space-between;
-            align-items: flex-start;
-            
-            margin: 12px 10px 8px 10px;
-        }
-        .qr-box {
-            width: 120px;
-            height: 120px;
-            flex-shrink: 0;
-        }
-        .qr-box img {
-            width: 100%;
-            height: 100%;
-            object-fit: contain;
-        }
-        .photo-box {
-            width: 90px;
-            height: 105px;
-            border: 2px solid #444;
-            overflow: hidden;
-            position: relative;
-            flex-shrink: 0;
-            background: #eee;
-        }
-        .photo-box img.student-photo {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-        .photo-box img.seal-stamp {
-            position: absolute;
-            bottom: -6px;
-            right: -6px;
-            width: 40px;
-            opacity: 0.55;
-        }
-        .no-photo-text {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 7pt;
-            color: #888;
-            text-align: center;
-            padding: 4px;
-        }
-.media-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: center; /* Changed to center for better title alignment */
-        margin: 20px 40px;
-        position: relative;
-    }
-
-    /* QR Section */
-    .qr-container {
-        text-align: center;
-        flex: 1;
-        display: flex;
-        gap:10px;
-        flex-direction: column;
-        align-items: flex-start;
-    }
-    .qr-box {
-        width: 85px;
-        height: 85px;
-        padding: 5px;
-       
-        background: #fff;
-    }
-   
-
-    /* Title Section */
-    .title-container {
-        flex: 2;
-        text-align: center;
-    }
-    .cert-title-word {
-        font-family: 'Cinzel', serif; /* Matching the college header */
-        font-size: 42pt;
-        font-weight: 700;
-        letter-spacing: 6px;
-        color: #1a3a6b; /* Matching College Blue */
-        line-height: 1;
-        margin: 0;
-    }
-    .title-underline {
-        height: 3px;
-        width: 60%;
-        background: linear-gradient(to right, transparent, #b5610a, transparent);
-        margin: 10px auto 0;
-    }
-
-    /* Photo Section */
-    .photo-container {
-        flex: 1;
-        display: flex;
-        justify-content: flex-end;
-    }
-    .photo-box {
-        width: 100px;
-        height: 125px;
-        border: 3px double #b5610a; /* Double border for diploma look */
-        overflow: hidden;
-        position: relative;
-        background: #f9f9f9;
-        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-    }
-    .student-photo {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-    }
-
-    
-
-    .no-photo-text {
-        font-family: 'Montserrat', sans-serif;
-        font-size: 7pt;
-        color: #999;
-        text-align: center;
-        height: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-    }
-
-        /* Body text - certificate content */
-      .cert-body {
-        font-family: 'Crimson Text', serif;
-        font-size: 15pt; /* Reduced slightly to fit more lines */
-        line-height: 1.9;
-        text-align: center;
-        padding: 0 40px;
-        color: #111;
-        margin-top: 24px;
-    }
-
-    .cert-row {
-        margin-bottom: 5px;
-    }
-
-    .cert-body .dotted {
-        display: inline-block;
-        border-bottom: 1.5px dotted #333;
-        padding: 0 8px;
-        font-weight: 700;
-        text-transform: uppercase;
-        font-size: 13pt;
-        min-width: 110px;
-        vertical-align: baseline;
-        color: #000;
-    }
-
-    .cert-body .dotted-wide { min-width: 280px; }
-
-    /* Score Summary Box */
-    .division-section {
-        margin-top: 15px;
-        padding: 0 50px;
-        text-align: center;
-    }
-
-    .score-summary {
-        display: flex;
-        justify-content: center;
-        gap: 30px;
-        background: rgba(26, 58, 107, 0.05); /* Very light blue tint */
-        border: 1px solid #ddd;
-        padding: 10px;
-        border-radius: 5px;
-        margin-bottom: 10px;
-        font-family: 'Montserrat', sans-serif;
-        font-size: 11pt;
-    }
-
-    .score-item strong {
-        color: #1a3a6b;
-        font-size: 12pt;
-    }
-
-    .grade-text {
-        font-family: 'Crimson Text', serif;
-        font-size: 14pt;
-        line-height: 1.5;
-    }
-
-    .grade-text .dotted-sm {
-        display: inline-block;
-        border-bottom: 1.5px dotted #333;
-        padding: 0 10px;
-        font-weight: 700;
-        min-width: 80px;
-    }
-
-    /* Grade key adjustment for A4 bottom */
-    .grade-key {
-        font-family: 'Montserrat', sans-serif;
-        font-size: 7pt;
-        line-height: 1.6;
-        color: #444;
-        position: absolute;
-        bottom: 45mm; /* Adjusted for A4 printing */
-        left: 20mm;
-        text-align: left;
-    }
-
-        /* Footer signatures */
-        .footer {
-            position: absolute;
-            bottom: 20px;
-            left: 0;
-            right: 0;
-            display: flex;
-            justify-content: space-around;
-            align-items: flex-end;
-            margin-bottom:40px;
-            padding: 0 20px;
-            z-index: 10;
-        }
-        .sig-block {
-            text-align: center;
-            width: 130px;
-        }
-        .sig-img {
-            height: 38px;
-            margin-bottom: -2px;
-            opacity: 0.85;
-        }
-        .sig-line {
-            border-top: 1.5px solid #222;
-            padding-top: 4px;
-            margin-top: 2px;
-        }
-        .sig-hindi {
-            font-family: 'Poppins', sans-serif;
-            font-size: 9pt;
-            font-weight: 600;
-            color: #111;
-            line-height: 1.4;
-        }
-        .sig-eng {
-            font-family: 'Poppins', sans-serif;
-            font-size: 8.5pt;
-            font-weight: 700;
-            color: #1a3a6b;
-            text-transform: uppercase;
-            letter-spacing: 0.2px;
-        }
-        .center-seal {
-            text-align: center;
-        }
-        .center-seal img {
-            width: 100px;
-            height: 100px;
-            object-fit: contain;
-        }
-
-        @media print {
-            body { background: none; }
-            .cert-wrap { border: 14px solid #e87c1e !important; }
-        }
-    </style>
+  }
+</style>
 </head>
 <body>
-<div class="cert-wrap">
+<div class="page">
+ <div class="outer-mat">
+  <div class="frame">
+    <span class="corner tl"></span>
+    <span class="corner tr"></span>
+    <span class="corner bl"></span>
+    <span class="corner br"></span>
 
-    <!-- Watermark layer -->
-    <div class="watermark-container">
-    <div class="watermark-text-layer">
-        ${Array(150).fill('<span>BTFESM</span>').join('')}
-    </div>
+    <img class="watermark" src="${escapeHtml(certLogo)}" alt="">
 
-    <div class="watermark-logo-center">
-        <img src="${logo}" alt="watermark logo" />
-    </div>
-</div>
-
-    <!-- Corner ornaments -->
-    <div class="corner corner-tl">
-        <svg viewBox="0 0 55 55" xmlns="http://www.w3.org/2000/svg" fill="none">
-            <path d="M2 2 Q28 2 28 28 Q28 2 54 2" stroke="#c8922a" stroke-width="2.5" fill="none"/>
-            <path d="M2 2 Q2 28 28 28 Q2 28 2 54" stroke="#c8922a" stroke-width="2.5" fill="none"/>
-            <circle cx="2" cy="2" r="3.5" fill="#e87c1e"/>
-            <circle cx="28" cy="28" r="5" fill="none" stroke="#e87c1e" stroke-width="2"/>
-            <path d="M8 2 Q18 2 18 12" stroke="#c8922a" stroke-width="1" fill="none" opacity="0.6"/>
-            <path d="M2 8 Q2 18 12 18" stroke="#c8922a" stroke-width="1" fill="none" opacity="0.6"/>
-            <circle cx="5" cy="5" r="1.5" fill="#c8922a" opacity="0.5"/>
-            <circle cx="14" cy="2" r="1.2" fill="#c8922a" opacity="0.4"/>
-            <circle cx="2" cy="14" r="1.2" fill="#c8922a" opacity="0.4"/>
-        </svg>
-    </div>
-    <div class="corner corner-tr">
-        <svg viewBox="0 0 55 55" xmlns="http://www.w3.org/2000/svg" fill="none">
-            <path d="M2 2 Q28 2 28 28 Q28 2 54 2" stroke="#c8922a" stroke-width="2.5" fill="none"/>
-            <path d="M2 2 Q2 28 28 28 Q2 28 2 54" stroke="#c8922a" stroke-width="2.5" fill="none"/>
-            <circle cx="2" cy="2" r="3.5" fill="#e87c1e"/>
-            <circle cx="28" cy="28" r="5" fill="none" stroke="#e87c1e" stroke-width="2"/>
-            <path d="M8 2 Q18 2 18 12" stroke="#c8922a" stroke-width="1" fill="none" opacity="0.6"/>
-            <path d="M2 8 Q2 18 12 18" stroke="#c8922a" stroke-width="1" fill="none" opacity="0.6"/>
-            <circle cx="5" cy="5" r="1.5" fill="#c8922a" opacity="0.5"/>
-            <circle cx="14" cy="2" r="1.2" fill="#c8922a" opacity="0.4"/>
-            <circle cx="2" cy="14" r="1.2" fill="#c8922a" opacity="0.4"/>
-        </svg>
-    </div>
-    <div class="corner corner-bl">
-        <svg viewBox="0 0 55 55" xmlns="http://www.w3.org/2000/svg" fill="none">
-            <path d="M2 2 Q28 2 28 28 Q28 2 54 2" stroke="#c8922a" stroke-width="2.5" fill="none"/>
-            <path d="M2 2 Q2 28 28 28 Q2 28 2 54" stroke="#c8922a" stroke-width="2.5" fill="none"/>
-            <circle cx="2" cy="2" r="3.5" fill="#e87c1e"/>
-            <circle cx="28" cy="28" r="5" fill="none" stroke="#e87c1e" stroke-width="2"/>
-            <path d="M8 2 Q18 2 18 12" stroke="#c8922a" stroke-width="1" fill="none" opacity="0.6"/>
-            <path d="M2 8 Q2 18 12 18" stroke="#c8922a" stroke-width="1" fill="none" opacity="0.6"/>
-            <circle cx="5" cy="5" r="1.5" fill="#c8922a" opacity="0.5"/>
-            <circle cx="14" cy="2" r="1.2" fill="#c8922a" opacity="0.4"/>
-            <circle cx="2" cy="14" r="1.2" fill="#c8922a" opacity="0.4"/>
-        </svg>
-    </div>
-    <div class="corner corner-br">
-        <svg viewBox="0 0 55 55" xmlns="http://www.w3.org/2000/svg" fill="none">
-            <path d="M2 2 Q28 2 28 28 Q28 2 54 2" stroke="#c8922a" stroke-width="2.5" fill="none"/>
-            <path d="M2 2 Q2 28 28 28 Q2 28 2 54" stroke="#c8922a" stroke-width="2.5" fill="none"/>
-            <circle cx="2" cy="2" r="3.5" fill="#e87c1e"/>
-            <circle cx="28" cy="28" r="5" fill="none" stroke="#e87c1e" stroke-width="2"/>
-            <path d="M8 2 Q18 2 18 12" stroke="#c8922a" stroke-width="1" fill="none" opacity="0.6"/>
-            <path d="M2 8 Q2 18 12 18" stroke="#c8922a" stroke-width="1" fill="none" opacity="0.6"/>
-            <circle cx="5" cy="5" r="1.5" fill="#c8922a" opacity="0.5"/>
-            <circle cx="14" cy="2" r="1.2" fill="#c8922a" opacity="0.4"/>
-            <circle cx="2" cy="14" r="1.2" fill="#c8922a" opacity="0.4"/>
-        </svg>
+    <!-- HEADER -->
+    <div class="header">
+      <div class="emblem-wrap">
+        <img src="${escapeHtml(certLogo)}" alt="College Emblem">
+      </div>
+      <div class="title">
+        <h1>BHARAT TECHNICAL COLLEGE OF</h1>
+        <h2>FIRE ENGG &amp; SAFETY MANAGEMENT</h2>
+        <p class="accred">
+          AN AUTONOMOUS BODY UNDER GOVT. ACT<br>
+          ESTABLISHED UNDER ACT 21, 1980 UNDER GOVT. OF U.P.
+        </p>
+      </div>
     </div>
 
-    <!-- Main content -->
-    <div class="content">
-
-        <!-- Reg No + Date -->
-        <div class="top-meta">
-            <div>पंजी संख्या/Register No. &nbsp;&nbsp;<span>${result?.registrationNo || 'N/A'}</span></div>
-            <div>रजि संख्या/Enroll. No. &nbsp;&nbsp;<span>${result?.enrollmentNo || 'N/A'}</span></div>
-            <div>दिनांक/Date : &nbsp;&nbsp;<span>${result?.certificateDate || ''}</span></div>
+    <!-- HERO ROW: QR | CERTIFICATE + NAME | PHOTO -->
+    <div class="hero-row">
+      <div class="qr-col">
+        <div class="qr-frame">
+          <div class="qr-corners-bottom"></div>
+          <img src="${escapeHtml(VRQR)}" alt="Verification QR">
         </div>
+        <div class="enroll-tag">Enrollment No.: <b>${enrollmentNo}</b></div>
+      </div>
 
-        <!-- Header -->
-        <div class="header">
-    <img src="${logo}" class="header-logo" alt="Logo">
-    
-    <div class="header-text">
-        <h1 class="eng-title">Bharat Technical College</h1>
-        <h2 class="dept-title">Of Fire Engineering & Safety Management</h2>
-        
-        <div class="divider"></div>
-        
-        <div class="sub-title">
-            <p>An Autonomous Body Established Under Act 1882 • Registered Under Govt. of U.P. & Ministry of MSME, Govt. of India</p>
-            <p><strong>Registration No:</strong> SON/01794/2025-2026 • <strong>ISO Certified Institution</strong></p>
-        </div>
-    </div>
-</div>
-  <!-- CERTIFICATE title -->
-        
-        <!-- QR left, Photo right -->
-       <div class="media-row">
-    <div class="qr-container">
-        <div class="qr-box">
-            <img src="${VRQR}" alt="QR Code">
-        </div>
-        
-    </div>
-    
-    <div class="title-container">
-        <div class="cert-title-word">CERTIFICATE</div>
-        <div class="title-underline"></div>
-    </div>
+      <div class="center-hero">
+        <div class="cert-word">CERTIFICATE</div>
+        <div class="cert-rule"></div>
+        <div class="cert-intro">This is to certify that</div>
+        <div class="candidate-name">${studentName}</div>
+      </div>
 
-    <div class="photo-container">
-        <div class="photo-box">
-            ${result?.photoUrl
-                ? `<img class="student-photo" src="${result.photoUrl}" alt="Student Photo"
-                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                   <div class="no-photo-text" style="display:none;">Photo<br>Not Available</div>`
-                : '<div class="no-photo-text">Photo Not Available</div>'
+      <div class="photo-col">
+        <div class="photo-wrap">
+          <div class="photo-box">
+            ${
+              result?.photoUrl
+                ? `<img src="${escapeHtml(result.photoUrl)}" alt="Candidate Photo" onerror="this.outerHTML='PHOTO'">`
+                : "PHOTO"
             }
-            
+          </div>
         </div>
-    </div>
-</div>
-
-        <!-- Certificate body text -->
-       <div class="cert-body">
-    <div class="cert-row">
-        This is to certify that <span class="dotted dotted-wide">&nbsp;${result?.studentName || ''}&nbsp;</span>
-    </div>
-    
-    <div class="cert-row">
-        S/o, D/o <span class="dotted dotted-wide">&nbsp;${result?.fatherName || ''}&nbsp;</span>
+      </div>
     </div>
 
-    <div class="cert-row">has successfully completed the</div>
-    
-    <div class="cert-row">
-        <span class="dotted dotted-wide">&nbsp;${result?.courseName || 'N/A'}&nbsp;</span>
+    <!-- BODY TEXT -->
+    <div class="cert-body">
+      <p class="prose-line">has successfully completed the program of study and has passed the prescribed examinations in</p>
+      <div class="course-banner">${courseName}</div>
+      <p class="prose-line">conducted by Bharat Technical College of Fire Engg &amp; Safety Management.</p>
+      <p class="prose-line">The student has been awarded the qualification with ${divisionPhrase} in the year <strong>${session}</strong>.</p>
     </div>
 
-    <div class="cert-row">
-        Course Duration <span class="dotted">&nbsp;${result?.courseDuration ||'N/A'}&nbsp;</span> 
-        conducted in the session <span class="dotted">&nbsp;${result?.session || ''}&nbsp;</span>
-    </div>
+    <div class="spacer"></div>
 
-    <div class="cert-row">at our Authorised Training Centre</div>
-    <div class="cert-row"><span class="dotted dotted-wide">&nbsp;BHARAT TECHNICAL COLLEGE&nbsp;</span></div>
-</div>
-
-<div class="division-section">
-    <div class="score-summary">
-        <div class="score-item">Total Marks: <strong>${result?.totalMarks || '200'}</strong></div>
-        <div class="score-item">Marks Obtained: <strong>${result?.obtainedMarks || '0'}</strong></div>
-        <div class="score-item">Percentage: <strong>${result?.percentage || '0'}%</strong></div>
-    </div>
-
-    <div class="grade-text">
-        and has been placed in <span class="dotted dotted-sm">&nbsp;${result?.grade || 'A'}&nbsp;</span> Division
-    </div>
-</div>
-    </div><!-- end .content -->
-
-    <!-- Grade key bottom-left 
-    <div class="grade-key">
-        AA &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; - Absent<br>
-        &lt;=39% &nbsp; - Fail<br>
-        40% &nbsp;&nbsp;&nbsp;&nbsp; - Third Class<br>
-        41% to 59% - Second Class<br>
-        60% to 79% - First Class<br>
-        &gt;=80% &nbsp;&nbsp; - Distinction
-    </div>-->
-     
-
-    <!-- Footer signatures -->
+    <!-- FOOTER -->
     <div class="footer">
-        <div class="sig-block">
-            <img src="${result?.directorSig || ''}" class="sig-img" alt="" onerror="this.style.display='none'">
-            <div class="sig-line">
-                <div class="sig-hindi">निदेशक</div>
-                <div class="sig-eng">Director (Academic)</div>
-            </div>
+      <div class="sig-col">
+        <div class="sig-unit">
+          <div class="sig-space">
+            ${result?.directorSig ? `<img src="${escapeHtml(result.directorSig)}" class="sig-img" alt="Principal Signature" onerror="this.style.display='none'">` : ""}
+            
+          </div>
+          <div class="sig-line">
+            <div class="sig-label">Principal</div>
+          </div>
         </div>
+      </div>
 
-        <div class="center-seal">
-            <img src="${Result}" alt="Seal">
+      <div class="center-badges">
+        <div class="badge-row">
+          <img src="${escapeHtml(msme)}" alt="MSME">
+          <img src="${escapeHtml(ISO)}" alt="ISO Certified">
         </div>
+        ${certificateDate ? `<div class="issue-date">Issued on: ${certificateDate}</div>` : ""}
+      </div>
 
-        <div class="sig-block">
-            <img src="${result?.controllerSig || ''}" class="sig-img" alt="" onerror="this.style.display='none'">
-            <div class="sig-line">
-                <div class="sig-hindi">परीक्षा नियंत्रक</div>
-                <div class="sig-eng">Controller of Examinations</div>
-            </div>
+      <div class="sig-col right">
+        <div class="sig-unit">
+          <div class="sig-space">
+            ${result?.controllerSig ? `<img src="${escapeHtml(result.controllerSig)}" class="sig-img" alt="Chairman Signature" onerror="this.style.display='none'">` : ""}
+            
+          </div>
+          <div class="sig-line">
+            <div class="sig-label">Chairman</div>
+          </div>
         </div>
+        
+      </div>
     </div>
- 
-</div><!-- end .cert-wrap -->
+
+  </div>
+ </div>
+</div>
 
 <script>
-    window.onload = function() {
-        var imgs = document.querySelectorAll('img');
-        var loaded = 0;
-        function tryPrint() {
-            loaded++;
-            if (loaded >= imgs.length) {
-                setTimeout(function() { window.print(); }, 400);
-            }
-        }
-        if (imgs.length === 0) {
-            setTimeout(function() { window.print(); }, 400);
-        } else {
-            imgs.forEach(function(img) {
-                if (img.complete) { tryPrint(); }
-                else { img.onload = tryPrint; img.onerror = tryPrint; }
-            });
-        }
-        window.onafterprint = function() {
-            setTimeout(function() { window.close(); }, 300);
-        };
-    };
+  window.addEventListener("load", function () {
+    const imgs = Array.from(document.images || []);
+    const imgReady = Promise.all(
+      imgs.map((img) =>
+        img.complete
+          ? Promise.resolve()
+          : new Promise((res) => {
+              img.onload = res;
+              img.onerror = res;
+            }),
+      ),
+    );
+    const fontsReady = document.fonts
+      ? Promise.race([document.fonts.ready, new Promise((res) => setTimeout(res, 1500))])
+      : Promise.resolve();
+
+    Promise.all([imgReady, fontsReady]).then(function () {
+      setTimeout(function () { window.print(); }, 350);
+    });
+  });
 </script>
 </body>
 </html>`;
 
+    printWindow.document.open();
     printWindow.document.write(printContent);
     printWindow.document.close();
     setTimeout(() => setIsPrinting(false), 3000);
