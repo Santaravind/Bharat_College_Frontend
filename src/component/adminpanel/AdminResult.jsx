@@ -23,7 +23,10 @@ import logo from "../assets/logonobg.png";
 import ISO from "../assets/ISO.png";
 import VRQR from "../assets/VRQR.png";
 import Result from "../assets/resultStamp.png";
-import msme from '../assets/msme.png'
+import msme from "../assets/msme.png";
+import stamp from "../assets/stamp.png";
+import gold from "../assets/goldenStamp.png";
+import gov from "../assets/gov.png";
 // Number to words converter
 const convertToWords = (number) => {
   const units = [
@@ -209,9 +212,9 @@ const AdminResult = () => {
         institutionAddress:
           "Pusauli, Robertsganj, Sonbhadra, Uttar Pradesh - 231216",
         centreCode: data["Examination Center"] || "JH/NCVTE/N1047669", // ADD THIS
-        certificateDate: formatDate(
-          data["Issue Date"] || data.issueDate || new Date().toISOString(),
-        ),
+        // certificateDate: formatDate(
+        //   data["Issue Date"] || data.issueDate || new Date().toISOString(),
+        // ),
         courseDuration: data["Course Duration"] || "ONE YEAR",
       };
 
@@ -224,1470 +227,121 @@ const AdminResult = () => {
     }
   };
 
-  // this working but clint now want student can print result
-  // const handlePrint = () => {
-  //   setIsPrinting(true);
-
-  //   const printWindow = window.open(
-  //     "",
-  //     "_blank",
-  //     "width=900,height=700,scrollbars=yes",
-  //   );
-
-  //   if (!printWindow) {
-  //     alert("Please allow popups to print the marksheet");
-  //     setIsPrinting(false);
-  //     return;
-  //   }
-
-
-
-
-//   const handlePrint = () => {
-//     setIsPrinting(true);
-
-//     const printWindow = window.open(
-//       "",
-//       "_blank",
-//       "width=900,height=700,scrollbars=yes",
-//     );
-
-//     if (!printWindow) {
-//       alert("Please allow popups to print the marksheet");
-//       setIsPrinting(false);
-//       return;
-//     }
-
-//     // 🔢 Calculate total rows to decide compact sizing
-//     const subjectCount = result?.subjects?.length || 0;
-//     const practicalCount = result?.practicals?.length || 0;
-//     const totalRows = subjectCount + practicalCount;
-
-//     // Tiered sizing — adjust thresholds as you add more subjects
-//     let tableFontSize = "11px";
-//     let cellPadding = "6px 4px";
-//     let rowFont = "13.5px";       // student info text
-//     let detailMinWidth = "150px";
-//     let containerPadding = "30px";
-//     let headerLogoWidth = "140px";
-//     let statementFont = "20px";
-
-//     if (totalRows > 8 && totalRows <= 12) {
-//       tableFontSize = "10px";
-//       cellPadding = "4px 3px";
-//       rowFont = "12.5px";
-//       containerPadding = "22px";
-//       headerLogoWidth = "110px";
-//       statementFont = "17px";
-//     } else if (totalRows > 12 && totalRows <= 16) {
-//       tableFontSize = "9px";
-//       cellPadding = "3px 2px";
-//       rowFont = "11.5px";
-//       containerPadding = "16px";
-//       headerLogoWidth = "90px";
-//       statementFont = "15px";
-//     } else if (totalRows > 16) {
-//       tableFontSize = "8px";
-//       cellPadding = "2px 2px";
-//       rowFont = "10.5px";
-//       containerPadding = "12px";
-//       headerLogoWidth = "75px";
-//       statementFont = "13px";
-//     }
-// const printContent = `
-//     <!DOCTYPE html>
-//     <html>
-//     <head>
-//         <title>Marksheet - ${result?.studentName || "Student"}</title>
-//         <meta charset="UTF-8">
-//         <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Hind:wght@400;600&display=swap" rel="stylesheet">
-//         <style>
-//         @import url('https://fonts.googleapis.com/css2?family=Hind:wght@400;600;700&family=Playfair+Display:wght@700;900&family=Roboto:wght@400;700&display=swap');
-//             @page { size: A4; margin: 0; }
-//             * { margin: 0; padding: 0; box-sizing: border-box; }
-//             body {
-//                 font-family: 'Roboto', sans-serif;
-//                 background-color: #f0f0f0;
-//                 display: flex;
-//                 justify-content: center;
-//                 -webkit-print-color-adjust: exact;
-//                 print-color-adjust: exact;
-//             }
-
-//             .certificate-container {
-//                 width: 210mm;
-//                 height: 297mm;
-//                 background: white;
-//                 padding: ${containerPadding};
-//                 position: relative;
-//                 overflow: hidden;
-//                 border: 12px solid transparent;
-//                 border-image: url('https://img.icons8.com/color/48/star--v1.png') 30 round;
-//                 outline: 6px solid #1a3a6c;
-//                 outline-offset: -8px;
-//                 transform-origin: top center;
-//             }
-
-//             .header-container { font-family: 'Roboto', sans-serif; color: #1a3a6c; padding: 10px; background-color: #fff; }
-
-//             .brand-section {
-//                 display: flex; justify-content: space-between; align-items: center;
-//                 text-align: center; border-bottom: 2px solid #d4af37;
-//                 padding-bottom: 10px; margin-bottom: 10px;
-//             }
-
-//             .college-info { flex: 1; padding: 0 10px; }
-//             .college-info h1 {
-//                 font-family: 'Playfair Display', serif;
-//                 font-size: ${totalRows > 12 ? "16px" : "20px"};
-//                 text-transform: uppercase; margin: 6px 0; letter-spacing: 0.5px; color: #202f34;
-//             }
-//             .accreditation { font-size: ${totalRows > 12 ? "10px" : "12px"}; color: #444; line-height: 1.3; font-weight: 500; }
-//             .logo-img { width: ${headerLogoWidth}; height: auto; }
-
-//             .statement-header {
-//                 text-align: center; background-color: #f8f9fa; padding: ${totalRows > 12 ? "5px" : "8px"};
-//                 border-radius: 4px; border-top: 2px solid #1a3a6c; border-bottom: 2px solid #1a3a6c;
-//                 margin: 8px 0;
-//             }
-//             .statement-header h3 { font-size: ${statementFont}; letter-spacing: 1px; }
-//             .hindi-title { font-family: 'Hind', sans-serif; font-size: calc(${statementFont} + 2px); margin-bottom: 2px !important; color: #c41e3a; }
-//             .document-type { font-size: ${totalRows > 12 ? "11px" : "13px"}; font-weight: 700; margin-top: 4px; text-transform: uppercase; color: #555; border-top: 1px solid #ccc; display: inline-block; padding-top: 4px; }
-
-//             .top-meta-table { width: 100%; border-collapse: collapse; margin-bottom: ${totalRows > 12 ? "8px" : "12px"}; font-size: ${totalRows > 12 ? "9px" : "11px"}; }
-//             .top-meta-table td { border: 1px solid #ccc; padding: ${totalRows > 12 ? "4px" : "6px"}; text-align: center; background: #f9f9f9; }
-//             .label-hindi { display: block; font-size: 8px; font-family: 'Hind', sans-serif; color: #444; }
-
-//             .student-container { display: flex; justify-content: space-between; align-items: flex-start; margin: 2px 0; gap: 15px; padding: 0 10px; font-family: 'Roboto', sans-serif; }
-//             .student-info-text { flex: 1; line-height: 1.15; color: #333; }
-//             .student-info-text p { margin: 0; font-size: ${rowFont}; }
-//             .detail-row { font-weight: 600; color: #1a3a6c; padding: 0 2px; display: inline-block; min-width: ${totalRows > 12 ? "110px" : detailMinWidth}; text-transform: uppercase; border-bottom: 1px dotted #666; }
-//             .hindi-inline { font-family: 'Hind', sans-serif; font-weight: 600; font-size: ${totalRows > 12 ? "11px" : "14px"}; color: #444; }
-
-//             .photo-container { width: ${totalRows > 12 ? "100px" : "130px"}; text-align: center; }
-//             .photo-box { width: ${totalRows > 12 ? "92px" : "120px"}; height: ${totalRows > 12 ? "112px" : "145px"}; border: 2px solid #1a3a6c; background: #fdfdfd; padding: 3px; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 4px; box-shadow: 2px 2px 5px rgba(0,0,0,0.1); }
-//             .student-photo { width: 100%; height: 100%; object-fit: cover; }
-//             .no-photo-text { font-size: 9px; color: #999; text-transform: uppercase; font-weight: bold; }
-
-//             .marks-table { width: 100%; border-collapse: collapse; margin-top: ${totalRows > 12 ? "8px" : "14px"}; text-align: center; font-size: ${tableFontSize}; }
-//             .marks-table th, .marks-table td { border: 1px solid #000; padding: ${cellPadding}; }
-//             .marks-table th { background-color: #f2f2f2; color: #1a3a6c; font-size: calc(${tableFontSize} - 1px); }
-//             .total-row { background-color: #f2f2f2; font-weight: bold; }
-
-//             .footer-container { margin-top: ${totalRows > 12 ? "10px" : "20px"}; display: flex; justify-content: space-between; align-items: flex-end; padding: 0 10px; font-family: 'Roboto', sans-serif; }
-//             .footer-left { flex: 1; max-width: 30%; }
-//             .result-legend { font-size: 8px; color: #444; line-height: 1.3; border: 1px solid #000; padding: 5px; background-color: #fcfcfc; border-radius: 4px; width: 180px; }
-//             .footer-center { flex: 1; display: flex; justify-content: center; align-items: center; height: ${totalRows > 12 ? "70px" : "100px"}; }
-//             .signature-img { max-width: ${totalRows > 12 ? "90px" : "120px"}; max-height: ${totalRows > 12 ? "60px" : "80px"}; object-fit: contain; }
-//             .footer-right { flex: 1; max-width: 30%; text-align: center; }
-//             .signature-line { border-top: 1.5px solid #1a3a6c; width: 100%; margin-bottom: 6px; }
-//             .signature-title { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #1a3a6c; line-height: 1.2; }
-//             .issue-details { margin-top: 8px; font-size: 10px; font-weight: 600; color: #555; }
-
-//             .watermark { position: absolute; top: 55%; left: 50%; transform: translate(-50%, -50%); opacity: 0.06; width: 400px; pointer-events: none; z-index: 0; }
-
-//             @media print {
-//                 body { background: none; padding: 0; }
-//                 .certificate-container { margin: 0; border-width: 12px !important; }
-//             }
-//         </style>
-//     </head>
-//     <body>
-
-//         <div class="certificate-container">
-//             <img src="${logo}" class="watermark" alt="watermark">
-
-//            <div class="header-container">
-//            <div class="brand-section">
-//            <img src="${logo}" class="logo-img" alt="College Logo" />
-        
-//             <div class="college-info">
-//               <h1>Bharat Technical College of Fire Engineering & Safety Management</h1>
-//                <p class="accreditation">
-//                 An Autonomous Body, Under Govt. Act Established Under Act 1882<br>
-//                 Registered Under Govt. of U.P. & Ministry of MSME, Govt. of India | Registration No. SON/01794/2025-2026<br>
-//                 <strong>ISO 9001:2015 Certified Institution</strong>
-//               </p>
-//             </div>
-
-//               <img src="${VRQR}" class="logo-img" style="width: 100px;" alt="QR Verification" />
-//             </div>
- 
-//            <div class="statement-header">
-//              <h3 class="hindi-title">सेंट्रल बोर्ड परीक्षा</h3>
-//             <h3>CENTRAL BOARD OF EXAMINATION</h3>
-//             <p class="document-type">STATEMENT OF MARKS / मार्क्स के वक्तव्य</p>
-//             </div>
-//           </div>
-
-//             <table class="top-meta-table">
-//                 <tr>
-//                     <td><span class="label-hindi">नामांकन संख्या</span> Enrollment No</td>
-//                     <td><span class="label-hindi">अनुक्रमांक</span> Roll No.</td>
-//                     <td><span class="label-hindi">पंजीकरण संख्या </span> Registration No</td>
-//                     <td><span class="label-hindi">प्रमाण-पत्र क्रमांक</span> Cert No.</td>
-//                 </tr>
-//                 <tr style="font-weight: bold; font-size: 13px;">
-//                     <td>${result?.enrollmentNo || "BSTC100984168"}</td>                     
-//                     <td>${result?.rollNo || "CHDS1000"}</td>
-//                     <td>${result?.registrationNo || "JH/NCVTE/N1047669"}</td>
-//                     <td>${result?.serialNo || "NSDVE12343"}</td>
-//                 </tr>
-//             </table>
-
-//         <div class="student-container">
-//          <div class="student-info-text">
-//         <p>
-//             <span class="hindi-inline">प्रमाणित किया जाता है कि</span> (This is to certify that) 
-//             <span class="detail-row">${result?.studentName?.toUpperCase() || "N/A"}</span>
-//         </p>
-        
-//         <p><span class="hindi-inline">परिषद् के अभिलेखानुसार</span> (According to the Board's Record)</p>
-        
-       
-        
-//         <p>
-//             <span class="hindi-inline">एवं श्री</span> (and Mr.) 
-//             <span class="detail-row">${result?.fatherName || "N/A"}</span>
-//         </p>
-        
-//         <p>
-//             <span class="hindi-inline">जिनकी जन्मतिथि</span> (Whose Date of Birth is) 
-//             <span class="detail-row">${result?.dateOfBirth || "N/A"}</span>
-//         </p>
-        
-//         <p>
-//             <span class="hindi-inline">पाठ्यक्रम का नाम</span> (Course Name :) 
-//             <span class="detail-row">${result?.courseName || "N/A"}</span>
-//         </p> 
-
-//         <p>
-//             <span class="hindi-inline">की सेंट्रल बोर्ड परीक्षा</span> (Passed Central Board Exam held in) 
-//             <span class="detail-row">${result?.session || "N/A"}</span>
-//         </p>
-        
-
-//         <p>
-//             <span class="hindi-inline">कोर्स और अवधि</span> (Course with Duration) 
-//             <span class="detail-row">${result?.courseDuration || "N/A"}</span>
-//         </p>
-
-//         <p>
-//             <span class="hindi-inline">परीक्षा केंद्र</span> (Center Name) 
-//             <span class="detail-row" style="min-width: 250px;">${result?.examinationCenter?.toUpperCase() || "BHARAT TECHNICAL COLLEGE"}</span>
-//         </p>
-
-//         <p>
-//             <span class="hindi-inline">श्रेणी</span> (Division) 
-//             <span class="detail-row" style="min-width: 50px;">${result?.grade ?? "A"}</span>
-//         </p>
-//     </div>
-
-//     <div class="photo-container">
-//         <div class="photo-box">
-//             ${
-//               result?.photoUrl
-//                 ? `<img class="student-photo" src="${result.photoUrl}" alt="Student" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-//                    <div class="no-photo-text" style="display:none;">PHOTO<br>REQUIRED</div>`
-//                 : '<div class="no-photo-text">PASTE PHOTO<br>HERE</div>'
-//             }
-//         </div>
-//     </div>
-// </div>
-
-//             <table class="marks-table">
-//                 <thead>
-//                     <tr>
-//                         <th rowspan="2" style="width:35%">विषय<br>(SUBJECTS)</th>
-//                         <th rowspan="2">विषय कोड<br>(CODE)</th>
-//                         <th rowspan="2">अधिकतम अंक<br>(MAX)</th>
-//                         <th colspan="2">प्राप्तांक (MARKS OBTAINED)</th>
-//                         <th rowspan="2">योग<br>(TOTAL)</th>
-//                         <th rowspan="2">योग शब्दों में<br>(TOTAL IN WORDS)</th>
-//                     </tr>
-//                     <tr>
-//                         <th>लिखित</th>
-//                         <th>प्रायो.</th>
-//                     </tr>
-//                 </thead>
-//                 <tbody>
-//               ${result?.subjects
-//                 ?.map(
-//                   (sub) => `
-//                <tr>
-//                 <td style="text-align: left; font-weight: bold; padding-left: 8px;">${sub.name}</td>
-//                 <td>${sub.code || "FSS400"}</td>
-//                 <td>${sub.maxMarks}</td>
-//                 <td>${sub.type === "theory" ? sub.obtainedMarks : "-"}</td>
-//                 <td>${sub.type === "practical" ? sub.obtainedMarks : "-"}</td>
-//                 <td><strong>${sub.obtainedMarks}</strong></td>
-//                 <td style="text-transform: uppercase; font-size: 9px;">${sub.inWords}</td>
-//              </tr>
-//            `,
-//                 )
-//                 .join("")}
-  
-//   <!-- Add practical subjects separately if they exist -->
-//             ${result?.practicals
-//               ?.map(
-//                 (practical, index) => `
-//               <tr>
-//       <td style="text-align: left; font-weight: bold; padding-left: 8px;">${practical.name}</td>
-//       <td>${practical.practicalCode || `PRAC${String(index + 1).padStart(3, "0")}`}</td>
-//       <td>${practical.maxMarks}</td>
-//       <td>-</td>
-//       <td>${practical.obtainedMarks}</td>
-//       <td><strong>${practical.obtainedMarks}</strong></td>
-//       <td style="text-transform: uppercase; font-size: 9px;">${convertToWords(practical.obtainedMarks)}</td>
-//     </tr>
-//   `,
-//               )
-//               .join("")}
-
-//   <tr class="total-row">
-//     <td colspan="2" style="text-align: right; padding-right: 10px;">TOTAL / योग</td>
-//     <td>${result?.totalMarks || 0}</td>
-//     <td colspan="2"></td>
-//     <td><strong>${result?.obtainedMarks || 0}</strong></td>
-//     <td style="text-transform: uppercase; font-size: 9px;">${result?.totalInWords || ""}</td>
-//   </tr>
-// </tbody>
-//             </table>
-
-//              <!-- Grand Total    
-//               <div style=" text-align: right; font-weight: semi-bold;">
-//            कुल योग एवं परिणाम (GRAND TOTAL & RESULT): ${result?.totalMarks || 0} /${result?.obtainedMarks || 0} 
-//         </div>  -->   
-
-//     <div class="footer-container">
-    
-//     <div class="footer-left">
-//         <div class="result-legend">
-//             <strong style="display:block; border-bottom:1px solid #ddd; margin-bottom:4px; font-size:9px;">
-//                 GRADING SCALE / ग्रेडिंग पैमाना
-//             </strong>
-//             AA - Absent | &lt; 39% - Fail<br>
-//             40% to 59% - Second Class<br>
-//             60% to 79% - First Class<br>
-//             &gt;= 80% - Distinction
-//         </div>
-//         <div class="issue-details">
-//             <div>Place: Sonbhadra, U.P.</div>
-//             <!--<div>Date: ${result?.certificateDate || "15/06/2025"}</div>-->
-             
-//             <div> Date:     </div>
-//         </div>
-//     </div>
-
-//     <div class="footer-center">
-//         <img src="${Result}" alt="Official Stamp/Signature" class="signature-img" />
-//     </div>
-
-//     <div class="footer-right">
-//         <div class="signature-line"></div>
-//         <div class="signature-title">
-//             Controller of Examination<br>
-//             <span style="font-size: 9px; font-weight: 400;">CENTRAL BOARD OF EXAMINATION</span>
-//         </div>
-//     </div>
-
-// </div>
-//             </div>
-//         </div>
-
-//       <script>
-//             window.onload = function() {
-//                 const container = document.querySelector('.certificate-container');
-//                 const pageHeightPx = 297 * 3.7795; // mm to px at 96dpi
-                
-//                 // Reset overflow temporarily to measure real content height
-//                 container.style.overflow = 'visible';
-//                 const contentHeight = container.scrollHeight;
-//                 container.style.overflow = 'hidden';
-
-//                 if (contentHeight > pageHeightPx) {
-//                     const scale = pageHeightPx / contentHeight;
-//                     container.style.transform = 'scale(' + scale + ')';
-//                     container.style.transformOrigin = 'top center';
-//                     // Compensate the white space scale leaves below
-//                     document.body.style.height = pageHeightPx + 'px';
-//                 }
-
-//                 setTimeout(function() { 
-//                     window.print(); 
-//                 }, 1000);
-//             };
-//         </script>
-//     </body>
-//     </html>
-// `;
-//     const cleanContent = printContent.replace(/undefined/g, "");
-//     printWindow.document.write(cleanContent);
-//     // printWindow.document.write(printContent);
-//     printWindow.document.close();
-//     setTimeout(() => setIsPrinting(false), 3000);
-//   };
-// Replace your existing handlePrint with this one.
-// Uses: logo, ISO, VRQR, Result (already imported in your file), result, setIsPrinting.
-
-// const handlePrint = () => {
-//   setIsPrinting(true);
-
-//   const printWindow = window.open(
-//     "",
-//     "_blank",
-//     "width=900,height=700,scrollbars=yes",
-//   );
-//   if (!printWindow) {
-//     alert("Please allow popups to print the marksheet");
-//     setIsPrinting(false);
-//     return;
-//   }
-
-//   // ───────────────────────── LOGO SLOTS ─────────────────────────
-//   // Import your images at the top of the file and put them here.
-//   // Leave "" to keep an empty reserved space.
-//   const LOGOS = {
-//     emblem: logo,     // top-left round emblem
-//     stamp: Result,    // round "EXAM BAR" stamp        
-//     qr: VRQR,         // QR code (bottom-right)
-//     msme: msme,         // bottom: MSME logo
-//     iso: ISO,         // bottom: ISO badge
-//   };
-//   const SHOW_PLACEHOLDERS = true; // false = hide dashed boxes + labels
-
-//   const slot = (key, label, w, h, round = false) =>
-//     LOGOS[key]
-//       ? `<img src="${LOGOS[key]}" style="width:${w}px;height:${h}px;object-fit:contain;" alt="${label}">`
-//       : `<div class="slot ${SHOW_PLACEHOLDERS ? "" : "slot-hidden"}" style="width:${w}px;height:${h}px;${round ? "border-radius:50%;" : ""}">${SHOW_PLACEHOLDERS ? label : ""}</div>`;
-
-//   // ───────────────────── Size tiers (fit on 1 page) ─────────────────────
-//   const n = result?.subjects?.length || 0;
-//   let rowPad = "6px 4px";
-//   let tableFont = "13px";
-//   let infoFont = "14px";
-//   if (n > 10 && n <= 14) {
-//     rowPad = "4px 4px";
-//     tableFont = "12px";
-//     infoFont = "13px";
-//   } else if (n > 14 && n <= 18) {
-//     rowPad = "2.5px 3px";
-//     tableFont = "11px";
-//     infoFont = "12px";
-//   } else if (n > 18) {
-//     rowPad = "1.5px 3px";
-//     tableFont = "10px";
-//     infoFont = "11px";
-//   }
-
-//   const rowsHtml = (result?.subjects || [])
-//     .map(
-//       (s) => `
-//       <tr>
-//         <td class="c">${s.code || ""}</td>
-//         <td class="l">${s.name || ""}</td>
-//         <td class="c">${s.maxMarks}</td>
-//         <td class="c">${s.obtainedMarks}</td>
-//       </tr>`,
-//     )
-//     .join("");
-
-//   const html = `<!DOCTYPE html>
-// <html>
-// <head>
-// <meta charset="UTF-8">
-// <title>Marksheet - ${result?.studentName || "Student"}</title>
-// <style>
-//   @page { size: A4; margin: 0; }
-//   * { margin:0; padding:0; box-sizing:border-box; }
-//   body {
-//     font-family: Arial, Helvetica, sans-serif;
-//     background:#e5e5e5; color:#1a1a1a;
-//     display:flex; justify-content:center;
-//     -webkit-print-color-adjust:exact; print-color-adjust:exact;
-//   }
-//   .page {
-//     width:210mm; height:297mm; background:#fff; padding:8mm;
-//   }
-//   .frame {
-//     width:100%; height:100%;
-//     border:7px solid #d8c9a3;
-//     background:#fbf6e6;
-//     padding:7mm 8mm;
-//     position:relative; display:flex; flex-direction:column;
-//   }
-//   .frame::before {
-//     content:""; position:absolute; inset:3px;
-//     border:1px solid #c9b88c; pointer-events:none;
-//   }
-
-//   .slot {
-//     border:1.5px dashed #888; color:#888; font-size:9px;
-//     display:flex; align-items:center; justify-content:center;
-//     text-align:center; line-height:1.2; padding:2px;
-//   }
-//   .slot-hidden { border-color:transparent; }
-
-//   /* Header */
-//   .header { display:flex; align-items:center; gap:12px; }
-//   .header .title { flex:1; text-align:center; }
-//   .title h1 { font-size:24px; font-weight:900; color:#2b1a14; line-height:1.15; letter-spacing:.3px; }
-//   .title h2 { font-size:21px; font-weight:900; color:#2b1a14; line-height:1.2; }
-//   .title p  { font-size:11px; font-weight:700; margin-top:5px; line-height:1.3; }
-
-//   /* Statement + photo */
-//   .stmt-row { display:flex; justify-content:space-between; align-items:flex-start; margin-top:10px; }
-//   .stmt-left { flex:1; }
-//   .stmt-title { font-size:20px; font-weight:800; text-decoration:underline; margin-left:16px; margin-bottom:4px; }
-//   .info p { font-size:${infoFont}; line-height:1.55; }
-//   .info b { font-weight:800; }
-//   .info .two { display:flex; justify-content:space-between; padding-right:12px; }
-//   .photo {
-//     width:95px; height:100px; border:1.5px solid #000; background:#fff;
-//     display:flex; align-items:center; justify-content:center;
-//     text-align:center; font-size:12px; font-weight:800; overflow:hidden; flex-shrink:0;
-//   }
-//   .photo img { width:100%; height:100%; object-fit:cover; }
-
-//   /* Table */
-//   table.marks { width:100%; border-collapse:collapse; margin-top:10px; font-size:${tableFont}; border:1.5px solid #000; }
-//   .marks th, .marks td { border:1px solid #000; padding:${rowPad}; }
-//   .marks th { background:#e6d9b4; font-weight:800; text-align:center; }
-//   .marks td.c { text-align:center; }
-//   .marks td.l { text-align:left; padding-left:8px; }
-//   .marks tr.total td { background:#e6d9b4; font-weight:800; }
-//   .marks td.big { font-size:calc(${tableFont} + 1px); }
-
-//   .result-row { display:flex; justify-content:space-between; font-weight:800; font-size:14px; margin-top:6px; padding:0 4px; }
-//   .result-row .pct { display:flex; gap:40px; padding-right:4px; }
-
-//   /* Footer */
-//   .spacer { flex:1; }
-//   .sign-row { display:flex; justify-content:space-between; align-items:flex-end; margin-top:10px; }
-//   .sign-left { width:230px; position:relative; }
-//   .sign-img-wrap { height:70px; display:flex; align-items:flex-end; gap:6px; }
-//   .sign-left .line { border-top:1px solid #000; margin-top:2px; }
-//   .sign-left .ctrl { font-size:13px; font-weight:600; margin-top:2px; }
-//   .sign-left .date { font-size:12px; margin-left:46px; }
-//   .seal-wrap { flex:1; display:flex; justify-content:center; }
-
-//   .bottom-logos { display:flex; justify-content:center; align-items:center; gap:18px; margin-top:8px; }
-
-//   @media print {
-//     body { background:none; }
-//     .page { margin:0; }
-//   }
-// </style>
-// </head>
-// <body>
-// <div class="page">
-//  <div class="frame">
-
-//   <!-- HEADER -->
-//   <div class="header">
-//     ${slot("emblem", "EMBLEM", 80, 80, true)}
-//     <div class="title">
-//       <h1>BHARAT TECHNICAL COLLEGE OF</h1>
-//       <h2>FIRE ENGG &amp; SAFETY MANAGEMENT</h2>
-//       <p>AN AUTONOMOUS BODY UNDER GOV. ACT<br>ESTABLISHED UNDER ACT 21, 1980 UNDER GOVT UP</p>
-//     </div>
-//   </div>
-
-//   <!-- STATEMENT + DETAILS + PHOTO -->
-//   <div class="stmt-row">
-//     <div class="stmt-left">
-//       <div class="stmt-title">STATEMENT OF MARKS</div>
-//       <div class="info">
-//         <p>Name of the Candidate: <b>${result?.studentName || ""}</b></p>
-//         <p>Father's Name: <b>${result?.fatherName || ""}</b></p>
-//         <p>Date of Birth: <b>${result?.dateOfBirth || ""}</b></p>
-//         <div class="two">
-//           <p>Roll No: <b>${result?.rollNo || ""}</b></p>
-//           <p>Enrollment No: <b>${result?.enrollmentNo || ""}</b></p>
-//         </div>
-//         <p>Course Name: <b>${(result?.courseName || "").toUpperCase()}</b></p>
-//         <p>Passing Year: <b>${result?.session || ""}</b></p>
-//         <p>Centre Name: <b>${(result?.examinationCenter || "").toUpperCase()}</b></p>
-//       </div>
-//     </div>
-//     <div class="photo">
-//       ${
-//         result?.photoUrl
-//           ? `<img src="${result.photoUrl}" alt="Candidate" onerror="this.outerHTML='CANDIDATE<br>PHOTO'">`
-//           : "CANDIDATE<br>PHOTO"
-//       }
-//     </div>
-//   </div>
-
-//   <!-- MARKS TABLE -->
-//   <table class="marks">
-//     <thead>
-//       <tr>
-//         <th style="width:12%">Subject<br>Code</th>
-//         <th>Subject Name</th>
-//         <th style="width:11%">Max<br>Marks</th>
-//         <th style="width:13%">Marks<br>Obtained</th>
-//       </tr>
-//     </thead>
-//     <tbody>
-//       ${rowsHtml}
-//       <tr class="total">
-//         <td colspan="2" style="text-align:right;padding-right:10px;">TOTAL MARKS (out of ${result?.totalMarks || 0})</td>
-//         <td class="c big">${result?.totalMarks || 0}</td>
-//         <td class="c big">${result?.obtainedMarks || 0}</td>
-//       </tr>
-//     </tbody>
-//   </table>
-
-//   <div class="result-row">
-//     <span>DIVISION: ${(result?.grade || "").toUpperCase()}</span>
-//     <span class="pct"><span>PERCENTAGE</span><span>${result?.percentage || ""}%</span></span>
-//   </div>
-
-//   <div class="spacer"></div>
-
-//   <!-- SIGNATURE / STAMP / SEAL / QR -->
-//   <div class="sign-row">
-//     <div class="sign-left">
-//       <div class="sign-img-wrap">
-//          ${slot("stamp", "STAMP", 70, 70, true)}
-//       </div>
-//       <div class="line"></div>
-//       <div class="ctrl">Controller of Examinations</div>
-//       <div class="date">Date: ${result?.certificateDate || ""}</div>
-//     </div>
-
-//     <div class="seal-wrap">
-      
-//     </div>
-
-//     <div>${slot("qr", "QR CODE", 85, 85)}</div>
-//   </div>
-
-//   <!-- BOTTOM LOGOS -->
-//   <div class="bottom-logos">
-//     ${slot("msme", "msme", 80, 80, true)}
-//     ${slot("iso", "ISO", 75, 38)}
-//   </div>
-
-//  </div>
-// </div>
-
-// <script>
-//   window.onload = function () {
-//     setTimeout(function () { window.print(); }, 800);
-//   };
-// </script>
-// </body>
-// </html>`;
-
-//   printWindow.document.write(html);
-//   printWindow.document.close();
-//   setTimeout(() => setIsPrinting(false), 3000);
-// };
-  // Replace your handlePrint with this one.
-// Uses: logo, Result, VRQR, msme, ISO (your imports), result, setIsPrinting.
-
-// const handlePrint = () => {
-//   setIsPrinting(true);
-
-//   const printWindow = window.open(
-//     "",
-//     "_blank",
-//     "width=900,height=700,scrollbars=yes",
-//   );
-//   if (!printWindow) {
-//     alert("Please allow popups to print the marksheet");
-//     setIsPrinting(false);
-//     return;
-//   }
-
-//   // ───────────────────────── LOGO SLOTS ─────────────────────────
-//   const LOGOS = {
-//     emblem: logo,      // top-left emblem
-//     watermark: logo,   // faded background watermark (can be a different image)
-//     signature: "",     // controller signature image (optional)
-//     stamp: Result,     // round stamp
-//     qr: VRQR,          // QR code
-//     msme: msme,        // bottom: MSME
-//     iso: ISO,          // bottom: ISO
-//     govt: "",          // bottom: govt logo (optional, only if authorized)
-//   };
-//   const SHOW_PLACEHOLDERS = false; // true = show dashed boxes for empty slots
-
-//   const slot = (key, label, w, h, round = false) =>
-//     LOGOS[key]
-//       ? `<img src="${LOGOS[key]}" style="width:${w}px;height:${h}px;object-fit:contain;" alt="${label}">`
-//       : SHOW_PLACEHOLDERS
-//         ? `<div class="slot" style="width:${w}px;height:${h}px;${round ? "border-radius:50%;" : ""}">${label}</div>`
-//         : "";
-
-//   // ───────────────────── Size tiers (fit on 1 page) ─────────────────────
-//   const n = result?.subjects?.length || 0;
-//   let rowPad = "6px 4px";
-//   let tableFont = "13px";
-//   let infoFont = "14px";
-//   if (n > 10 && n <= 14) {
-//     rowPad = "4px 4px";
-//     tableFont = "12px";
-//     infoFont = "13px";
-//   } else if (n > 14 && n <= 18) {
-//     rowPad = "2.5px 3px";
-//     tableFont = "11px";
-//     infoFont = "12px";
-//   } else if (n > 18) {
-//     rowPad = "1.5px 3px";
-//     tableFont = "10px";
-//     infoFont = "11px";
-//   }
-
-//   const rowsHtml = (result?.subjects || [])
-//     .map(
-//       (s) => `
-//       <tr>
-//         <td class="c">${s.code || ""}</td>
-//         <td class="l">${s.name || ""}</td>
-//         <td class="c">${s.maxMarks}</td>
-//         <td class="c">${s.obtainedMarks}</td>
-//       </tr>`,
-//     )
-//     .join("");
-
-//   const html = `<!DOCTYPE html>
-// <html>
-// <head>
-// <meta charset="UTF-8">
-// <title>Marksheet - ${result?.studentName || "Student"}</title>
-// <style>
-//   :root {
-//     --navy:#14305c;
-//     --navy-soft:#e8edf6;
-//     --gold:#b08d2f;
-//     --gold-soft:#f3ead0;
-//     --cream:#fdf9ee;
-//     --ink:#1f2430;
-//     --muted:#5b6475;
-//   }
-//   @page { size: A4; margin: 0; }
-//   * { margin:0; padding:0; box-sizing:border-box; }
-//   body {
-//     font-family: Arial, Helvetica, sans-serif;
-//     background:#e5e5e5; color:var(--ink);
-//     display:flex; justify-content:center;
-//     -webkit-print-color-adjust:exact; print-color-adjust:exact;
-//   }
-//   .page { width:210mm; height:297mm; background:#fff; padding:8mm; }
-//   .frame {
-//     width:100%; height:100%;
-//     border:3px solid var(--navy);
-//     outline:1px solid var(--gold); outline-offset:-8px;
-//     background:var(--cream);
-//     padding:9mm 9mm 7mm;
-//     position:relative; display:flex; flex-direction:column;
-//     overflow:hidden;
-//   }
-//   .frame > *:not(.watermark) { position:relative; z-index:1; }
-
-//   /* Watermark */
-//   .watermark {
-//     position:absolute; top:52%; left:50%;
-//     transform:translate(-50%,-50%);
-//     width:380px; height:380px; object-fit:contain;
-//     opacity:0.07; filter:grayscale(1);
-//     pointer-events:none; z-index:0;
-//   }
-
-//   .slot {
-//     border:1.5px dashed #888; color:#888; font-size:9px;
-//     display:flex; align-items:center; justify-content:center;
-//     text-align:center; line-height:1.2; padding:2px;
-//   }
-
-//   /* Header */
-//   .header { display:flex; align-items:center; gap:12px; padding-bottom:8px; border-bottom:2px solid var(--gold); }
-//   .header .title { flex:1; text-align:center; }
-//   .title h1 { font-size:24px; font-weight:900; color:var(--navy); line-height:1.15; letter-spacing:.3px; }
-//   .title h2 { font-size:20px; font-weight:900; color:var(--navy); line-height:1.2; }
-//   .title p  { font-size:10.5px; font-weight:700; color:var(--muted); margin-top:5px; line-height:1.35; letter-spacing:.3px; }
-
-//   /* Statement + photo */
-//   .stmt-row { display:flex; justify-content:space-between; align-items:flex-start; margin-top:12px; gap:14px; }
-//   .stmt-left { flex:1; }
-//   .stmt-title {
-//     display:inline-block; font-size:17px; font-weight:800; color:#fff;
-//     background:var(--navy); padding:4px 16px; letter-spacing:1.5px; margin-bottom:6px;
-//   }
-//   .info p { font-size:${infoFont}; line-height:1.6; color:var(--muted); }
-//   .info b { font-weight:800; color:var(--ink); }
-//   .info .two { display:flex; justify-content:space-between; padding-right:12px; }
-//   .photo {
-//     width:96px; height:116px; border:2px solid var(--navy); background:#fff; padding:2px;
-//     display:flex; align-items:center; justify-content:center;
-//     text-align:center; font-size:11px; font-weight:800; color:var(--muted);
-//     overflow:hidden; flex-shrink:0;
-//   }
-//   .photo img { width:100%; height:100%; object-fit:cover; }
-
-//   /* Table */
-//   table.marks { width:100%; border-collapse:collapse; margin-top:12px; font-size:${tableFont}; border:1.5px solid var(--navy); }
-//   .marks th, .marks td { border:1px solid #9aa6bd; padding:${rowPad}; }
-//   .marks th { background:var(--navy); color:#fff; font-weight:700; text-align:center; letter-spacing:.3px; }
-//   .marks td.c { text-align:center; }
-//   .marks td.l { text-align:left; padding-left:8px; }
-//   .marks tbody tr:nth-child(even) td { background:rgba(232,237,246,.55); }
-//   .marks tr.total td { background:var(--gold-soft) !important; font-weight:800; color:var(--navy); border-top:1.5px solid var(--navy); }
-//   .marks td.big { font-size:calc(${tableFont} + 1px); }
-
-//   .result-row {
-//     display:flex; justify-content:space-between; align-items:center;
-//     margin-top:8px; padding:6px 10px;
-//     border:1px solid var(--gold); background:var(--gold-soft);
-//     font-weight:800; font-size:14px; color:var(--navy);
-//   }
-//   .result-row .pct { display:flex; gap:24px; }
-
-//   /* ───────────── FOOTER ───────────── */
-//   .spacer { flex:1; min-height:10px; }
-//   .footer { border-top:2px solid var(--navy); padding-top:10px; }
-//   .footer::before { content:""; display:block; border-top:1px solid var(--gold); margin-top:-12px; margin-bottom:11px; }
-
-//   .footer-grid { display:grid; grid-template-columns:1fr 1.2fr 1fr; align-items:end; gap:12px; }
-
-//   /* left: issue details + stamp */
-//   .f-left { display:flex; align-items:flex-end; gap:10px; }
-//   .issue { font-size:11px; color:var(--muted); line-height:1.6; }
-//   .issue b { color:var(--ink); }
-
-//   /* center: signature */
-//   .f-center { text-align:center; }
-//   .sig-space { height:54px; display:flex; align-items:flex-end; justify-content:center; }
-//   .sig-line { border-top:1.5px solid var(--navy); margin:2px 14px 0; }
-//   .sig-title { font-size:12.5px; font-weight:800; color:var(--navy); margin-top:3px; }
-//   .sig-sub { font-size:9.5px; color:var(--muted); letter-spacing:.4px; }
-
-//   /* right: QR */
-//   .f-right { display:flex; flex-direction:column; align-items:flex-end; }
-//   .qr-box { border:1.5px solid var(--navy); padding:3px; background:#fff; line-height:0; }
-//   .qr-cap { font-size:9px; font-weight:700; color:var(--navy); margin-top:3px; letter-spacing:.4px; text-transform:uppercase; }
-
-//   /* bottom: recognition logos */
-//   .recog { display:flex; justify-content:center; align-items:center; gap:22px; margin-top:12px; padding-top:8px; border-top:1px dashed #b9c1d1; }
-//   .recog-item { display:flex; align-items:center; justify-content:center; }
-//   .note { text-align:center; font-size:8.5px; color:var(--muted); margin-top:6px; letter-spacing:.3px; }
-
-//   @media print {
-//     body { background:none; }
-//     .page { margin:0; }
-//   }
-// </style>
-// </head>
-// <body>
-// <div class="page">
-//  <div class="frame">
-
-//   ${LOGOS.watermark ? `<img class="watermark" src="${LOGOS.watermark}" alt="">` : ""}
-
-//   <!-- HEADER -->
-//   <div class="header">
-//     ${slot("emblem", "EMBLEM", 80, 80, true)}
-//     <div class="title">
-//       <h1>BHARAT TECHNICAL COLLEGE OF</h1>
-//       <h2>FIRE ENGG &amp; SAFETY MANAGEMENT</h2>
-//       <p>AN AUTONOMOUS BODY UNDER GOV. ACT<br>ESTABLISHED UNDER ACT 21, 1980 UNDER GOVT UP</p>
-//     </div>
-//   </div>
-
-//   <!-- STATEMENT + DETAILS + PHOTO -->
-//   <div class="stmt-row">
-//     <div class="stmt-left">
-//       <div class="stmt-title">STATEMENT OF MARKS</div>
-//       <div class="info">
-//         <p>Name of the Candidate: <b>${result?.studentName || ""}</b></p>
-//         <p>Father's Name: <b>${result?.fatherName || ""}</b></p>
-//         <p>Date of Birth: <b>${result?.dateOfBirth || ""}</b></p>
-//         <div class="two">
-//           <p>Roll No: <b>${result?.rollNo || ""}</b></p>
-//           <p>Enrollment No: <b>${result?.enrollmentNo || ""}</b></p>
-//         </div>
-//         <p>Course Name: <b>${(result?.courseName || "").toUpperCase()}</b></p>
-//         <p>Passing Year: <b>${result?.session || ""}</b></p>
-//         <p>Centre Name: <b>${(result?.examinationCenter || "").toUpperCase()}</b></p>
-//       </div>
-//     </div>
-//     <div class="photo">
-//       ${
-//         result?.photoUrl
-//           ? `<img src="${result.photoUrl}" alt="Candidate" onerror="this.outerHTML='CANDIDATE<br>PHOTO'">`
-//           : "CANDIDATE<br>PHOTO"
-//       }
-//     </div>
-//   </div>
-
-//   <!-- MARKS TABLE -->
-//   <table class="marks">
-//     <thead>
-//       <tr>
-//         <th style="width:12%">Subject<br>Code</th>
-//         <th>Subject Name</th>
-//         <th style="width:11%">Max<br>Marks</th>
-//         <th style="width:13%">Marks<br>Obtained</th>
-//       </tr>
-//     </thead>
-//     <tbody>
-//       ${rowsHtml}
-//       <tr class="total">
-//         <td colspan="2" style="text-align:right;padding-right:10px;">TOTAL MARKS (out of ${result?.totalMarks || 0})</td>
-//         <td class="c big">${result?.totalMarks || 0}</td>
-//         <td class="c big">${result?.obtainedMarks || 0}</td>
-//       </tr>
-//     </tbody>
-//   </table>
-
-//   <div class="result-row">
-//     <span>DIVISION: ${(result?.grade || "").toUpperCase()}</span>
-//     <span class="pct"><span>PERCENTAGE</span><span>${result?.percentage || ""}%</span></span>
-//   </div>
-
-//   <div class="spacer"></div>
-
-//   <!-- FOOTER -->
-//   <div class="footer">
-//     <div class="footer-grid">
-
-//       <!-- Left: place/date + stamp -->
-//       <div class="f-left">
-//         ${slot("stamp", "STAMP", 78, 78, true)}
-//         <div class="issue">
-//           <div>Place: <b>Sonbhadra, U.P.</b></div>
-//           <div>Date: <b>${result?.certificateDate || ""}</b></div>
-//         </div>
-//       </div>
-
-//       <!-- Center: signature -->
-//       <div class="f-center">
-//         <div class="sig-space">${slot("signature", "SIGNATURE", 120, 50)}</div>
-//         <div class="sig-line"></div>
-//         <div class="sig-title">Controller of Examinations</div>
-//         <div class="sig-sub">CENTRAL BOARD OF EXAMINATION</div>
-//       </div>
-
-//       <!-- Right: QR -->
-//       <div class="f-right">
-//         <div class="qr-box">${slot("qr", "QR CODE", 84, 84)}</div>
-//         <div class="qr-cap">Scan to verify</div>
-//       </div>
-//     </div>
-
-//     <!-- Recognition logos -->
-//     <div class="recog">
-//       <div class="recog-item">${slot("govt", "GOVT", 40, 40, true)}</div>
-//       <div class="recog-item">${slot("msme", "MSME", 70, 40)}</div>
-//       <div class="recog-item">${slot("iso", "ISO", 75, 40)}</div>
-//     </div>
-//     <div class="note">This statement of marks is valid only with the official stamp and signature. Verify authenticity by scanning the QR code.</div>
-//   </div>
-
-//  </div>
-// </div>
-
-// <script>
-//   window.onload = function () {
-//     setTimeout(function () { window.print(); }, 800);
-//   };
-// </script>
-// </body>
-// </html>`;
-
-//   printWindow.document.write(html);
-//   printWindow.document.close();
-//   setTimeout(() => setIsPrinting(false), 3000);
-// };
-
-// const handlePrint = () => {
-//   setIsPrinting(true);
-
-//   const printWindow = window.open(
-//     "",
-//     "_blank",
-//     "width=920,height=740,scrollbars=yes",
-//   );
-//   if (!printWindow) {
-//     alert("Please allow popups to print the marksheet");
-//     setIsPrinting(false);
-//     return;
-//   }
-
-//   const escapeHtml = (val) =>
-//     String(val ?? "")
-//       .replace(/&/g, "&amp;")
-//       .replace(/</g, "&lt;")
-//       .replace(/>/g, "&gt;")
-//       .replace(/"/g, "&quot;")
-//       .replace(/'/g, "&#39;");
-
-//   // ───────────────────────── LOGO SLOTS ─────────────────────────
-//   const LOGOS = {
-//     emblem: logo,      // top-left emblem
-//     watermark: logo,   // faded background watermark
-//     signature: "",     // controller signature image (optional)
-//     stamp: Result,     // round stamp
-//     qr: VRQR,          // QR code
-//     msme: msme,        // bottom: MSME
-//     iso: ISO,          // bottom: ISO
-//     govt: "",          // bottom: govt logo (optional)
-//   };
-//   const SHOW_PLACEHOLDERS = false; // true = show dashed boxes for empty slots
-
-//   const slot = (key, label, w, h, round = false) =>
-//     LOGOS[key]
-//       ? `<img src="${escapeHtml(LOGOS[key])}" style="width:${w}px;height:${h}px;object-fit:contain;" alt="${escapeHtml(label)}">`
-//       : SHOW_PLACEHOLDERS
-//         ? `<div class="slot" style="width:${w}px;height:${h}px;${round ? "border-radius:50%;" : ""}">${escapeHtml(label)}</div>`
-//         : "";
-
-//   // ───────────────────── Size tiers (fit on 1 page) ─────────────────────
-//   const subjects = Array.isArray(result?.subjects) ? result.subjects : [];
-//   const n = subjects.length;
-//   let rowPad = "6px 6px";
-//   let tableFont = "13px";
-//   let infoFont = "13.5px";
-//   let stmtGap = "12px";
-
-//   if (n > 10 && n <= 14) {
-//     rowPad = "4px 5px";
-//     tableFont = "12px";
-//     infoFont = "13px";
-//     stmtGap = "10px";
-//   } else if (n > 14 && n <= 18) {
-//     rowPad = "2.5px 4px";
-//     tableFont = "11px";
-//     infoFont = "12px";
-//     stmtGap = "8px";
-//   } else if (n > 18) {
-//     rowPad = "1.5px 4px";
-//     tableFont = "10px";
-//     infoFont = "11px";
-//     stmtGap = "6px";
-//   }
-
-//   const rowsHtml = subjects
-//     .map(
-//       (s) => `
-//       <tr>
-//         <td class="c">${escapeHtml(s?.code || "-")}</td>
-//         <td class="l">${escapeHtml(s?.name || "")}</td>
-//         <td class="c">${escapeHtml(s?.maxMarks ?? 0)}</td>
-//         <td class="c">${escapeHtml(s?.obtainedMarks ?? 0)}</td>
-//       </tr>`,
-//     )
-//     .join("");
-
-//   const studentName = escapeHtml(result?.studentName || "");
-//   const fatherName = escapeHtml(result?.fatherName || "");
-//   const dateOfBirth = escapeHtml(result?.dateOfBirth || "");
-//   const rollNo = escapeHtml(result?.rollNo || "");
-//   const enrollmentNo = escapeHtml(result?.enrollmentNo || "");
-//   const courseName = escapeHtml((result?.courseName || "").toUpperCase());
-//   const session = escapeHtml(result?.session || "");
-//   const examinationCenter = escapeHtml(
-//     (result?.examinationCenter || "").toUpperCase(),
-//   );
-//   const totalMarks = escapeHtml(result?.totalMarks ?? 0);
-//   const obtainedMarks = escapeHtml(result?.obtainedMarks ?? 0);
-//   const grade = escapeHtml((result?.grade || "PASS").toUpperCase());
-//   const percentage = escapeHtml(result?.percentage ?? "");
-//   const certificateDate = escapeHtml(result?.certificateDate || "");
-//   const fulfillmentStatus = escapeHtml(
-//     (result?.fulfillmentStatus || "FULFILLED").toUpperCase(),
-//   );
-
-//   const html = `<!DOCTYPE html>
-// <html lang="en">
-// <head>
-// <meta charset="UTF-8">
-// <title>Marksheet - ${studentName || "Student"}</title>
-// <style>
-//   :root {
-//     --navy:#14305c;
-//     --navy-soft:#e8edf6;
-//     --gold:#b08d2f;
-//     --gold-soft:#f3ead0;
-//     --cream:#fdf9ee;
-//     --ink:#1f2430;
-//     --muted:#5b6475;
-//     --success:#166534;
-//     --success-bg:#dcfce7;
-//   }
-//   @page { size: A4; margin: 0; }
-//   *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-//   body {
-//     font-family: Arial, Helvetica, sans-serif;
-//     background:#e5e5e5; color:var(--ink);
-//     display:flex; justify-content:center;
-//     -webkit-print-color-adjust:exact; print-color-adjust:exact;
-//   }
-//   .page { width:210mm; min-height:297mm; height:297mm; background:#fff; padding:8mm; }
-//   .frame {
-//     width:100%; height:100%;
-//     border:3px solid var(--navy);
-//     outline:1px solid var(--gold); outline-offset:-8px;
-//     background:var(--cream);
-//     padding:8.5mm 9mm 7mm;
-//     position:relative; display:flex; flex-direction:column;
-//     overflow:hidden;
-//   }
-//   .frame > *:not(.watermark) { position:relative; z-index:1; }
-
-//   /* Watermark */
-//   .watermark {
-//     position:absolute; top:52%; left:50%;
-//     transform:translate(-50%,-50%);
-//     width:380px; height:380px; object-fit:contain;
-//     opacity:0.07; filter:grayscale(1);
-//     pointer-events:none; z-index:0;
-//   }
-
-//   .slot {
-//     border:1.5px dashed #888; color:#888; font-size:9px;
-//     display:flex; align-items:center; justify-content:center;
-//     text-align:center; line-height:1.2; padding:2px;
-//   }
-
-//   /* Header */
-//   .header { display:flex; align-items:center; gap:12px; padding-bottom:8px; border-bottom:2px solid var(--gold); }
-//   .header .title { flex:1; text-align:center; }
-//   .title h1 { font-size:23px; font-weight:900; color:var(--navy); line-height:1.15; letter-spacing:.3px; }
-//   .title h2 { font-size:19px; font-weight:900; color:var(--navy); line-height:1.2; }
-//   .title p  { font-size:10.5px; font-weight:700; color:var(--muted); margin-top:4px; line-height:1.35; letter-spacing:.3px; }
-
-//   /* Statement + photo */
-//   .stmt-row { display:flex; justify-content:space-between; align-items:flex-start; margin-top:${stmtGap}; gap:14px; }
-//   .stmt-left { flex:1; }
-//   .stmt-banner { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px; }
-//   .stmt-title {
-//     display:inline-block; font-size:16px; font-weight:800; color:#fff;
-//     background:var(--navy); padding:4px 16px; letter-spacing:1.4px;
-//   }
-//   .status-pill {
-//     display:inline-block; font-size:11px; font-weight:800;
-//     color:var(--success); background:var(--success-bg);
-//     border:1px solid var(--success); padding:3px 10px;
-//     letter-spacing:0.8px; border-radius:2px;
-//   }
-//   .info p { font-size:${infoFont}; line-height:1.55; color:var(--muted); }
-//   .info b { font-weight:800; color:var(--ink); }
-//   .info .two { display:flex; justify-content:space-between; padding-right:12px; gap:16px; }
-//   .photo {
-//     width:96px; height:116px; border:2px solid var(--navy); background:#fff; padding:2px;
-//     display:flex; align-items:center; justify-content:center;
-//     text-align:center; font-size:11px; font-weight:800; color:var(--muted);
-//     overflow:hidden; flex-shrink:0;
-//   }
-//   .photo img { width:100%; height:100%; object-fit:cover; }
-
-//   /* Table */
-//   table.marks { width:100%; border-collapse:collapse; margin-top:${stmtGap}; font-size:${tableFont}; border:1.5px solid var(--navy); }
-//   .marks th, .marks td { border:1px solid #9aa6bd; padding:${rowPad}; }
-//   .marks th { background:var(--navy); color:#fff; font-weight:700; text-align:center; letter-spacing:.3px; }
-//   .marks td.c { text-align:center; }
-//   .marks td.l { text-align:left; padding-left:8px; }
-//   .marks tbody tr:nth-child(even) td { background:rgba(232,237,246,.55); }
-//   .marks tr.total td { background:var(--gold-soft) !important; font-weight:800; color:var(--navy); border-top:1.5px solid var(--navy); }
-//   .marks td.big { font-size:calc(${tableFont} + 1px); }
-
-//   .result-row {
-//     display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;
-//     margin-top:8px; padding:6px 10px;
-//     border:1px solid var(--gold); background:var(--gold-soft);
-//     font-weight:800; font-size:13.5px; color:var(--navy);
-//   }
-//   .result-row .meta-group { display:flex; align-items:center; gap:18px; }
-//   .result-row .fulfilled-tag {
-//     color:var(--success); background:var(--success-bg);
-//     border:1px solid var(--success); padding:2px 8px; font-size:11.5px; letter-spacing:0.6px;
-//   }
-
-//   /* ───────────── FOOTER ───────────── */
-//   .spacer { flex:1; min-height:8px; }
-//   .footer { border-top:2px solid var(--navy); padding-top:10px; }
-//   .footer::before { content:""; display:block; border-top:1px solid var(--gold); margin-top:-12px; margin-bottom:10px; }
-
-//   .footer-grid { display:grid; grid-template-columns:1fr 1.2fr 1fr; align-items:end; gap:12px; }
-
-//   /* left: issue details + stamp */
-//   .f-left { display:flex; align-items:flex-end; gap:10px; }
-//   .issue { font-size:11px; color:var(--muted); line-height:1.6; }
-//   .issue b { color:var(--ink); }
-
-//   /* center: signature */
-//   .f-center { text-align:center; }
-//   .sig-space { height:50px; display:flex; align-items:flex-end; justify-content:center; }
-//   .sig-line { border-top:1.5px solid var(--navy); margin:2px 14px 0; }
-//   .sig-title { font-size:12.5px; font-weight:800; color:var(--navy); margin-top:3px; }
-//   .sig-sub { font-size:9.5px; color:var(--muted); letter-spacing:.4px; }
-
-//   /* right: QR */
-//   .f-right { display:flex; flex-direction:column; align-items:flex-end; }
-//   .qr-box { border:1.5px solid var(--navy); padding:3px; background:#fff; line-height:0; }
-//   .qr-cap { font-size:9px; font-weight:700; color:var(--navy); margin-top:3px; letter-spacing:.4px; text-transform:uppercase; }
-
-//   /* bottom: recognition logos */
-//   .recog { display:flex; justify-content:center; align-items:center; gap:22px; margin-top:10px; padding-top:8px; border-top:1px dashed #b9c1d1; }
-//   .recog-item { display:flex; align-items:center; justify-content:center; }
-//   .note { text-align:center; font-size:8.5px; color:var(--muted); margin-top:6px; letter-spacing:.3px; }
-
-//   @media print {
-//     body { background:none; }
-//     .page { margin:0; }
-//   }
-// </style>
-// </head>
-// <body>
-// <div class="page">
-//  <div class="frame">
-
-//   ${LOGOS.watermark ? `<img class="watermark" src="${escapeHtml(LOGOS.watermark)}" alt="">` : ""}
-
-//   <!-- HEADER -->
-//   <div class="header">
-//     ${slot("emblem", "EMBLEM", 80, 80, true)}
-//     <div class="title">
-//       <h1>BHARAT TECHNICAL COLLEGE OF</h1>
-//       <h2>FIRE ENGG &amp; SAFETY MANAGEMENT</h2>
-//       <p>AN AUTONOMOUS BODY UNDER GOV. ACT<br>ESTABLISHED UNDER ACT 21, 1980 UNDER GOVT UP</p>
-//     </div>
-//   </div>
-
-//   <!-- STATEMENT + DETAILS + PHOTO -->
-//   <div class="stmt-row">
-//     <div class="stmt-left">
-//       <div class="stmt-banner">
-//         <div class="stmt-title">STATEMENT OF MARKS</div>
-       
-//       </div>
-//       <div class="info">
-//         <p>Name of the Candidate: <b>${studentName}</b></p>
-//         <p>Father's Name: <b>${fatherName}</b></p>
-//         <p>Date of Birth: <b>${dateOfBirth}</b></p>
-//         <div class="two">
-//           <p>Roll No: <b>${rollNo}</b></p>
-//           <p>Enrollment No: <b>${enrollmentNo}</b></p>
-//         </div>
-//         <p>Course Name: <b>${courseName}</b></p>
-//         <p>Passing Year: <b>${session}</b></p>
-//         <p>Centre Name: <b>${examinationCenter}</b></p>
-//       </div>
-//     </div>
-//     <div class="photo">
-//       ${
-//         result?.photoUrl
-//           ? `<img src="${escapeHtml(result.photoUrl)}" alt="Candidate" onerror="this.outerHTML='CANDIDATE<br>PHOTO'">`
-//           : "CANDIDATE<br>PHOTO"
-//       }
-//     </div>
-//   </div>
-
-//   <!-- MARKS TABLE -->
-//   <table class="marks">
-//     <thead>
-//       <tr>
-//         <th style="width:12%">Subject<br>Code</th>
-//         <th>Subject Name</th>
-//         <th style="width:11%">Max<br>Marks</th>
-//         <th style="width:13%">Marks<br>Obtained</th>
-//       </tr>
-//     </thead>
-//     <tbody>
-//       ${rowsHtml}
-//       <tr class="total">
-//         <td colspan="2" style="text-align:right;padding-right:10px;">TOTAL MARKS (out of ${totalMarks})</td>
-//         <td class="c big">${totalMarks}</td>
-//         <td class="c big">${obtainedMarks}</td>
-//       </tr>
-//     </tbody>
-//   </table>
-
-//   <div class="result-row">
-//     <span>DIVISION: ${grade}</span>
-   
-//     <span class="meta-group"><span>PERCENTAGE</span><span>${percentage ? `${percentage}%` : ""}</span></span>
-//   </div>
-
-//   <div class="spacer"></div>
-
-//   <!-- FOOTER -->
-//   <div class="footer">
-//     <div class="footer-grid">
-
-//       <!-- Left: place/date + stamp -->
-//       <div class="f-left">
-//         ${slot("stamp", "STAMP", 78, 78, true)}
-//         <div class="issue">
-//           <div>Place: <b>Sonbhadra, U.P.</b></div>
-//           <div>Date: <b>${certificateDate}</b></div>
-//         </div>
-//       </div>
-
-//       <!-- Center: signature -->
-//       <div class="f-center">
-//         <div class="sig-space">${slot("signature", "SIGNATURE", 120, 50)}</div>
-//         <div class="sig-line"></div>
-//         <div class="sig-title">Controller of Examinations</div>
-//         <div class="sig-sub">CENTRAL BOARD OF EXAMINATION</div>
-//       </div>
-
-//       <!-- Right: QR -->
-//       <div class="f-right">
-//         <div class="qr-box">${slot("qr", "QR CODE", 84, 84)}</div>
-//         <div class="qr-cap">Scan to verify</div>
-//       </div>
-//     </div>
-
-//     <!-- Recognition logos -->
-//     <div class="recog">
-//       <div class="recog-item">${slot("govt", "GOVT", 40, 40, true)}</div>
-//       <div class="recog-item">${slot("msme", "MSME", 70, 40)}</div>
-//       <div class="recog-item">${slot("iso", "ISO", 75, 40)}</div>
-//     </div>
-//     <div class="note">This statement of marks is valid only with the official stamp and signature. Verify authenticity by scanning the QR code.</div>
-//   </div>
-
-//  </div>
-// </div>
-
-// <script>
-//   window.addEventListener("load", function () {
-//     const imgs = Array.from(document.images || []);
-//     Promise.all(
-//       imgs.map((img) =>
-//         img.complete
-//           ? Promise.resolve()
-//           : new Promise((res) => {
-//               img.onload = res;
-//               img.onerror = res;
-//             }),
-//       ),
-//     ).then(function () {
-//       setTimeout(function () { window.print(); }, 350);
-//     });
-//   });
-// </script>
-// </body>
-// </html>`;
-
-//   printWindow.document.open();
-//   printWindow.document.write(html);
-//   printWindow.document.close();
-//   setTimeout(() => setIsPrinting(false), 3000);
-// };
-const handlePrint = () => {
-  setIsPrinting(true);
-
-  const printWindow = window.open(
-    "",
-    "_blank",
-    "width=960,height=800,scrollbars=yes",
-  );
-  if (!printWindow) {
-    alert("Please allow popups to print the marksheet");
-    setIsPrinting(false);
-    return;
-  }
-
-  const escapeHtml = (val) =>
-    String(val ?? "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
-
-  // ───────────────────────── LOGO SLOTS ─────────────────────────
-  const LOGOS = {
-    emblem: logo,      // top-left college emblem
-    watermark: logo,   // subtle background watermark
-    signature: "",     // controller signature image (optional)
-    stamp: Result,     // official round seal / stamp
-    qr: VRQR,          // verification QR code
-    msme: msme,        // bottom: MSME logo
-    iso: ISO,          // bottom: ISO badge
-    govt: "",          // bottom: govt logo (optional)
-  };
-  const SHOW_PLACEHOLDERS = false;
-
-  const slot = (key, label, w, h, round = false, extraStyle = "") =>
-    LOGOS[key]
-      ? `<img src="${escapeHtml(LOGOS[key])}" style="width:${w}px;height:${h}px;object-fit:contain;${extraStyle}" alt="${escapeHtml(label)}">`
-      : SHOW_PLACEHOLDERS
-        ? `<div class="slot" style="width:${w}px;height:${h}px;${round ? "border-radius:50%;" : ""}${extraStyle}">${escapeHtml(label)}</div>`
+  const handlePrint = () => {
+    setIsPrinting(true);
+
+    const printWindow = window.open(
+      "",
+      "_blank",
+      "width=960,height=800,scrollbars=yes",
+    );
+    if (!printWindow) {
+      alert("Please allow popups to print the marksheet");
+      setIsPrinting(false);
+      return;
+    }
+
+    const escapeHtml = (val) =>
+      String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+
+    // ───────────────────────── LOGO SLOTS ─────────────────────────
+    const LOGOS = {
+      emblem: logo,
+      watermark: logo,
+      principalSign: "", // principal signature image
+      chairmanSign: "", // chairman signature image
+      principalStamp: stamp, // purple round stamp
+      chairmanStamp: "", // purple round stamp "CHAIRMAN"
+      goldSeal: gold, // gold embossed seal
+      govt: gov, // govt emblem
+      msme: msme,
+      iso: ISO,
+      qr: VRQR,
+    };
+
+    const pic = (key, cls) =>
+      LOGOS[key]
+        ? `<img class="${cls}" src="${escapeHtml(LOGOS[key])}" alt="${key}">`
         : "";
 
-  // ───────────────────── Size tiers (fit cleanly on 1 A4 page) ─────────────────────
-  const subjects = Array.isArray(result?.subjects) ? result.subjects : [];
-  const n = subjects.length;
-  let rowPad = "6px 8px";
-  let tableFont = "12.5px";
-  let infoFont = "12.5px";
-  let infoGap = "4px";
-  let sectionGap = "12px";
+    const slot = (key, label, w, h, extraStyle = "") =>
+      LOGOS[key]
+        ? `<img src="${escapeHtml(LOGOS[key])}" style="width:${w}px;height:${h}px;object-fit:contain;${extraStyle}" alt="${escapeHtml(label)}">`
+        : "";
 
-  if (n > 9 && n <= 13) {
-    rowPad = "4.5px 7px";
-    tableFont = "11.5px";
-    infoFont = "12px";
-    infoGap = "3px";
-    sectionGap = "9px";
-  } else if (n > 13 && n <= 17) {
-    rowPad = "3px 6px";
-    tableFont = "10.5px";
-    infoFont = "11.5px";
-    infoGap = "2.5px";
-    sectionGap = "7px";
-  } else if (n > 17) {
-    rowPad = "2px 5px";
-    tableFont = "9.5px";
-    infoFont = "10.5px";
-    infoGap = "2px";
-    sectionGap = "5px";
-  }
+    // ───────────────────── Size tiers (fit cleanly on 1 A4 page) ─────────────────────
+    const subjects = Array.isArray(result?.subjects) ? result.subjects : [];
+    const n = subjects.length;
+    let rowPad = "6px 8px";
+    let tableFont = "12.5px";
+    let infoFont = "12.5px";
+    let infoGap = "4px";
+    let sectionGap = "12px";
+    let signH = "100px";
 
-  const rowsHtml = subjects
-    .map(
-      (s) => `
+    if (n > 9 && n <= 13) {
+      rowPad = "4.5px 7px";
+      tableFont = "11.5px";
+      infoFont = "12px";
+      infoGap = "3px";
+      sectionGap = "9px";
+    } else if (n > 13 && n <= 17) {
+      rowPad = "3px 6px";
+      tableFont = "10.5px";
+      infoFont = "11.5px";
+      infoGap = "2.5px";
+      sectionGap = "7px";
+      signH = "90px";
+    } else if (n > 17) {
+      rowPad = "2px 5px";
+      tableFont = "9.5px";
+      infoFont = "10.5px";
+      infoGap = "2px";
+      sectionGap = "5px";
+      signH = "80px";
+    }
+
+    const rowsHtml = subjects
+      .map(
+        (s) => `
       <tr>
         <td class="c code-cell">${escapeHtml(s?.code || "-")}</td>
         <td class="l name-cell">${escapeHtml(s?.name || "")}</td>
         <td class="c num-cell">${escapeHtml(s?.maxMarks ?? "")}</td>
         <td class="c num-cell score-cell">${escapeHtml(s?.obtainedMarks ?? "")}</td>
       </tr>`,
-    )
-    .join("");
+      )
+      .join("");
 
-  const studentName = escapeHtml(result?.studentName || "N/A");
-  const fatherName = escapeHtml(result?.fatherName || "N/A");
-  const dateOfBirth = escapeHtml(result?.dateOfBirth || "N/A");
-  const rollNo = escapeHtml(result?.rollNo || "N/A");
-  const enrollmentNo = escapeHtml(result?.enrollmentNo || "N/A");
-  const courseName = escapeHtml((result?.courseName || "N/A").toUpperCase());
-  const session = escapeHtml(result?.session || "N/A");
-  const examinationCenter = escapeHtml(
-    (result?.examinationCenter || "BHARAT TECHNICAL COLLEGE").toUpperCase(),
-  );
-  const totalMarks = escapeHtml(result?.totalMarks ?? 0);
-  const obtainedMarks = escapeHtml(result?.obtainedMarks ?? 0);
-  const grade = escapeHtml((result?.grade || "PASS").toUpperCase());
-  const percentageRaw = result?.percentage ?? "";
-  const percentageText =
-    percentageRaw === ""
-      ? "—"
-      : String(percentageRaw).includes("%")
-        ? escapeHtml(percentageRaw)
-        : `${escapeHtml(percentageRaw)}%`;
-  const certificateDate = escapeHtml(result?.certificateDate || "");
+    const studentName = escapeHtml(result?.studentName || "N/A");
+    const fatherName = escapeHtml(result?.fatherName || "N/A");
+    const dateOfBirth = escapeHtml(result?.dateOfBirth || "N/A");
+    const rollNo = escapeHtml(result?.rollNo);
+    const enrollmentNo = escapeHtml(result?.enrollmentNo || "N/A");
+    const courseName = escapeHtml((result?.courseName || "N/A").toUpperCase());
+    const session = escapeHtml(result?.session || "N/A");
+    const examinationCenter = escapeHtml(
+      (result?.examinationCenter || "BHARAT TECHNICAL COLLEGE").toUpperCase(),
+    );
+    const totalMarks = escapeHtml(result?.totalMarks ?? 0);
+    const obtainedMarks = escapeHtml(result?.obtainedMarks ?? 0);
+    const grade = escapeHtml((result?.grade || "PASS").toUpperCase());
+    const percentageRaw = result?.percentage ?? "";
+    const percentageText =
+      percentageRaw === ""
+        ? "—"
+        : String(percentageRaw).includes("%")
+          ? escapeHtml(percentageRaw)
+          : `${escapeHtml(percentageRaw)}%`;
 
-  // Subtle woven guilloché-style SVG border pattern matching classic academic certificates
-  const borderPatternSvg = encodeURIComponent(
-    `<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'>
+    // Subtle woven guilloché-style SVG border pattern
+    const borderPatternSvg = encodeURIComponent(
+      `<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'>
       <rect width='24' height='24' fill='#efe4c8'/>
       <path d='M0 12 L12 0 L24 12 L12 24 Z' fill='none' stroke='#c8ae74' stroke-width='0.9' opacity='0.65'/>
       <circle cx='12' cy='12' r='3.2' fill='none' stroke='#b39149' stroke-width='0.8' opacity='0.55'/>
@@ -1696,9 +350,9 @@ const handlePrint = () => {
       <circle cx='0' cy='24' r='2' fill='none' stroke='#c8ae74' stroke-width='0.7' opacity='0.45'/>
       <circle cx='24' cy='24' r='2' fill='none' stroke='#c8ae74' stroke-width='0.7' opacity='0.45'/>
     </svg>`,
-  );
+    );
 
-  const html = `<!DOCTYPE html>
+    const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -1751,7 +405,6 @@ const handlePrint = () => {
     box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
   }
 
-  /* Ornamental outer mat inspired by reference frame */
   .outer-mat {
     width: 100%;
     height: 100%;
@@ -1762,7 +415,6 @@ const handlePrint = () => {
     box-shadow: inset 0 0 0 1px rgba(92, 22, 22, 0.25);
   }
 
-  /* Inner certificate sheet */
   .frame {
     width: 100%;
     height: 100%;
@@ -1777,7 +429,6 @@ const handlePrint = () => {
     overflow: hidden;
   }
 
-  /* Delicate innermost hairline border */
   .frame::before {
     content: "";
     position: absolute;
@@ -1792,7 +443,6 @@ const handlePrint = () => {
     z-index: 1;
   }
 
-  /* Subtle corner flourishes */
   .corner {
     position: absolute;
     width: 16px;
@@ -1807,7 +457,6 @@ const handlePrint = () => {
   .corner.bl { bottom: 6px; left: 6px; border-width: 0 0 2.5px 2.5px; }
   .corner.br { bottom: 6px; right: 6px; border-width: 0 2.5px 2.5px 0; }
 
-  /* Watermark */
   .watermark {
     position: absolute;
     top: 54%;
@@ -1820,20 +469,6 @@ const handlePrint = () => {
     filter: sepia(0.35) saturate(0.7);
     pointer-events: none;
     z-index: 0;
-  }
-
-  .slot {
-    border: 1px dashed #8a7e63;
-    color: #776c54;
-    font-size: 9px;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    line-height: 1.2;
-    padding: 2px;
-    background: rgba(255, 255, 255, 0.55);
   }
 
   /* ───── HEADER ───── */
@@ -1886,14 +521,14 @@ const handlePrint = () => {
     letter-spacing: 0.5px;
     margin-top: 1px;
   }
-  .title .accred {
+    .title .accred {
     font-family: 'Inter', sans-serif;
-    font-size: 9.5px;
+    font-size: 11px;
     font-weight: 700;
     color: var(--muted);
-    margin-top: 4px;
-    line-height: 1.35;
-    letter-spacing: 0.55px;
+    margin-top: 5px;
+    line-height: 1.42;
+    letter-spacing: 0.7px;
     text-transform: uppercase;
   }
 
@@ -2036,41 +671,17 @@ const handlePrint = () => {
     border-bottom: 1.5px solid var(--navy);
   }
   .marks th:first-child,
-  .marks td:first-child {
-    border-left: none;
-  }
+  .marks td:first-child { border-left: none; }
   .marks th:last-child,
-  .marks td:last-child {
-    border-right: none;
-  }
+  .marks td:last-child { border-right: none; }
 
-  .marks td.c {
-    text-align: center;
-  }
-  .marks td.l {
-    text-align: left;
-    padding-left: 10px;
-  }
-  .marks td.code-cell {
-    font-weight: 600;
-    color: var(--muted);
-    letter-spacing: 0.3px;
-  }
-  .marks td.name-cell {
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .marks td.num-cell {
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .marks td.score-cell {
-    font-weight: 700;
-    color: var(--navy);
-  }
-  .marks tbody tr:nth-child(even) td {
-    background: var(--paper-tint);
-  }
+  .marks td.c { text-align: center; }
+  .marks td.l { text-align: left; padding-left: 10px; }
+  .marks td.code-cell { font-weight: 600; color: var(--muted); letter-spacing: 0.3px; }
+  .marks td.name-cell { font-weight: 600; color: var(--ink); }
+  .marks td.num-cell { font-weight: 600; color: var(--ink); }
+  .marks td.score-cell { font-weight: 700; color: var(--navy); }
+  .marks tbody tr:nth-child(even) td { background: var(--paper-tint); }
 
   .marks tr.total td {
     background: linear-gradient(180deg, #efe2bf 0%, #e7d7ad 100%) !important;
@@ -2086,7 +697,7 @@ const handlePrint = () => {
     font-size: calc(${tableFont} + 0.5px);
   }
 
-  /* ───── DIVISION & PERCENTAGE SUMMARY BAR ───── */
+  /* ───── DIVISION & PERCENTAGE ───── */
   .result-row {
     display: grid;
     grid-template-columns: 1.45fr 0.85fr 0.45fr;
@@ -2102,9 +713,7 @@ const handlePrint = () => {
     color: var(--maroon);
     border-right: 1px solid var(--border-grid);
   }
-  .result-row .cell-div span {
-    color: var(--navy);
-  }
+  .result-row .cell-div span { color: var(--navy); }
   .result-row .cell-pct-label {
     padding: 6px 10px;
     text-align: right;
@@ -2125,119 +734,109 @@ const handlePrint = () => {
   }
 
   /* ───── FOOTER ───── */
-  .footer {
-    padding-top: 4px;
-  }
-  .footer-grid {
-    display: grid;
-    grid-template-columns: 1.25fr 0.8fr 1fr;
-    align-items: end;
-    gap: 10px;
-  }
+  .footer { padding-top: 4px; }
 
-  .f-left {
-    text-align: left;
-    padding-left: 4px;
-  }
-  .sig-space {
-    height: 36px;
-    display: flex;
-    align-items: flex-end;
-    justify-content: flex-start;
-    padding-left: 8px;
-  }
-  .sig-line {
-    width: 175px;
-    border-top: 1.25px solid var(--navy);
+  .footer-note {
+    text-align: center;
+    font-family: 'Inter', Arial, sans-serif;
+    font-size: 9.5px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    line-height: 1.35;
     margin-bottom: 4px;
   }
-  .sig-title {
-    font-size: 11.5px;
-    font-weight: 800;
-    color: var(--navy);
-    letter-spacing: 0.2px;
-  }
-  .issue-date {
-    font-size: 10.5px;
-    font-weight: 600;
-    color: var(--muted);
-    margin-top: 3px;
+
+  .sign-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 4px;
   }
 
-  .f-center {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    .logos-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(180, 134, 44, 0.4);
   }
-
-  .f-right {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    padding-right: 4px;
-  }
-  .qr-frame {
+    .logos-row img { object-fit: contain; }
+  .sign-block {
     position: relative;
-    padding: 6px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(255, 255, 255, 0.72);
+    width: 215px;
+    height: ${signH};
   }
-  .qr-frame::before,
-  .qr-frame::after {
-    content: "";
+  .sign-block.right { justify-self: end; }
+
+  .sign-img {
     position: absolute;
-    width: 13px;
-    height: 13px;
-    border-color: var(--navy);
-    border-style: solid;
-    pointer-events: none;
+    left: 18px;
+    bottom: 24px;
+    height: 40px;
+    max-width: 150px;
+    object-fit: contain;
+    z-index: 2;
   }
-  .qr-frame::before { top: 0; left: 0; border-width: 2px 0 0 2px; }
-  .qr-frame::after { top: 0; right: 0; border-width: 2px 2px 0 0; }
-  .qr-corners-bottom {
+  .sign-line {
     position: absolute;
-    inset: 0;
-    pointer-events: none;
+    left: 0;
+    right: 0;
+    bottom: 22px;
+    border-top: 1.25px solid var(--ink);
   }
-  .qr-corners-bottom::before,
-  .qr-corners-bottom::after {
-    content: "";
+  .sign-label {
     position: absolute;
-    bottom: 0;
-    width: 13px;
-    height: 13px;
-    border-color: var(--navy);
-    border-style: solid;
-  }
-  .qr-corners-bottom::before { left: 0; border-width: 0 0 2px 2px; }
-  .qr-corners-bottom::after { right: 0; border-width: 0 2px 2px 0; }
-  .qr-cap {
-    font-size: 8px;
-    font-weight: 800;
-    color: var(--navy);
-    margin-top: 3px;
-    letter-spacing: 0.7px;
-    text-transform: uppercase;
-    padding-right: 6px;
+    left: 0;
+    right: 0;
+    bottom: 2px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
   }
 
-  /* Bottom Recognition Badges */
+  .stamp-round {
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    opacity: 0.92;
+    z-index: 1;
+  }
+  .sign-block.left  .stamp-round { right: -28px; bottom: 14px; }
+  .sign-block.right .stamp-round { right: 38px;  bottom: 14px; }
+
+  .gold-seal {
+    position: absolute;
+    width: 94px;
+    height: 94px;
+    object-fit: contain;
+    right: -12px;
+    bottom: 6px;
+    z-index: 3;
+    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.25));
+  }
+
   .recog {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
-    gap: 24px;
-    margin-top: 8px;
-    padding-top: 6px;
-    border-top: 1px solid rgba(180, 134, 44, 0.4);
+    gap: 4px;
+    padding-bottom: 20px;
   }
-  .recog-item {
+  .recog-badges {
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 12px;
   }
+  .recog-badges img { object-fit: contain; }
+  .qr-mini { width: 54px; height: 54px; object-fit: contain; }
 
   @media print {
     body {
@@ -2264,7 +863,7 @@ const handlePrint = () => {
 
     <!-- HEADER -->
     <div class="header">
-      <div class="emblem-wrap">${slot("emblem", "EMBLEM", 78, 78, true)}</div>
+      <div class="emblem-wrap">${slot("emblem", "Emblem", 78, 78)}</div>
       <div class="title">
         <h1>BHARAT TECHNICAL COLLEGE OF</h1>
         <h2>FIRE ENGG &amp; SAFETY MANAGEMENT</h2>
@@ -2273,6 +872,7 @@ const handlePrint = () => {
           ESTABLISHED UNDER ACT 21, 1980 UNDER GOVT. OF U.P.
         </p>
       </div>
+     
     </div>
 
     <!-- STATEMENT HEADING -->
@@ -2363,38 +963,41 @@ const handlePrint = () => {
     <div class="spacer"></div>
 
     <!-- FOOTER -->
-    <div class="footer">
-      <div class="footer-grid">
-        <div class="f-left">
-          <div class="sig-space">${slot("signature", "SIGNATURE", 110, 32)}</div>
-          <div class="sig-line"></div>
-          <div class="sig-title">Controller of Examinations</div>
-          <div class="issue-date">Date: ${certificateDate}</div>
-        </div>
+    <!-- FOOTER -->
+<div class="footer">
+  <div>
+    ${LOGOS.qr ? `<img class="qr-mini" src="${escapeHtml(LOGOS.qr)}" alt="QR">` : ""}
+  </div>
 
-        <div class="f-center">
-          ${slot("stamp", "SEAL", 78, 78, true)}
-        </div>
-
-        <div class="f-right">
-          <div class="qr-frame">
-            <div class="qr-corners-bottom"></div>
-            ${slot("qr", "QR CODE", 72, 72)}
-          </div>
-          
-        </div>
-      </div>
-
-      <div class="recog">
-        ${LOGOS.govt ? `<div class="recog-item">${slot("govt", "GOVT", 36, 36, true)}</div>` : ""}
-        <div class="recog-item">${slot("msme", "MSME", 68, 34)}</div>
-        <div class="recog-item">${slot("iso", "ISO", 68, 34)}</div>
-      </div>
+  <!-- TOP: signatures + stamps -->
+  <div class="sign-row">
+    <div class="sign-block left">
+      ${pic("principalSign", "sign-img")}
+      <div class="sign-line"></div>
+      <div class="sign-label">Principal</div>
+      ${pic("principalStamp", "stamp-round")}
     </div>
 
+    <div class="sign-block right">
+      ${pic("chairmanSign", "sign-img")}
+      <div class="sign-line"></div>
+      <div class="sign-label">Chairman</div>
+      ${pic("chairmanStamp", "stamp-round")}
+      ${pic("goldSeal", "gold-seal")}
+    </div>
   </div>
- </div>
+
+  <!-- BOTTOM: Govt + MSME + ISO -->
+  <div class="logos-row">
+    ${LOGOS.govt ? `<img src="${escapeHtml(LOGOS.govt)}" style="width:38px;height:38px;" alt="Govt">` : ""}
+    ${LOGOS.msme ? `<img src="${escapeHtml(LOGOS.msme)}" style="width:80px;height:34px;" alt="MSME">` : ""}
+    ${LOGOS.iso ? `<img src="${escapeHtml(LOGOS.iso)}" style="width:72px;height:36px;" alt="ISO">` : ""}
+  </div>
 </div>
+
+  </div><!-- /frame -->
+ </div><!-- /outer-mat -->
+</div><!-- /page -->
 
 <script>
   window.addEventListener("load", function () {
@@ -2421,14 +1024,14 @@ const handlePrint = () => {
 </body>
 </html>`;
 
-  printWindow.document.open();
-  printWindow.document.write(html);
-  printWindow.document.close();
-  setTimeout(() => setIsPrinting(false), 3000);
-};
-
-
-{/* <FollowUp label="Want the division text to append 'PASSED' automatically?" query="Append 'PASSED' to the division value when grade is provided, or keep it strictly from result.grade."/> */}
+    printWindow.document.open();
+    printWindow.document.write(html);
+    printWindow.document.close();
+    setTimeout(() => setIsPrinting(false), 3000);
+  };
+  {
+    /* <FollowUp label="Want the division text to append 'PASSED' automatically?" query="Append 'PASSED' to the division value when grade is provided, or keep it strictly from result.grade."/> */
+  }
   const clearSearch = () => {
     setSearchValue("");
     setResult(null);

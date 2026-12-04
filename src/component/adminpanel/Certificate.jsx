@@ -1151,6 +1151,9 @@ import certLogo from '../assets/logonobg.png'
 import msme from '../assets/msme.png'
 import ISO from '../assets/ISO.png'
 import VRQR from '../assets/VRQR.png'
+import gold from '../assets/goldenStamp.png'
+import stamp from '../assets/stamp.png'
+import gov from '../assets/gov.png'
 import Result from '../assets/resultStamp.png'
 
 // Number to words converter
@@ -1259,1425 +1262,66 @@ const Certificate = () => {
     }
   };
 
-  const handlePrint = () => {
-    setIsPrinting(true);
+ const handlePrint = () => {
+  setIsPrinting(true);
 
-    const printWindow = window.open('', '_blank', 'width=900,height=700,scrollbars=yes');
+  const printWindow = window.open(
+    "",
+    "_blank",
+    "width=900,height=700,scrollbars=yes",
+  );
 
-    if (!printWindow) {
-      alert("Please allow popups to print the certificate");
-      setIsPrinting(false);
-      return;
-    }
+  if (!printWindow) {
+    alert("Please allow popups to print the certificate");
+    setIsPrinting(false);
+    return;
+  }
 
-    // const printContent = `
-    //   <!DOCTYPE html>
-    //   <html>
-    //   <head>
-    //     <title>Certificate - ${result?.studentName || 'Student'}</title>
-    //     <meta charset="UTF-8">
-    //     <style>
-    //       @page {
-    //         size: A4;
-    //         margin: 0;
-    //       }
-          
-    //       * {
-    //         margin: 0;
-    //         padding: 0;
-    //         box-sizing: border-box;
-    //       }
-          
-    //       body {
-    //         font-family: 'Times New Roman', serif;
-    //         background: white;
-    //         color: #000;
-    //         -webkit-print-color-adjust: exact;
-    //         print-color-adjust: exact;
-    //         width: 210mm;
-    //         min-height: 297mm;
-    //         margin: 0;
-    //         padding: 0;
-    //       }
-          
-    //       .certificate-container {
-    //         width: 210mm;
-    //         min-height: 297mm;
-    //         margin: 0;
-    //         padding: 15mm 20mm;
-    //         position: relative;
-    //         background: white;
-    //         border: 2px solid #000;
-    //         page-break-inside: avoid;
-    //       }
-          
-    //       /* Certificate border design */
-    //       .border-decorations {
-    //         position: absolute;
-    //         top: 10mm;
-    //         left: 10mm;
-    //         right: 10mm;
-    //         bottom: 10mm;
-    //         border: 3px double #000;
-    //         pointer-events: none;
-    //       }
-          
-    //       /* Header Section */
-    //       .header-section {
-    //         text-align: center;
-    //         margin-bottom: 6px;
-    //         position: relative;
-    //       }
-          
-    //       .logos {
-    //         display: flex;
-    //         justify-content: space-between;
-    //         align-items: center;
-    //         margin-bottom: 12px;
-    //       }
-          
-    //       .college-name {
-    //         font-size: 24px;
-    //         font-weight: bold;
-    //         color: #000;
-    //         margin-bottom: 5px;
-    //         text-transform: uppercase;
-    //         letter-spacing: 1px;
-    //       }
-          
-    //       .college-subtitle {
-    //         font-size: 16px;
-    //         font-weight: bold;
-    //         color: #000;
-    //         margin-bottom: 8px;
-    //         letter-spacing: 0.5px;
-    //       }
-          
-    //       .govt-info {
-    //         font-size: 10px;
-    //         color: #000;
-    //         margin-bottom: 4px;
-    //         line-height: 1.3;
-    //       }
-          
-    //       .address {
-    //         font-size: 10px;
-    //         color: #000;
-    //         margin-bottom: 8px;
-    //         font-weight: 500;
-    //       }
-          
-    //       .website {
-    //         font-size: 10px;
-    //         color: #000;
-    //         margin-bottom: 3px;
-    //       }
-          
-    //       /* Certificate Title */
-    //       .certificate-title {
-    //         text-align: center;
-    //         margin: 20px 0 25px 0;
-    //         border-top: 2px solid #000;
-    //         border-bottom: 2px solid #000;
-    //         padding: 12px 0;
-    //       }
-          
-    //       .certificate-main-title {
-    //         font-size: 28px;
-    //         font-weight: bold;
-    //         text-transform: uppercase;
-    //         letter-spacing: 2px;
-    //         margin-bottom: 8px;
-    //       }
-          
-    //       .certificate-subtitle {
-    //         font-size: 18px;
-    //         font-weight: bold;
-    //         text-transform: uppercase;
-    //         letter-spacing: 1px;
-    //       }
-          
-    //       /* Student Information Section */
-    //       .student-section {
-    //         margin: 25px 0;
-    //         padding: 0 15px;
-    //       }
-          
-    //       .student-info-container {
-    //         display: flex;
-    //         justify-content: space-between;
-    //         align-items: flex-start;
-    //         margin-bottom: 20px;
-    //       }
-          
-    //       .student-details {
-    //         flex: 1;
-    //         margin-right: 20px;
-    //       }
-          
-    //       .student-photo-container {
-    //         width: 100px;
-    //         height: 120px;
-    //         border: 2px solid #000;
-    //         padding: 2px;
-    //         background: white;
-    //         display: flex;
-    //         align-items: center;
-    //         justify-content: center;
-    //         margin-left: 20px;
-    //       }
-          
-    //       .student-photo {
-    //         width: 100%;
-    //         height: 100%;
-    //         object-fit: cover;
-    //       }
-          
-    //       .photo-placeholder {
-    //         width: 100%;
-    //         height: 100%;
-    //         background: #f0f0f0;
-    //         display: flex;
-    //         align-items: center;
-    //         justify-content: center;
-    //         font-size: 10px;
-    //         color: #666;
-    //         text-align: center;
-    //         padding: 5px;
-    //       }
-          
-    //       .certificate-statement {
-    //         font-size: 16px;
-    //         text-align: center;
-    //         margin-bottom: 25px;
-    //         line-height: 1.6;
-    //       }
-          
-    //       .student-name {
-    //         font-size: 24px;
-    //         font-weight: bold;
-    //         text-align: center;
-    //         margin: 15px 0 8px 0;
-    //         text-transform: uppercase;
-    //         letter-spacing: 1px;
-    //       }
-          
-    //       .father-name {
-    //         font-size: 16px;
-    //         text-align: center;
-    //         margin-bottom: 20px;
-    //         font-weight: 500;
-    //       }
-          
-    //       .course-info {
-    //         font-size: 20px;
-    //         font-weight: bold;
-    //         text-align: center;
-    //         margin: 20px 0 25px 0;
-    //         text-transform: uppercase;
-    //       }
-          
-    //       /* Marks Information */
-    //       .marks-section {
-    //         margin: 25px 0;
-    //         padding: 0 20px;
-    //       }
-          
-    //       .marks-grid {
-    //         display: grid;
-    //         grid-template-columns: repeat(2, 1fr);
-    //         gap: 20px;
-    //         margin: 15px 0;
-    //       }
-          
-    //       .marks-item {
-    //         text-align: center;
-    //       }
-          
-    //       .marks-label {
-    //         font-size: 12px;
-    //         color: #000;
-    //         margin-bottom: 4px;
-    //       }
-          
-    //       .marks-value {
-    //         font-size: 18px;
-    //         font-weight: bold;
-    //         padding: 4px;
-    //         border-bottom: 2px solid #000;
-    //       }
-          
-    //       /* Result Summary */
-    //       .result-summary {
-    //         margin: 30px 0;
-    //         padding: 15px;
-    //         text-align: center;
-    //         border-top: 1px solid #000;
-    //         border-bottom: 1px solid #000;
-    //       }
-          
-    //       .grade-section {
-    //         font-size: 18px;
-    //         font-weight: bold;
-    //         margin-bottom: 8px;
-    //       }
-          
-    //       .percentage-section {
-    //         font-size: 22px;
-    //         font-weight: bold;
-    //         color: #000;
-    //         margin-bottom: 15px;
-    //       }
-          
-    //       .session-info {
-    //         font-size: 14px;
-    //         font-weight: 500;
-    //         margin: 10px 0;
-    //       }
-          
-    //       /* Footer Section */
-    //       .footer-section {
-    //         margin-top: 40px;
-    //         padding: 0 20px;
-    //       }
-          
-    //       .signatures {
-    //         display: flex;
-    //         justify-content: space-between;
-    //         margin: 30px 0 20px 0;
-    //       }
-          
-    //       .signature-box {
-    //         text-align: center;
-    //         width: 150px;
-    //       }
-          
-    //       .signature-line {
-    //         border-top: 1px solid #000;
-    //         margin: 40px 0 8px 0;
-    //         padding-top: 8px;
-    //       }
-          
-    //       .signature-label {
-    //         font-size: 12px;
-    //         font-weight: bold;
-    //         margin-top: 4px;
-    //       }
-          
-    //       .date-section {
-    //         text-align: center;
-    //         margin-top: 30px;
-    //         font-size: 14px;
-    //         font-weight: 500;
-    //       }
-          
-    //       .college-stamp {
-    //         text-align: center;
-    //         margin-top: 15px;
-    //       }
-          
-    //       .college-stamp img {
-    //         max-width: 100px;
-    //         height: auto;
-    //       }
-          
-    //       /* Logo sizes */
-    //       .logo-left img {
-    //         width: 70px;
-    //         height: 70px;
-    //         object-fit: contain;
-    //       }
-          
-    //       .logo-right img {
-    //         width: 60px;
-    //         height: 60px;
-    //         object-fit: contain;
-    //       }
-          
-    //       @media print {
-    //         body {
-    //           background: white !important;
-    //           -webkit-print-color-adjust: exact;
-    //           print-color-adjust: exact;
-    //           margin: 0 !important;
-    //           padding: 0 !important;
-    //         }
-            
-    //         .certificate-container {
-    //           border: 2px solid #000 !important;
-    //           box-shadow: none !important;
-    //           page-break-after: avoid;
-    //           page-break-inside: avoid;
-    //         }
-            
-    //         .no-print {
-    //           display: none !important;
-    //         }
-            
-    //         .logos {
-    //           page-break-inside: avoid;
-    //         }
-            
-    //         .student-section {
-    //           page-break-inside: avoid;
-    //         }
-    //       }
-    //     </style>
-    //   </head>
-    //   <body>
-    //     <div class="certificate-container">
-    //       <div class="border-decorations"></div>
-          
-    //       <!-- College Header -->
-    //       <div class="header-section">
-    //         <div class="logos">
-    //           <div class="logo-left">
-    //             <img src="${logo}" alt="College Logo" />
-    //           </div>
-    //           <div class="college-info">
-    //             <div class="college-name">Bharat Technical College</div>
-    //             <div class="college-subtitle">Of Fire Engineering & Management</div>
-    //             <div class="govt-info">
-    //               An Autonomous Body, Under Govt.Act Established Under Act 1882,<br>
-    //               Registered Under Govt of U.P. & Ministry of MSME, Govt of India.<br>
-    //               Registration No. SON/01794/2025-2026. It is also ISO Certified.
-    //             </div>
-    //             <div class="address">
-    //               Pusault, Robertsganj, Sonbhadra, Uttar Pradesh, India, 231216
-    //             </div>
-    //             <div class="website">www.bharattechnicalcollege.com</div>
-    //             <div class="website">bharattechnicalcollege@gmail.com</div>
-    //           </div>
-    //           <div class="logo-right">
-    //             <img src="${ISO}" alt="ISO Certified" />
-    //           </div>
-    //         </div>
-    //       </div>
-          
-    //       <!-- Certificate Title -->
-    //       <div class="certificate-title">
-    //         <div class="certificate-main-title">Certificate of Training</div>
-    //         <div class="certificate-subtitle">This is to Certify that</div>
-    //       </div>
-          
-    //       <!-- Student Information -->
-    //       <div class="student-section">
-    //         <div class="student-info-container">
-    //           <div class="student-details">
-    //             <div class="certificate-statement">
-    //               This is to Certify that
-    //             </div>
-                
-    //             <div class="student-name">
-    //               ${result?.studentName || ''}
-    //             </div>
-                
-    //             <div class="father-name">
-    //               ${result?.fatherPrefix || 'S/O:'} ${result?.fatherName || ''}
-    //             </div>
-                
-    //             <div class="certificate-statement">
-    //               has successfully completed
-    //             </div>
-                
-    //             <div class="course-info">
-    //               ${result?.courseName || ''}
-    //             </div>
-    //           </div>
-              
-    //           <!-- Student Photo -->
-    //           <div class="student-photo-container">
-    //             ${result?.photoUrl ? 
-    //               `<img src="${result.photoUrl}" alt="Student Photo" class="student-photo" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\\'photo-placeholder\\'>PHOTO NOT AVAILABLE</div>';" />` : 
-    //               '<div class="photo-placeholder">PHOTO NOT AVAILABLE</div>'
-    //             }
-    //           </div>
-    //         </div>
-    //       </div>
-          
-    //       <!-- Marks Information -->
-    //       <div class="marks-section">
-    //         <div class="marks-grid">
-    //           <div class="marks-item">
-    //             <div class="marks-label">S. No.</div>
-    //             <div class="marks-value">${result?.serialNo || ''}</div>
-    //           </div>
-              
-    //           <div class="marks-item">
-    //             <div class="marks-label">Enrollment No.</div>
-    //             <div class="marks-value">${result?.enrollmentNo || ''}</div>
-    //           </div>
-              
-    //           <div class="marks-item">
-    //             <div class="marks-label">Total Marks</div>
-    //             <div class="marks-value">${result?.totalMarks || 0}</div>
-    //           </div>
-              
-    //           <div class="marks-item">
-    //             <div class="marks-label">Obtained Marks</div>
-    //             <div class="marks-value">${result?.obtainedMarks || 0}</div>
-    //           </div>
-    //         </div>
-    //       </div>
-          
-    //       <!-- Result Summary -->
-    //       <div class="result-summary">
-    //         <div class="percentage-section">
-    //           Percentage: ${result?.percentage || '0'}%
-    //         </div>
-            
-    //         <div class="grade-section">
-    //           Grade: ${result?.grade || ''}
-    //         </div>
-            
-    //         <div class="session-info">
-    //           Session: ${result?.session || ''}
-    //         </div>
-            
-    //         <div class="session-info">
-    //           Course: ${result?.courseName || ''}
-    //         </div>
-            
-    //         <!--- <div class="session-info">
-    //           College / Branch: Bharat Technical College Robertsganj
-    //         </div> --->
-    //       </div>
-          
-    //       <!-- Footer with Signatures -->
-    //       <div class="footer-section">
-    //         <div class="date-section">
-    //           Issue Date: ${result?.certificateDate || ''}
-    //         </div>
-            
-    //         <div class="signatures">
-    //           <div class="signature-box">
-    //             <div class="signature-line"></div>
-    //             <div class="signature-label">Teacher / Trainer</div>
-    //           </div>
-              
-    //           <div class="signature-box">
-    //             <div class="signature-label">Signature</div>
-    //           </div>
-              
-    //           <div class="signature-box">
-    //             <div class="signature-line"></div>
-    //             <div class="signature-label">Director Signature</div>
-    //           </div>
-    //         </div>
-            
-    //         <div class="college-stamp">
-    //           <img src="${Result}" alt="College Stamp" />
-    //         </div>
-    //       </div>
-    //     </div>
-        
-    //     <script>
-    //       window.onload = function() {
-    //         // Force images to load before printing
-    //         setTimeout(function() { 
-    //           window.print(); 
-    //         }, 1000);
-            
-    //         window.onafterprint = function() { 
-    //           setTimeout(function() { 
-    //             window.close(); 
-    //           }, 500); 
-    //         };
-    //       };
-    //     </script>
-    //   </body>
-    //   </html>
-    // `;
-    
+  const escapeHtml = (val) =>
+    String(val ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
 
+  // Renders an <img> only when the source exists (no broken-image icons)
+  const pic = (src, cls, alt = "") =>
+    src
+      ? `<img class="${cls}" src="${escapeHtml(src)}" alt="${escapeHtml(alt)}">`
+      : "";
 
-    
-//     const printContent = `
-//   <!DOCTYPE html>
-//   <html>
-//   <head>
-//     <title>Certificate - ${result?.studentName || 'Student'}</title>
-//     <meta charset="UTF-8">
-//     <style>
-//       @page {
-//         size: A4;
-//         margin: 15mm;
-//       }
-      
-//       * {
-//         margin: 0;
-//         padding: 0;
-//         box-sizing: border-box;
-//       }
-      
-//       body {
-//        font-family: 'Crimson Text', 'Times New Roman', serif;
-//         background: white;
-//        color: #1a1a2e;
-//         -webkit-print-color-adjust: exact;
-//         print-color-adjust: exact;
-//         width: 210mm;
-//         height: 297mm;
-//         margin: 0 auto;
-//         padding: 0;
-//       }
-      
-//       .certificate-container {
-//         width: 180mm;
-//         min-height: 267mm;
-//         max-height: 267mm;
-//         margin: 0 auto;
-//         padding: 10mm 15mm;
-//         position: relative;
-//         background: white;
-//         border: 2px solid #000;
-//         overflow: hidden;
-//       }
-//         /*water marks*/
-//       .certificate-container::after {
-//   content: "BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM BTCFSM BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM BTCFSM BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM BTCFSM BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM BTCFSM BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM BTCFSM BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM BTCFSM BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM BTCFSM BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM BTCFSM BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM BTCFSM BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM BTCFSM BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM BTCFSM BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM BTCFSM BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM BTCFSM BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM BTCFSM BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM BTCFSM BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM  BTCFSM BTCFSM BTCFSM BTCFSM ";
-//   position: absolute;
-//   inset: 0;
-//   display: flex;
-//   align-items: center;
-//   justify-content: center;
-//   font-size: 30px;
-//   font-weight: 700;
-//   color: rgba(0,0,0,0.03);
-  
-//   pointer-events: none;
-//   z-index:1;
-// }
+  const studentName = escapeHtml(
+    (result?.studentName || "CANDIDATE NAME").toUpperCase(),
+  );
+  const fatherPrefix = escapeHtml(result?.fatherPrefix || "S/O");
+  const fatherName = escapeHtml((result?.fatherName || "").toUpperCase());
+  const enrollmentNo = escapeHtml(result?.enrollmentNo || "N/A");
+  const courseName = escapeHtml(
+    (
+      result?.courseName || "CERTIFICATE IN FIRE ENGINEERING & SAFETY MANAGEMENT"
+    ).toUpperCase(),
+  );
+  const session = escapeHtml(result?.session || "N/A");
+  const certificateDate = escapeHtml(result?.certificateDate || "");
+  const rawGrade = String(result?.grade || "FIRST").trim().toUpperCase();
+  const divisionPhrase = /DIVISION|DISTINCTION/i.test(rawGrade)
+    ? `<strong>${escapeHtml(rawGrade)}</strong>`
+    : `<strong>${escapeHtml(rawGrade)}</strong> division`;
 
-//       /* Certificate border design */
-//       .border-decorations {
-//         position: absolute;
-//         top: 5mm;
-//         left: 5mm;
-//         right: 5mm;
-//         bottom: 5mm;
-//         border: 2px solid #000;
-//         pointer-events: none;
-//       }
-      
-//       /* Header Section - Compact */
-//       .header-section {
-//         text-align: center;
-//         margin-bottom: 5mm;
-//       }
-      
-//       .logos {
-//         display: flex;
-//         justify-content: space-between;
-//         align-items: center;
-//         margin-bottom: 3mm;
-//       }
-      
-//       .college-name {
-//         font-size: 20px;
-//         font-weight: bold;
-//         color: #000;
-//         margin-bottom: 2px;
-//         text-transform: uppercase;
-//         letter-spacing: 1px;
-//       }
-      
-//       .college-subtitle {
-//         font-size: 16px;
-//          font-family: 'Playfair Display', serif;
-//         font-weight: bold;
-//         color: #000;
-//         margin-bottom: 3px;
-//         letter-spacing: 0.5px;
-//       }
-      
-//       .govt-info {
-//         font-size: 12px;
-//         color: #000;
-//         margin-bottom: 2px;
-//         line-height: 1.2;
-//       }
-      
-//       .address {
-//         font-size: 12px;
-//         color: #000;
-//         margin-bottom: 3px;
-//         font-weight: 500;
-//       }
-      
-//       .website {
-//         font-size: 8px;
-//         color: #000;
-//         margin-bottom: 2px;
-//       }
-      
-//       /* Certificate Title */
-//       .certificate-title {
-//         text-align: center;
-//         margin: 10mm 0 8mm 0;
-//         border-top: 2px solid #000;
-//         border-bottom: 2px solid #000;
-//         padding: 4mm 0;
-//       }
-      
-//       .certificate-main-title {
-//         font-size: 22px;
-//         font-weight: bold;
-//         text-transform: uppercase;
-//         letter-spacing: 1px;
-//         margin-bottom: 3px;
-//       }
-      
-//       .certificate-subtitle {
-//         font-size: 16px;
-//         font-weight: bold;
-//         text-transform: uppercase;
-//         letter-spacing: 0.5px;
-//       }
-      
-//       /* Student Information Section - Compact */
-//       .student-section {
-//         margin: 8mm 0;
-//         padding: 0 10mm;
-//       }
-      
-//       .student-info-container {
-//         display: flex;
-//         justify-content: space-between;
-//         align-items: flex-start;
-//         margin-bottom: 5mm;
-//       }
-      
-//       .student-details {
-//         flex: 1;
-//         margin-right: 10mm;
-//       }
-      
-//       .student-photo-container {
-//         width: 100px;
-//         height: 100px;
-//         border: 1px solid #000;
-//         padding: 1px;
-//         background: white;
-//         display: flex;
-//         align-items: center;
-//         justify-content: center;
-//         margin-left: 5mm;
-//         flex-shrink: 0;
-//       }
-      
-//       .student-photo {
-//         width: 100%;
-//         height: 100%;
-//         object-fit: cover;
-//       }
-      
-//       .photo-placeholder {
-//         width: 100%;
-//         height: 100%;
-//         background: #f0f0f0;
-//         display: flex;
-//         align-items: center;
-//         justify-content: center;
-//         font-size: 8px;
-//         color: #666;
-//         text-align: center;
-//         padding: 3px;
-//       }
-      
-//       .certificate-statement {
-//         font-size: 14px;
-//         text-align: center;
-//         margin-bottom: 4mm;
-//         line-height: 1.4;
-//       }
+  const borderPatternSvg = encodeURIComponent(
+    `<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'>
+      <rect width='24' height='24' fill='#efe4c8'/>
+      <path d='M0 12 L12 0 L24 12 L12 24 Z' fill='none' stroke='#c8ae74' stroke-width='0.9' opacity='0.65'/>
+      <circle cx='12' cy='12' r='3.2' fill='none' stroke='#b39149' stroke-width='0.8' opacity='0.55'/>
+      <circle cx='0' cy='0' r='2' fill='none' stroke='#c8ae74' stroke-width='0.7' opacity='0.45'/>
+      <circle cx='24' cy='0' r='2' fill='none' stroke='#c8ae74' stroke-width='0.7' opacity='0.45'/>
+      <circle cx='0' cy='24' r='2' fill='none' stroke='#c8ae74' stroke-width='0.7' opacity='0.45'/>
+      <circle cx='24' cy='24' r='2' fill='none' stroke='#c8ae74' stroke-width='0.7' opacity='0.45'/>
+    </svg>`,
+  );
 
-      
-//       .student-name {
-//         font-size: 18px;
-//         font-weight: bold;
-//         text-align: center;
-//         margin: 3mm 0 2mm 0;
-//         text-transform: uppercase;
-//         letter-spacing: 0.5px;
-//       }
-      
-//       .father-name {
-//         font-size: 14px;
-//         text-align: center;
-//         margin-bottom: 4mm;
-//         font-weight: 500;
-//       }
-      
-//       .course-info {
-//         font-size: 16px;
-//         font-weight: bold;
-//         text-align: center;
-//         margin: 4mm 0 5mm 0;
-//         text-transform: uppercase;
-//       }
-      
-//       /* Marks Information - Compact */
-//       .marks-section {
-//         margin: 5mm 0;
-//         padding: 0 10mm;
-//       }
-      
-//       .marks-grid {
-//         display: grid;
-//         grid-template-columns: repeat(2, 1fr);
-//         gap: 8mm;
-//         margin: 3mm 0;
-//       }
-      
-//       .marks-item {
-//         text-align: center;
-//       }
-      
-//       .marks-label {
-//         font-size: 15px;
-//         color: #000;
-//         margin-bottom: 2px;
-//       }
-      
-//       .marks-value {
-//         font-size: 14px;
-//         font-weight: bold;
-//         padding: 3px;
-//         border-bottom: 1px solid #000;
-//         min-height: 20px;
-//       }
-      
-//       /* Result Summary - Compact */
-//       .result-summary {
-//         margin: 5mm 0;
-//         padding: 3mm;
-//         text-align: center;
-//         border-top: 1px solid #000;
-//         border-bottom: 1px solid #000;
-//       }
-      
-//       .grade-section {
-//         font-size: 14px;
-//         font-weight: bold;
-//         margin-bottom: 2px;
-//       }
-      
-//       .percentage-section {
-//         font-size: 16px;
-//         font-weight: bold;
-//         color: #000;
-//         margin-bottom: 3mm;
-//       }
-      
-//       .session-info {
-//         font-size: 12px;
-//         font-weight: 500;
-//         margin: 2mm 0;
-//       }
-      
-//       /* Footer Section - Compact */
-//       .footer-section {
-//         margin-top: 8mm;
-//         padding: 0 10mm;
-//       }
-      
-//       .signatures {
-//         display: flex;
-//         justify-content: space-between;
-//         margin: 5mm 0 3mm 0;
-//       }
-      
-//       .signature-box {
-//         text-align: center;
-//         width: 120px;
-//       }
-      
-//       .signature-line {
-//         border-top: 1px solid #000;
-//         margin: 25px 0 5px 0;
-//         padding-top: 5px;
-//       }
-      
-//       .signature-label {
-//         font-size: 10px;
-//         font-weight: bold;
-//         margin-top: 2px;
-//       }
-      
-//       .date-section {
-//         text-align: center;
-//         margin-top: 5mm;
-//         font-size: 12px;
-//         font-weight: 500;
-//       }
-      
-//       .college-stamp {
-//         text-align: center;
-//         margin-top: 3mm;
-//       }
-      
-//       .college-stamp img {
-//         max-width: 80px;
-//         height: auto;
-//       }
-      
-//       /* Logo sizes - Smaller */
-//       .logo-left img {
-//         width: 80px;
-//         height: 80px;
-//         object-fit: contain;
-//       }
-      
-//       .logo-right img {
-//         width: 80px;
-//         height: 80px;
-//         object-fit: contain;
-//       }
-      
-//       /* Force single page */
-//       .page-break {
-//         page-break-before: always;
-//       }
-      
-//       @media print {
-//         body {
-//           background: white !important;
-//           -webkit-print-color-adjust: exact;
-//           print-color-adjust: exact;
-//           margin: 0 !important;
-//           padding: 0 !important;
-//           width: 210mm !important;
-//           height: 297mm !important;
-//         }
-        
-//         .certificate-container {
-//           width: 180mm !important;
-//           min-height: 267mm !important;
-//           max-height: 267mm !important;
-//           border: 2px solid #000 !important;
-//           box-shadow: none !important;
-//            background: linear-gradient(135deg, #fffef5 0%, #fefcf3 50%, #fffef5 100%);
-//           page-break-inside: avoid;
-//           page-break-after: avoid;
-//         }
-        
-//         .no-print {
-//           display: none !important;
-//         }
-//       }
-//     </style>
-//   </head>
-//   <body>
-//     <div class="certificate-container">
-//       <div class="border-decorations"></div>
-      
-//       <!-- College Header -->
-//       <div class="header-section">
-//         <div class="logos">
-//           <div class="logo-left">
-//             <img src="${logo}" alt="College Logo" />
-//           </div>
-//           <div class="college-info">
-//             <div class="college-name">Bharat Technical College</div>
-//             <div class="college-subtitle">Of Fire Engineering & Management</div>
-//             <div class="govt-info">
-//               An Autonomous Body, Under Govt.Act Established Under Act 1882,
-//                <div class="govt-info">
-//               Registered Under Govt of U.P. & Ministry of MSME, Govt of India.
-//               </div>
-//               Registration No. SON/01794/2025-2026. It is also ISO Certified.
-//             </div>
-//             <div class="address">
-//               Pusault, Robertsganj, Sonbhadra, Uttar Pradesh, India, 231216
-//             </div>
-//             <!---<div class="website">www.bharattechnicalcollege.com</div>
-//             <div class="website">bharattechnicalcollege@gmail.com</div>--->
-//           </div>
-//           <div class="logo-right">
-//             <img src="${ISO}" alt="ISO Certified" />
-//           </div>
-//         </div>
-//       </div>
-      
-//       <!-- Certificate Title -->
-//       <div class="certificate-title">
-//         <div class="certificate-main-title">Certificate of Training</div>
-//         <div class="certificate-subtitle">This is to Certify that</div>
-//       </div>
-      
-//       <!-- Student Information -->
-//       <div class="student-section">
-//         <div class="student-info-container">
-//           <div class="student-details">
-//             <div class="certificate-statement">
-//               This is to Certify that
-//             </div>
-            
-//             <div class="student-name">
-//               ${result?.studentName || ''}
-//             </div>
-            
-//             <div class="father-name">
-//               ${result?.fatherPrefix || 'S/O:'} ${result?.fatherName || ''}
-//             </div>
-            
-//             <div class="certificate-statement">
-//               has successfully completed
-//             </div>
-            
-//             <div class="course-info">
-//               ${result?.courseName || ''}
-//             </div>
-//           </div>
-          
-//           <!-- Student Photo -->
-//           <div class="student-photo-container">
-//             ${result?.photoUrl ? 
-//               `<img src="${result.photoUrl}" alt="Student Photo" class="student-photo" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\\'photo-placeholder\\'>PHOTO NOT AVAILABLE</div>';" />` : 
-//               '<div class="photo-placeholder">PHOTO NOT AVAILABLE</div>'
-//             }
-//           </div>
-//           <div class="student-photo-container">
-//              ${result?.photoUrl ? 
-//               `<img src="${VRQR}" alt="Student Photo"  class="student-photo" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\\'photo-placeholder\\'>PHOTO NOT AVAILABLE</div>';" />` : 
-//               '<div class="photo-placeholder">PHOTO NOT AVAILABLE</div>'
-//             }
-//           </div>
-//         </div>
-//       </div>
-      
-//       <!-- Marks Information -->
-//       <div class="marks-section">
-//         <div class="marks-grid">
-//           <div class="marks-item">
-//             <div class="marks-label">S. No.</div>
-//             <div class="marks-value">${result?.serialNo || ''}</div>
-//           </div>
-          
-//           <div class="marks-item">
-//             <div class="marks-label">Enrollment No.</div>
-//             <div class="marks-value">${result?.enrollmentNo || ''}</div>
-//           </div>
-          
-//           <div class="marks-item">
-//             <div class="marks-label">Total Marks</div>
-//             <div class="marks-value">${result?.totalMarks || 0}</div>
-//           </div>
-          
-//           <div class="marks-item">
-//             <div class="marks-label">Obtained Marks</div>
-//             <div class="marks-value">${result?.obtainedMarks || 0}</div>
-//           </div>
-//         </div>
-//       </div>
-      
-//       <!-- Result Summary -->
-//       <div class="result-summary">
-//         <div class="percentage-section">
-//           Percentage: ${result?.percentage || '0'}%
-//         </div>
-        
-//         <div class="grade-section">
-//           Grade: ${result?.grade || ''}
-//         </div>
-        
-//         <div class="session-info">
-//           Session: ${result?.session || ''}
-//         </div>
-        
-//         <div class="session-info">
-//           Course: ${result?.courseName || ''}
-//         </div>
-//       </div>
-      
-//       <!-- Footer with Signatures -->
-//       <div class="footer-section">
-//         <div class="date-section">
-//           Issue Date: ${result?.certificateDate || ''}
-//         </div>
-        
-//         <div class="signatures">
-//           <div class="signature-box">
-//             <div class="signature-line"></div>
-//             <div class="signature-label">Teacher / Trainer</div>
-//           </div>
-          
-//           <!---<div class="signature-box">
-//             <div class="signature-label">Signature</div>
-//           </div>--->
-
-//            <div class="college-stamp">
-//           <img src="${Result}" alt="College Stamp" />
-//         </div>
-
-//           <div class="signature-box">
-//             <div class="signature-line"></div>
-//             <div class="signature-label">Director Signature</div>
-//           </div>
-//         </div>
-        
-//        <!--- <div class="college-stamp">
-//           <img src="${Result}" alt="College Stamp" />
-//         </div>--->
-//       </div>
-//     </div>
-    
-//     <script>
-//       window.onload = function() {
-//         // Wait a bit for images to load
-//         setTimeout(function() { 
-//           window.print(); 
-//         }, 800);
-        
-//         window.onafterprint = function() { 
-//           setTimeout(function() { 
-//             window.close(); 
-//           }, 300); 
-//         };
-//       };
-//     </script>
-//   </body>
-//   </html>
-// `;
-
-// const printContent =`<!DOCTYPE html>
-// <html>
-// <head>
-//     <title>Certificate - ${result?.studentName || 'Student'}</title>
-//     <meta charset="UTF-8">
-//     <style>
-//         @import url('https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,700;1,400&family=Poppins:wght@400;700&display=swap');
-
-//         @page {
-//             size: A4;
-//             margin: 0;
-//         }
-
-//         body {
-//             font-family: 'Crimson Text', serif;
-//             background: #ccc;
-//             margin: 0;
-//             padding: 0;
-//             display: flex;
-//             justify-content: center;
-//             align-items: center;
-//         }
-
-//         /* Main Container */
-//         .certificate-container {
-//             width: 210mm;
-//             height: 297mm;
-//             background: white;
-//             position: relative;
-//             box-sizing: border-box;
-//             border: 12px solid #f99b1c; /* Thick orange outer border */
-//             padding: 10mm;
-//             overflow: hidden;
-//             -webkit-print-color-adjust: exact;
-//         }
-
-//         /* Inner Thin Border */
-//         .inner-border {
-//             position: absolute;
-//             top: 5mm;
-//             left: 5mm;
-//             right: 5mm;
-//             bottom: 5mm;
-//             border: 1px solid #333;
-//             pointer-events: none;
-//         }
-
-//         /* Corner Flourishes - Styled like the image */
-//         .corner-flourish {
-//             position: absolute;
-//             width: 60mm;
-//             height: 40mm;
-//             background-repeat: no-repeat;
-//             background-size: contain;
-//             z-index: 5;
-//         }
-//         .top-left { top: 10mm; left: 10mm; transform: scaleX(1); opacity: 0.8; }
-//         .top-right { top: 10mm; right: 10mm; transform: scaleX(-1); opacity: 0.8; }
-//         .bottom-left { bottom: 10mm; left: 10mm; transform: scaleY(-1); opacity: 0.8; }
-//         .bottom-right { bottom: 10mm; right: 10mm; transform: scale(-1); opacity: 0.8; }
-
-//         /* Background Watermark */
-//         .watermark {
-//             position: absolute;
-//             top: 50%;
-//             left: 50%;
-//             transform: translate(-50%, -50%);
-//             width: 140mm;
-//             opacity: 0.08;
-//             z-index: 0;
-//             pointer-events: none;
-//         }
-
-//         /* Header Section */
-//         .header {
-//             text-align: center;
-//             position: relative;
-//             z-index: 10;
-//             margin-top: 5mm;
-//         }
-
-//         .reg-info {
-//             display: flex;
-//             justify-content: space-between;
-//             font-weight: bold;
-//             font-size: 14pt;
-//             padding: 0 10mm;
-//             margin-bottom: 5mm;
-//         }
-
-//         .header-logo { width: 35mm; margin-bottom: 5mm; }
-        
-//         .hindi-title {
-//             font-size: 20pt;
-//             color: #1a3c6c;
-//             margin: 0;
-//             font-weight: bold;
-//         }
-
-//         .eng-title {
-//             font-size: 22pt;
-//             color: #1a3c6c;
-//             margin: 2mm 0;
-//             font-weight: bold;
-//             text-transform: uppercase;
-//         }
-
-//         .sub-header {
-//             font-size: 11pt;
-//             font-weight: bold;
-//             line-height: 1.4;
-//         }
-
-//         /* Certificate Title */
-//         .cert-main-title {
-//             font-size: 38pt;
-//             font-family: 'Crimson Text', serif;
-//             letter-spacing: 4px;
-//             margin: 8mm 0;
-//             font-weight: 700;
-//             color: #333;
-//         }
-
-//         /* Body Content */
-//         .content {
-//             text-align: center;
-//             font-size: 16pt;
-//             line-height: 2;
-//             padding: 0 15mm;
-//             position: relative;
-//             z-index: 10;
-//         }
-
-//         .dotted-line {
-//             border-bottom: 1.5px dotted #000;
-//             display: inline-block;
-//             padding: 0 10px;
-//             font-weight: bold;
-//             text-transform: uppercase;
-//             min-width: 60mm;
-//         }
-
-//         /* Photo & QR Placement */
-//         .qr-code {
-//             position: absolute;
-//             top: 75mm;
-//             left: 20mm;
-//             width: 30mm;
-//             height: 30mm;
-//         }
-
-//         .student-photo {
-//             position: absolute;
-//             top: 75mm;
-//             right: 20mm;
-//             width: 32mm;
-//             height: 40mm;
-//             border: 1px solid #000;
-//             background: #eee;
-//         }
-
-//         .seal-overlay {
-//             position: absolute;
-//             bottom: -5mm;
-//             right: -5mm;
-//             width: 25mm;
-//             opacity: 0.6;
-//         }
-
-//         /* Grades Table */
-//         .grades-box {
-//             position: absolute;
-//             bottom: 65mm;
-//             left: 20mm;
-//             font-size: 10pt;
-//             text-align: left;
-//             line-height: 1.2;
-//             font-family: 'Poppins', sans-serif;
-//         }
-
-//         /* Footer / Signatures */
-//         .footer {
-//             position: absolute;
-//             bottom: 25mm;
-//             width: 100%;
-//             display: flex;
-//             justify-content: space-around;
-//             align-items: flex-end;
-//             padding: 0 10mm;
-//             box-sizing: border-box;
-//         }
-
-//         .sig-box {
-//             text-align: center;
-//             width: 60mm;
-//         }
-
-//         .sig-image {
-//             height: 15mm;
-//             margin-bottom: -2mm;
-//         }
-
-//         .sig-label {
-//             border-top: 1.5px solid #000;
-//             padding-top: 2mm;
-//             font-weight: bold;
-//             font-size: 11pt;
-//             text-transform: uppercase;
-//         }
-
-//         .center-seal-large {
-//             width: 35mm;
-//             margin-bottom: -10mm;
-//         }
-
-//         @media print {
-//             body { background: none; }
-//             .certificate-container { border: 12px solid #f99b1c !important; }
-//         }
-//     </style>
-// </head>
-// <body>
-//     <div class="certificate-container">
-//         <div class="corner-flourish top-left">🌸</div>
-//         <div class="corner-flourish top-right">🌸</div>
-//         <div class="corner-flourish bottom-left">🌸</div>
-//         <div class="corner-flourish bottom-right">🌸</div>
-        
-//         <div class="inner-border"></div>
-
-//         <img src="${logo}" class="watermark" alt="watermark">
-
-//         <div class="reg-info">
-//             <div>रजि संख्या/Register No. &nbsp; <span style="font-family: sans-serif;">${result?.enrollmentNo || 'NSDVE100984168'}</span></div>
-//             <div>दिनांक/Date : &nbsp; <span style="font-family: sans-serif;">${result?.certificateDate || '2023-06-28'}</span></div>
-//         </div>
-
-//         <div class="header">
-//             <img src="${logo}" class="header-logo" alt="Logo">
-//             <h2 class="hindi-title">व्यवसायिक शिक्षा के लिए राष्ट्रीय कौशल विकास</h2>
-//             <h1 class="eng-title">National Skill Development for Vocational Education</h1>
-//             <div class="sub-header">
-//                 An Autonomous, in Collaboration with Skill Council For Vocational Education, Govt of India<br>
-//                 In Associated with NCVTE Foundation, Incorporated with Government of India
-//             </div>
-//             <h1 class="cert-main-title">CERTIFICATE</h1>
-//         </div>
-
-//         <div class="qr-code">
-//             <img src="${VRQR}" style="width:100%;" alt="QR">
-//         </div>
-
-//         <div class="student-photo">
-//             <img src="${result?.photoUrl || ''}" style="width:100%; height:100%; object-fit: cover;" onerror="this.style.display='none'">
-//             <img src="https://cdn-icons-png.flaticon.com/512/5972/5972778.png" class="seal-overlay">
-//         </div>
-
-//         <div class="content">
-//             <p>This is to certify that <span class="dotted-line" style="min-width: 90mm;">&nbsp; ${result?.studentName || ''} &nbsp;</span></p>
-//             <p>has successfully completed the</p>
-//             <p><span class="dotted-line" style="min-width: 130mm;">&nbsp; ${result?.courseName || 'DIPLOMA IN FIRE AND INDUSTRIAL SAFETY'} &nbsp;</span></p>
-//             <p>conducted in the year <span class="dotted-line" style="min-width: 80mm;">&nbsp; ${result?.session || '01-07-2022 to 01-06-2023'} &nbsp;</span></p>
-//             <p>at our Authorised Training Centre</p>
-//             <p><span class="dotted-line" style="min-width: 110mm;">&nbsp; WORLD TECHNICAL INSTITUTE &nbsp;</span></p>
-            
-//             <div style="margin-top: 10mm; line-height: 1.8;">
-//                 <p>and has been placed in <span class="dotted-line" style="min-width: 50mm;">&nbsp; ${result?.grade || 'DISTINCTION'} &nbsp;</span> Division</p>
-//                 <p>with <span class="dotted-line" style="min-width: 50mm;">&nbsp; DISTINCTION &nbsp;</span> Division in Theory and</p>
-//                 <p><span class="dotted-line" style="min-width: 50mm;">&nbsp; DISTINCTION &nbsp;</span> Division in Practicals.</p>
-//             </div>
-//         </div>
-
-//         <div class="grades-box">
-//             AA &nbsp;&nbsp;&nbsp; - Absent<br>
-//             <=39% - Fail<br>
-//             40% &nbsp;&nbsp; - Third Class<br>
-//             41% to 59% - Second Class<br>
-//             60% to 79% - First Class<br>
-//             >=80% - Distinction
-//         </div>
-
-//         <div class="footer">
-//             <div class="sig-box">
-//                 <img src="${result?.directorSig || ''}" class="sig-image" alt=" ">
-//                 <div class="sig-label">
-//                     निदेशक<br>
-//                     Director (Academic)
-//                 </div>
-//             </div>
-
-//             <img src="${logo}" class="center-seal-large" alt="seal">
-
-//             <div class="sig-box">
-//                 <img src="${result?.controllerSig || ''}" class="sig-image" alt=" ">
-//                 <div class="sig-label">
-//                     परीक्षा नियंत्रक<br>
-//                     Controller of Examinations
-//                 </div>
-//             </div>
-//         </div>
-//     </div>
-// </body>
-// </html>`;
-
-// Replace the existing printContent variable inside handlePrint() with this:
-
-const escapeHtml = (val) =>
-  String(val ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-
-const studentName = escapeHtml((result?.studentName || "CANDIDATE NAME").toUpperCase());
-const enrollmentNo = escapeHtml(result?.enrollmentNo || "N/A");
-const courseName = escapeHtml((result?.courseName || "CERTIFICATE IN FIRE ENGINEERING & SAFETY MANAGEMENT").toUpperCase());
-const session = escapeHtml(result?.session || "N/A");
-const certificateDate = escapeHtml(result?.certificateDate || "");
-const rawGrade = String(result?.grade || "FIRST").trim().toUpperCase();
-const divisionPhrase = /DIVISION|DISTINCTION/i.test(rawGrade)
-  ? `<strong>${escapeHtml(rawGrade)}</strong>`
-  : `<strong>${escapeHtml(rawGrade)}</strong> division`;
-
-const borderPatternSvg = encodeURIComponent(
-  `<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'>
-    <rect width='24' height='24' fill='#efe4c8'/>
-    <path d='M0 12 L12 0 L24 12 L12 24 Z' fill='none' stroke='#c8ae74' stroke-width='0.9' opacity='0.65'/>
-    <circle cx='12' cy='12' r='3.2' fill='none' stroke='#b39149' stroke-width='0.8' opacity='0.55'/>
-    <circle cx='0' cy='0' r='2' fill='none' stroke='#c8ae74' stroke-width='0.7' opacity='0.45'/>
-    <circle cx='24' cy='0' r='2' fill='none' stroke='#c8ae74' stroke-width='0.7' opacity='0.45'/>
-    <circle cx='0' cy='24' r='2' fill='none' stroke='#c8ae74' stroke-width='0.7' opacity='0.45'/>
-    <circle cx='24' cy='24' r='2' fill='none' stroke='#c8ae74' stroke-width='0.7' opacity='0.45'/>
-  </svg>`,
-);
-
-const printContent = `<!DOCTYPE html>
+  const printContent = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -3049,7 +1693,6 @@ const printContent = `<!DOCTYPE html>
   .sig-col {
     display: flex;
     align-items: flex-end;
-    gap: 8px;
   }
   .sig-col.right {
     justify-content: flex-end;
@@ -3058,7 +1701,7 @@ const printContent = `<!DOCTYPE html>
   .sig-unit {
     position: relative;
     text-align: center;
-    width: 190px;
+    width: 200px;
   }
   .sig-space {
     height: 46px;
@@ -3066,6 +1709,7 @@ const printContent = `<!DOCTYPE html>
     align-items: flex-end;
     justify-content: center;
     position: relative;
+    z-index: 2;
   }
   .sig-img {
     max-height: 44px;
@@ -3083,6 +1727,29 @@ const printContent = `<!DOCTYPE html>
     font-weight: 800;
     color: var(--navy);
     letter-spacing: 0.5px;
+  }
+
+  /* Stamps overlap the signature line like a real stamped certificate */
+  .stamp-round {
+    position: absolute;
+    width: 88px;
+    height: 88px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    opacity: 0.92;
+    right: -22px;
+    bottom: 10px;
+    z-index: 1;
+  }
+  .gold-seal {
+    position: absolute;
+    width: 96px;
+    height: 96px;
+    object-fit: contain;
+    right: -26px;
+    bottom: 4px;
+    z-index: 3;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
   }
 
   .center-badges {
@@ -3132,13 +1799,11 @@ const printContent = `<!DOCTYPE html>
     <span class="corner bl"></span>
     <span class="corner br"></span>
 
-    <img class="watermark" src="${escapeHtml(certLogo)}" alt="">
+    ${pic(logo, "watermark")}
 
     <!-- HEADER -->
     <div class="header">
-      <div class="emblem-wrap">
-        <img src="${escapeHtml(certLogo)}" alt="College Emblem">
-      </div>
+      <div class="emblem-wrap">${pic(logo, "", "College Emblem")}</div>
       <div class="title">
         <h1>BHARAT TECHNICAL COLLEGE OF</h1>
         <h2>FIRE ENGG &amp; SAFETY MANAGEMENT</h2>
@@ -3154,7 +1819,7 @@ const printContent = `<!DOCTYPE html>
       <div class="qr-col">
         <div class="qr-frame">
           <div class="qr-corners-bottom"></div>
-          <img src="${escapeHtml(VRQR)}" alt="Verification QR">
+          ${pic(VRQR, "", "Verification QR")}
         </div>
         <div class="enroll-tag">Enrollment No.: <b>${enrollmentNo}</b></div>
       </div>
@@ -3181,47 +1846,58 @@ const printContent = `<!DOCTYPE html>
 
     <!-- BODY TEXT -->
     <div class="cert-body">
-      <p class="prose-line">has successfully completed the program of study and has passed the prescribed examinations in</p>
+      <p class="prose-line">${fatherPrefix} ${fatherName ? `<strong>${fatherName}</strong>` : ""} has successfully completed the program of study and has passed the prescribed examinations in</p>
       <div class="course-banner">${courseName}</div>
       <p class="prose-line">conducted by Bharat Technical College of Fire Engg &amp; Safety Management.</p>
-      <p class="prose-line">The student has been awarded the qualification with ${divisionPhrase} in the year <strong>${session}</strong>.</p>
+      <p class="prose-line">The student has been awarded the qualification with ${divisionPhrase}  in the year <strong>${session}</strong>.</p>
     </div>
 
     <div class="spacer"></div>
 
     <!-- FOOTER -->
     <div class="footer">
+      <!-- PRINCIPAL + purple stamp -->
       <div class="sig-col">
         <div class="sig-unit">
           <div class="sig-space">
-            ${result?.directorSig ? `<img src="${escapeHtml(result.directorSig)}" class="sig-img" alt="Principal Signature" onerror="this.style.display='none'">` : ""}
-            
+            ${
+              result?.directorSig
+                ? `<img src="${escapeHtml(result.directorSig)}" class="sig-img" alt="Principal Signature" onerror="this.style.display='none'">`
+                : ""
+            }
           </div>
           <div class="sig-line">
             <div class="sig-label">Principal</div>
           </div>
+          ${pic(stamp, "stamp-round", "Principal Stamp")}
         </div>
       </div>
 
+      <!-- CENTER: Govt + MSME + ISO -->
       <div class="center-badges">
         <div class="badge-row">
-          <img src="${escapeHtml(msme)}" alt="MSME">
-          <img src="${escapeHtml(ISO)}" alt="ISO Certified">
+          ${pic(gov, "", "Government Emblem")}
+          ${pic(msme, "", "MSME")}
+          ${pic(ISO, "", "ISO Certified")}
         </div>
-        ${certificateDate ? `<div class="issue-date">Issued on: ${certificateDate}</div>` : ""}
+        ${certificateDate ? `<div class="issue-date">Issued on:           </div>` : ""}
       </div>
 
+      <!-- CHAIRMAN + gold seal -->
       <div class="sig-col right">
         <div class="sig-unit">
           <div class="sig-space">
-            ${result?.controllerSig ? `<img src="${escapeHtml(result.controllerSig)}" class="sig-img" alt="Chairman Signature" onerror="this.style.display='none'">` : ""}
-            
+            ${
+              result?.controllerSig
+                ? `<img src="${escapeHtml(result.controllerSig)}" class="sig-img" alt="Chairman Signature" onerror="this.style.display='none'">`
+                : ""
+            }
           </div>
           <div class="sig-line">
             <div class="sig-label">Chairman</div>
           </div>
+          ${pic(gold, "gold-seal", "Gold Seal")}
         </div>
-        
       </div>
     </div>
 
@@ -3254,11 +1930,11 @@ const printContent = `<!DOCTYPE html>
 </body>
 </html>`;
 
-    printWindow.document.open();
-    printWindow.document.write(printContent);
-    printWindow.document.close();
-    setTimeout(() => setIsPrinting(false), 3000);
-  };
+  printWindow.document.open();
+  printWindow.document.write(printContent);
+  printWindow.document.close();
+  setTimeout(() => setIsPrinting(false), 3000);
+};
 
   const clearSearch = () => {
     setSearchValue("");
