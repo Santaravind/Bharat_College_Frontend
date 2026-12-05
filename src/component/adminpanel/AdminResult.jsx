@@ -256,9 +256,8 @@ const AdminResult = () => {
       principalSign: "", // principal signature image
       chairmanSign: "", // chairman signature image
       principalStamp: stamp, // purple round stamp
-      chairmanStamp: "", // purple round stamp "CHAIRMAN"
+      chairmanStamp: "", // optional second round stamp
       goldSeal: gold, // gold embossed seal
-      govt: gov, // govt emblem
       msme: msme,
       iso: ISO,
       qr: VRQR,
@@ -282,7 +281,6 @@ const AdminResult = () => {
     let infoFont = "12.5px";
     let infoGap = "4px";
     let sectionGap = "12px";
-    let signH = "100px";
 
     if (n > 9 && n <= 13) {
       rowPad = "4.5px 7px";
@@ -296,14 +294,12 @@ const AdminResult = () => {
       infoFont = "11.5px";
       infoGap = "2.5px";
       sectionGap = "7px";
-      signH = "90px";
     } else if (n > 17) {
       rowPad = "2px 5px";
       tableFont = "9.5px";
       infoFont = "10.5px";
       infoGap = "2px";
       sectionGap = "5px";
-      signH = "80px";
     }
 
     const rowsHtml = subjects
@@ -456,20 +452,20 @@ const AdminResult = () => {
   .corner.tr { top: 6px; right: 6px; border-width: 2.5px 2.5px 0 0; }
   .corner.bl { bottom: 6px; left: 6px; border-width: 0 0 2.5px 2.5px; }
   .corner.br { bottom: 6px; right: 6px; border-width: 0 2.5px 2.5px 0; }
-
-  .watermark {
-    position: absolute;
-    top: 54%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 340px;
-    height: 340px;
-    object-fit: contain;
-    opacity: 0.055;
-    filter: sepia(0.35) saturate(0.7);
-    pointer-events: none;
-    z-index: 0;
-  }
+  
+.watermark {
+  position: absolute;
+  top: 54%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 480px;
+  height: 480px;
+  object-fit: contain;
+  opacity: 0.16;
+  filter: saturate(0.9);
+  pointer-events: none;
+  z-index: 0;
+}
 
   /* ───── HEADER ───── */
   .header {
@@ -521,7 +517,7 @@ const AdminResult = () => {
     letter-spacing: 0.5px;
     margin-top: 1px;
   }
-    .title .accred {
+  .title .accred {
     font-family: 'Inter', sans-serif;
     font-size: 11px;
     font-weight: 700;
@@ -736,107 +732,68 @@ const AdminResult = () => {
   /* ───── FOOTER ───── */
   .footer { padding-top: 4px; }
 
-  .footer-note {
+  .qr-mini { width: 54px; height: 54px; object-fit: contain; }
+
+  /* Principal | Stamp · MSME · ISO · Gold seal | Chairman */
+  .footer-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: end;
+    gap: 10px;
+    padding: 0 2px;
+  }
+  .sig-unit {
     text-align: center;
-    font-family: 'Inter', Arial, sans-serif;
-    font-size: 9.5px;
-    font-weight: 800;
+    width: 100%;
+    max-width: 160px;
+  }
+     .issue-date {
+    text-align: center;
+    padding-right: 160px;
+    font-size: 13px;
+    font-weight: 500;
     color: var(--ink);
     letter-spacing: 0.3px;
-    text-transform: uppercase;
-    line-height: 1.35;
-    margin-bottom: 4px;
+    margin-bottom: 6px;
   }
-
-  .sign-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  padding: 0 4px;
-  }
-
-    .logos-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 22px;
-  margin-top: 6px;
-  padding-top: 6px;
-  border-top: 1px solid rgba(180, 134, 44, 0.4);
-  }
-    .logos-row img { object-fit: contain; }
-  .sign-block {
-    position: relative;
-    width: 215px;
-    height: ${signH};
-  }
-  .sign-block.right { justify-self: end; }
-
-  .sign-img {
-    position: absolute;
-    left: 18px;
-    bottom: 24px;
+  .sig-unit.right { justify-self: end; }
+  .sig-space {
     height: 40px;
-    max-width: 150px;
-    object-fit: contain;
-    z-index: 2;
-  }
-  .sign-line {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 22px;
-    border-top: 1.25px solid var(--ink);
-  }
-  .sign-label {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 2px;
-    text-align: center;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--ink);
-  }
-
-  .stamp-round {
-    position: absolute;
-    width: 90px;
-    height: 90px;
-    object-fit: contain;
-    mix-blend-mode: multiply;
-    opacity: 0.92;
-    z-index: 1;
-  }
-  .sign-block.left  .stamp-round { right: -28px; bottom: 14px; }
-  .sign-block.right .stamp-round { right: 38px;  bottom: 14px; }
-
-  .gold-seal {
-    position: absolute;
-    width: 94px;
-    height: 94px;
-    object-fit: contain;
-    right: -12px;
-    bottom: 6px;
-    z-index: 3;
-    filter: drop-shadow(0 2px 3px rgba(0,0,0,0.25));
-  }
-
-  .recog {
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 4px;
-    padding-bottom: 20px;
+    align-items: flex-end;
+    justify-content: center;
   }
-  .recog-badges {
+  .sign-img {
+    max-height: 40px;
+    max-width: 130px;
+    object-fit: contain;
+  }
+  .sig-line {
+    border-top: 1.25px solid rgba(22, 43, 77, 0.75);
+    margin-top: 3px;
+    padding-top: 5px;
+  }
+  .sig-label {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: 0.3px;
+  }
+
+  .badge-row {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 12px;
   }
-  .recog-badges img { object-fit: contain; }
-  .qr-mini { width: 54px; height: 54px; object-fit: contain; }
+  .badge-row img {
+    width: auto;
+    object-fit: contain;
+  }
+  .b-stamp { height: 68px; mix-blend-mode: multiply; opacity: 0.95; }
+  .b-msme  { height: 22px; max-width: 58px; }
+  .b-iso   { height: 42px; max-width: 54px; }
+  .b-gold  { height: 78px; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.25)); }
 
   @media print {
     body {
@@ -872,7 +829,6 @@ const AdminResult = () => {
           ESTABLISHED UNDER ACT 21, 1980 UNDER GOVT. OF U.P.
         </p>
       </div>
-     
     </div>
 
     <!-- STATEMENT HEADING -->
@@ -963,38 +919,35 @@ const AdminResult = () => {
     <div class="spacer"></div>
 
     <!-- FOOTER -->
-    <!-- FOOTER -->
-<div class="footer">
-  <div>
-    ${LOGOS.qr ? `<img class="qr-mini" src="${escapeHtml(LOGOS.qr)}" alt="QR">` : ""}
-  </div>
+    <div class="footer">
+      <div>
+        ${LOGOS.qr ? `<img class="qr-mini" src="${escapeHtml(LOGOS.qr)}" alt="QR">` : ""}
+      </div>
 
-  <!-- TOP: signatures + stamps -->
-  <div class="sign-row">
-    <div class="sign-block left">
-      ${pic("principalSign", "sign-img")}
-      <div class="sign-line"></div>
-      <div class="sign-label">Principal</div>
-      ${pic("principalStamp", "stamp-round")}
+      <div class="footer-row">
+        <!-- PRINCIPAL -->
+        <div class="sig-unit">
+          <div class="sig-space">${pic("principalSign", "sign-img")}</div>
+          <div class="sig-line"><div class="sig-label">Principal</div></div>
+        </div>
+
+        <!-- CENTER: all logos in one row -->
+        <div class="badge-row">
+          ${pic("principalStamp", "b-stamp")}
+          ${pic("msme", "b-msme")}
+          ${pic("iso", "b-iso")}
+          ${pic("goldSeal", "b-gold")}
+          ${pic("chairmanStamp", "b-stamp")}
+        </div>
+
+        <!-- CHAIRMAN -->
+        <div class="sig-unit right">
+          <div class="sig-space">${pic("chairmanSign", "sign-img")}</div>
+          <div class="sig-line"><div class="sig-label">Chairman</div></div>
+        </div>
+      </div>
     </div>
-
-    <div class="sign-block right">
-      ${pic("chairmanSign", "sign-img")}
-      <div class="sign-line"></div>
-      <div class="sign-label">Chairman</div>
-      ${pic("chairmanStamp", "stamp-round")}
-      ${pic("goldSeal", "gold-seal")}
-    </div>
-  </div>
-
-  <!-- BOTTOM: Govt + MSME + ISO -->
-  <div class="logos-row">
-    ${LOGOS.govt ? `<img src="${escapeHtml(LOGOS.govt)}" style="width:38px;height:38px;" alt="Govt">` : ""}
-    ${LOGOS.msme ? `<img src="${escapeHtml(LOGOS.msme)}" style="width:80px;height:34px;" alt="MSME">` : ""}
-    ${LOGOS.iso ? `<img src="${escapeHtml(LOGOS.iso)}" style="width:72px;height:36px;" alt="ISO">` : ""}
-  </div>
-</div>
-
+  <div class="issue-date">Issued on: </div>
   </div><!-- /frame -->
  </div><!-- /outer-mat -->
 </div><!-- /page -->
@@ -1029,6 +982,7 @@ const AdminResult = () => {
     printWindow.document.close();
     setTimeout(() => setIsPrinting(false), 3000);
   };
+
   {
     /* <FollowUp label="Want the division text to append 'PASSED' automatically?" query="Append 'PASSED' to the division value when grade is provided, or keep it strictly from result.grade."/> */
   }

@@ -1237,7 +1237,7 @@ const Certificate = () => {
         dateOfBirth: formatDate(data["Date of Birth"] || data.dateOfBirth || data["DOB"]),
         photoUrl: data["Photo Url"] || data.photoUrl || data["PhotoURL"] || "",
         enrollmentNo: data["Enrollment No"] || data.enrollmentNo || data["EnrollmentNo"] || "",
-         registrationNo:data["Registration No"]||data.registrationNo,
+        registrationNo:data["Registration No"]||data.registrationNo,
         serialNo: data["Serial No"] || data.serialNo || data["SerialNo"] || "",
         courseName: data["Course Name"] || data.courseName || data["CourseName"] || "ADVANCED DIPLOMA IN COMPUTER APPLICATION",
         session: data.Session || data.session || data["AcademicSession"] || "2025-26",
@@ -1262,7 +1262,680 @@ const Certificate = () => {
     }
   };
 
- const handlePrint = () => {
+//  const handlePrint = () => {
+//   setIsPrinting(true);
+
+//   const printWindow = window.open(
+//     "",
+//     "_blank",
+//     "width=900,height=700,scrollbars=yes",
+//   );
+
+//   if (!printWindow) {
+//     alert("Please allow popups to print the certificate");
+//     setIsPrinting(false);
+//     return;
+//   }
+
+//   const escapeHtml = (val) =>
+//     String(val ?? "")
+//       .replace(/&/g, "&amp;")
+//       .replace(/</g, "&lt;")
+//       .replace(/>/g, "&gt;")
+//       .replace(/"/g, "&quot;")
+//       .replace(/'/g, "&#39;");
+
+//   // Renders an <img> only when the source exists (no broken-image icons)
+//   const pic = (src, cls, alt = "") =>
+//     src
+//       ? `<img class="${cls}" src="${escapeHtml(src)}" alt="${escapeHtml(alt)}">`
+//       : "";
+
+//   const studentName = escapeHtml(
+//     (result?.studentName || "CANDIDATE NAME").toUpperCase(),
+//   );
+//   const fatherPrefix = escapeHtml(result?.fatherPrefix || "S/O");
+//   const fatherName = escapeHtml((result?.fatherName || "").toUpperCase());
+//   const enrollmentNo = escapeHtml(result?.enrollmentNo || "N/A");
+//   const courseName = escapeHtml(
+//     (
+//       result?.courseName || "CERTIFICATE IN FIRE ENGINEERING & SAFETY MANAGEMENT"
+//     ).toUpperCase(),
+//   );
+//   const session = escapeHtml(result?.session || "N/A");
+//   const certificateDate = escapeHtml(result?.certificateDate || "");
+//   const rawGrade = String(result?.grade || "FIRST").trim().toUpperCase();
+//   const divisionPhrase = /DIVISION|DISTINCTION/i.test(rawGrade)
+//     ? `<strong>${escapeHtml(rawGrade)}</strong>`
+//     : `<strong>${escapeHtml(rawGrade)}</strong> division`;
+
+//   const borderPatternSvg = encodeURIComponent(
+//     `<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'>
+//       <rect width='24' height='24' fill='#efe4c8'/>
+//       <path d='M0 12 L12 0 L24 12 L12 24 Z' fill='none' stroke='#c8ae74' stroke-width='0.9' opacity='0.65'/>
+//       <circle cx='12' cy='12' r='3.2' fill='none' stroke='#b39149' stroke-width='0.8' opacity='0.55'/>
+//       <circle cx='0' cy='0' r='2' fill='none' stroke='#c8ae74' stroke-width='0.7' opacity='0.45'/>
+//       <circle cx='24' cy='0' r='2' fill='none' stroke='#c8ae74' stroke-width='0.7' opacity='0.45'/>
+//       <circle cx='0' cy='24' r='2' fill='none' stroke='#c8ae74' stroke-width='0.7' opacity='0.45'/>
+//       <circle cx='24' cy='24' r='2' fill='none' stroke='#c8ae74' stroke-width='0.7' opacity='0.45'/>
+//     </svg>`,
+//   );
+
+//   const printContent = `<!DOCTYPE html>
+// <html lang="en">
+// <head>
+// <meta charset="UTF-8">
+// <title>Certificate - ${studentName}</title>
+// <link rel="preconnect" href="https://fonts.googleapis.com">
+// <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+// <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+// <style>
+//   :root {
+//     --paper: #fcf8ee;
+//     --paper-deep: #f4ead2;
+//     --maroon: #5c1616;
+//     --navy: #162b4d;
+//     --ink: #1b2028;
+//     --muted: #4c5563;
+//     --gold: #b4862c;
+//     --gold-bright: #dfb75c;
+//   }
+
+//   @page {
+//     size: A4 landscape;
+//     margin: 0;
+//   }
+
+//   *, *::before, *::after {
+//     margin: 0;
+//     padding: 0;
+//     box-sizing: border-box;
+//   }
+
+//   body {
+//     font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+//     background: #2b303a;
+//     color: var(--ink);
+//     display: flex;
+//     justify-content: center;
+//     padding: 14px 0;
+//     -webkit-print-color-adjust: exact;
+//     print-color-adjust: exact;
+//   }
+
+//   .page {
+//     width: 297mm;
+//     height: 210mm;
+//     background: #ffffff;
+//     padding: 7mm;
+//     box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+//   }
+
+//   .outer-mat {
+//     width: 100%;
+//     height: 100%;
+//     padding: 4.5mm;
+//     background-image: url("data:image/svg+xml,${borderPatternSvg}");
+//     background-repeat: repeat;
+//     border: 2px solid var(--gold);
+//     box-shadow: inset 0 0 0 1px rgba(92, 22, 22, 0.25);
+//   }
+
+//   .frame {
+//     width: 100%;
+//     height: 100%;
+//     background: radial-gradient(circle at 50% 48%, #fffdf7 0%, var(--paper) 76%, #f5ecda 100%);
+//     border: 2.25px solid var(--navy);
+//     outline: 1.5px solid var(--gold);
+//     outline-offset: -6px;
+//     padding: 8mm 12mm 7mm;
+//     position: relative;
+//     display: flex;
+//     flex-direction: column;
+//     overflow: hidden;
+//   }
+
+//   .frame::before {
+//     content: "";
+//     position: absolute;
+//     inset: 9px;
+//     border: 0.75px solid rgba(180, 134, 44, 0.45);
+//     pointer-events: none;
+//     z-index: 0;
+//   }
+
+//   .frame > *:not(.watermark):not(.corner) {
+//     position: relative;
+//     z-index: 1;
+//   }
+
+//   .corner {
+//     position: absolute;
+//     width: 18px;
+//     height: 18px;
+//     border-color: var(--maroon);
+//     border-style: solid;
+//     z-index: 2;
+//     pointer-events: none;
+//   }
+//   .corner.tl { top: 6px; left: 6px; border-width: 2.5px 0 0 2.5px; }
+//   .corner.tr { top: 6px; right: 6px; border-width: 2.5px 2.5px 0 0; }
+//   .corner.bl { bottom: 6px; left: 6px; border-width: 0 0 2.5px 2.5px; }
+//   .corner.br { bottom: 6px; right: 6px; border-width: 0 2.5px 2.5px 0; }
+
+//   .watermark {
+//     position: absolute;
+//     top: 53%;
+//     left: 50%;
+//     transform: translate(-50%, -50%);
+//     width: 370px;
+//     height: 370px;
+//     object-fit: contain;
+//     opacity: 0.055;
+//     filter: sepia(0.35) saturate(0.7);
+//     pointer-events: none;
+//     z-index: 0;
+//   }
+
+//   /* ───── HEADER ───── */
+//   .header {
+//     display: flex;
+//     align-items: center;
+//     gap: 16px;
+//     padding-bottom: 10px;
+//     border-bottom: 1.75px solid var(--gold);
+//     position: relative;
+//   }
+//   .header::after {
+//     content: "";
+//     position: absolute;
+//     left: 0;
+//     right: 0;
+//     bottom: -4px;
+//     height: 1px;
+//     background: rgba(22, 43, 77, 0.35);
+//   }
+
+//   .emblem-wrap {
+//     width: 96px;
+//     height: 96px;
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+//     flex-shrink: 0;
+//   }
+//   .emblem-wrap img {
+//     width: 94px;
+//     height: 94px;
+//     object-fit: contain;
+//   }
+
+//   .title {
+//     flex: 1;
+//     text-align: center;
+//     padding-right: 54px;
+//   }
+//   .title h1 {
+//     font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+//     font-size: 28px;
+//     font-weight: 800;
+//     color: var(--maroon);
+//     line-height: 1.12;
+//     letter-spacing: 1px;
+//   }
+//   .title h2 {
+//     font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+//     font-size: 23px;
+//     font-weight: 700;
+//     color: var(--navy);
+//     line-height: 1.18;
+//     letter-spacing: 0.75px;
+//     margin-top: 3px;
+//   }
+//   .title .accred {
+//     font-family: 'Inter', sans-serif;
+//     font-size: 11px;
+//     font-weight: 700;
+//     color: var(--muted);
+//     margin-top: 5px;
+//     line-height: 1.42;
+//     letter-spacing: 0.7px;
+//     text-transform: uppercase;
+//   }
+
+//   /* ───── HERO ROW: QR | CERTIFICATE + CANDIDATE | PHOTO ───── */
+//   .hero-row {
+//     display: grid;
+//     grid-template-columns: 205px 1fr 205px;
+//     align-items: start;
+//     gap: 14px;
+//     margin-top: 20px;
+//   }
+
+//   .qr-col {
+//     display: flex;
+//     flex-direction: column;
+//     align-items: flex-start;
+//     gap: 8px;
+//     padding-left: 4px;
+//   }
+//   .qr-frame {
+//     position: relative;
+//     padding: 7px;
+//     display: inline-flex;
+//     align-items: center;
+//     justify-content: center;
+//     background: rgba(255, 255, 255, 0.78);
+//   }
+//   .qr-frame::before,
+//   .qr-frame::after {
+//     content: "";
+//     position: absolute;
+//     width: 13px;
+//     height: 13px;
+//     border-color: var(--navy);
+//     border-style: solid;
+//     pointer-events: none;
+//   }
+//   .qr-frame::before { top: 0; left: 0; border-width: 2px 0 0 2px; }
+//   .qr-frame::after { top: 0; right: 0; border-width: 2px 2px 0 0; }
+//   .qr-corners-bottom {
+//     position: absolute;
+//     inset: 0;
+//     pointer-events: none;
+//   }
+//   .qr-corners-bottom::before,
+//   .qr-corners-bottom::after {
+//     content: "";
+//     position: absolute;
+//     bottom: 0;
+//     width: 13px;
+//     height: 13px;
+//     border-color: var(--navy);
+//     border-style: solid;
+//   }
+//   .qr-corners-bottom::before { left: 0; border-width: 0 0 2px 2px; }
+//   .qr-corners-bottom::after { right: 0; border-width: 0 2px 2px 0; }
+//   .qr-frame img {
+//     width: 94px;
+//     height: 94px;
+//     object-fit: contain;
+//   }
+//   .enroll-tag {
+//     font-size: 12px;
+//     font-weight: 600;
+//     color: var(--muted);
+//     line-height: 1.35;
+//   }
+//   .enroll-tag b {
+//     color: var(--navy);
+//     font-weight: 800;
+//   }
+
+//   .center-hero {
+//     text-align: center;
+//     padding-top: 2px;
+//   }
+//   .cert-word {
+//     font-family: 'Cinzel', Georgia, serif;
+//     font-size: 42px;
+//     font-weight: 800;
+//     color: var(--navy);
+//     letter-spacing: 4.5px;
+//     line-height: 1.05;
+//   }
+//   .cert-rule {
+//     width: 260px;
+//     height: 2px;
+//     margin: 7px auto 12px;
+//     background: linear-gradient(90deg, transparent, var(--gold), transparent);
+//   }
+//   .cert-intro {
+//     font-family: 'Cormorant Garamond', Georgia, serif;
+//     font-style: italic;
+//     font-size: 22px;
+//     font-weight: 600;
+//     color: var(--muted);
+//     margin-bottom: 6px;
+//   }
+//   .candidate-name {
+//     font-family: 'Cinzel', Georgia, serif;
+//     font-size: 27px;
+//     font-weight: 800;
+//     color: var(--maroon);
+//     letter-spacing: 1.2px;
+//     display: inline-block;
+//     padding: 3px 26px 5px;
+//     border-bottom: 1.75px solid var(--gold);
+//   }
+
+//   .photo-col {
+//     display: flex;
+//     justify-content: flex-end;
+//     padding-right: 4px;
+//   }
+//   .photo-wrap {
+//     padding: 3.5px;
+//     border: 1.75px solid var(--navy);
+//     background: #ffffff;
+//     box-shadow: 0 2px 8px rgba(22, 43, 77, 0.14);
+//   }
+//   .photo-box {
+//     width: 106px;
+//     height: 126px;
+//     border: 1px solid var(--gold);
+//     background: #f9f6ee;
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+//     text-align: center;
+//     font-size: 11px;
+//     font-weight: 700;
+//     color: var(--muted);
+//     letter-spacing: 0.7px;
+//     overflow: hidden;
+//   }
+//   .photo-box img {
+//     width: 100%;
+//     height: 100%;
+//     object-fit: cover;
+//   }
+
+//   /* ───── BODY PROSE ───── */
+//   .cert-body {
+//     text-align: center;
+//     margin: 20px auto 0;
+//     max-width: 95%;
+//     line-height: 1.65;
+//   }
+//   .prose-line {
+//     font-family: 'Cormorant Garamond', Georgia, serif;
+//     font-size: 21.5px;
+//     font-weight: 600;
+//     color: var(--ink);
+//     margin-bottom: 3px;
+//   }
+//   .course-banner {
+//     font-family: 'Cinzel', Georgia, serif;
+//     font-size: 19.5px;
+//     font-weight: 800;
+//     color: var(--navy);
+//     letter-spacing: 0.85px;
+//     margin: 9px auto;
+//     padding: 7px 26px;
+//     display: inline-block;
+//     background: linear-gradient(90deg, rgba(244,234,210,0.15), rgba(244,234,210,0.9), rgba(244,234,210,0.15));
+//     border-top: 1.25px solid rgba(180, 134, 44, 0.65);
+//     border-bottom: 1.25px solid rgba(180, 134, 44, 0.65);
+//   }
+//   .prose-line strong {
+//     font-family: 'Inter', sans-serif;
+//     font-size: 17px;
+//     font-weight: 800;
+//     color: var(--maroon);
+//     letter-spacing: 0.45px;
+//   }
+
+//   .spacer {
+//     flex: 1;
+//     min-height: 8px;
+//   }
+
+//   /* ───── FOOTER ───── */
+//   .footer {
+//     display: grid;
+//     grid-template-columns: 1fr auto 1fr;
+//     align-items: end;
+//     gap: 18px;
+//     padding-top: 8px;
+//   }
+
+//   .sig-col {
+//     display: flex;
+//     align-items: flex-end;
+//   }
+//   .sig-col.right {
+//     justify-content: flex-end;
+//   }
+
+//   .sig-unit {
+//     position: relative;
+//     text-align: center;
+//     width: 200px;
+//   }
+//   .sig-space {
+//     height: 46px;
+//     display: flex;
+//     align-items: flex-end;
+//     justify-content: center;
+//     position: relative;
+//     z-index: 2;
+//   }
+//   .sig-img {
+//     max-height: 44px;
+//     max-width: 140px;
+//     object-fit: contain;
+//   }
+//   .sig-line {
+//     border-top: 1.5px solid var(--navy);
+//     margin-top: 3px;
+//     padding-top: 4px;
+//   }
+//   .sig-label {
+//     font-family: 'Inter', sans-serif;
+//     font-size: 13.5px;
+//     font-weight: 800;
+//     color: var(--navy);
+//     letter-spacing: 0.5px;
+//   }
+
+//   /* Stamps overlap the signature line like a real stamped certificate */
+//   .stamp-round {
+//     position: absolute;
+//     width: 88px;
+//     height: 88px;
+//     object-fit: contain;
+//     mix-blend-mode: multiply;
+//     opacity: 0.92;
+//     right: -22px;
+//     bottom: 10px;
+//     z-index: 1;
+//   }
+//   .gold-seal {
+//     position: absolute;
+//     width: 96px;
+//     height: 96px;
+//     object-fit: contain;
+//     right: -26px;
+//     bottom: 4px;
+//     z-index: 3;
+//     filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
+//   }
+
+//   .center-badges {
+//     display: flex;
+//     flex-direction: column;
+//     align-items: center;
+//     gap: 6px;
+//     padding-bottom: 2px;
+//   }
+//   .badge-row {
+//     display: flex;
+//     align-items: center;
+//     justify-content: center;
+//     gap: 24px;
+//   }
+//   .badge-row img {
+//     height: 44px;
+//     width: auto;
+//     max-width: 92px;
+//     object-fit: contain;
+//   }
+//   .issue-date {
+//     font-size: 11px;
+//     font-weight: 600;
+//     color: var(--muted);
+//     letter-spacing: 0.35px;
+//   }
+
+//   @media print {
+//     body {
+//       background: none;
+//       padding: 0;
+//     }
+//     .page {
+//       margin: 0;
+//       box-shadow: none;
+//     }
+//   }
+// </style>
+// </head>
+// <body>
+// <div class="page">
+//  <div class="outer-mat">
+//   <div class="frame">
+//     <span class="corner tl"></span>
+//     <span class="corner tr"></span>
+//     <span class="corner bl"></span>
+//     <span class="corner br"></span>
+
+//     ${pic(logo, "watermark")}
+
+//     <!-- HEADER -->
+//     <div class="header">
+//       <div class="emblem-wrap">${pic(logo, "", "College Emblem")}</div>
+//       <div class="title">
+//         <h1>BHARAT TECHNICAL COLLEGE OF</h1>
+//         <h2>FIRE ENGG &amp; SAFETY MANAGEMENT</h2>
+//         <p class="accred">
+//           AN AUTONOMOUS BODY UNDER GOVT. ACT<br>
+//           ESTABLISHED UNDER ACT 21, 1980 UNDER GOVT. OF U.P.
+//         </p>
+//       </div>
+//     </div>
+
+//     <!-- HERO ROW: QR | CERTIFICATE + NAME | PHOTO -->
+//     <div class="hero-row">
+//       <div class="qr-col">
+//         <div class="qr-frame">
+//           <div class="qr-corners-bottom"></div>
+//           ${pic(VRQR, "", "Verification QR")}
+//         </div>
+//         <div class="enroll-tag">Enrollment No.: <b>${enrollmentNo}</b></div>
+//       </div>
+
+//       <div class="center-hero">
+//         <div class="cert-word">CERTIFICATE</div>
+//         <div class="cert-rule"></div>
+//         <div class="cert-intro">This is to certify that</div>
+//         <div class="candidate-name">${studentName}</div>
+//       </div>
+
+//       <div class="photo-col">
+//         <div class="photo-wrap">
+//           <div class="photo-box">
+//             ${
+//               result?.photoUrl
+//                 ? `<img src="${escapeHtml(result.photoUrl)}" alt="Candidate Photo" onerror="this.outerHTML='PHOTO'">`
+//                 : "PHOTO"
+//             }
+//           </div>
+//         </div>
+//       </div>
+//     </div>
+
+//     <!-- BODY TEXT -->
+//     <div class="cert-body">
+//       <p class="prose-line">${fatherPrefix} ${fatherName ? `<strong>${fatherName}</strong>` : ""} has successfully completed the program of study and has passed the prescribed examinations in</p>
+//       <div class="course-banner">${courseName}</div>
+//       <p class="prose-line">conducted by Bharat Technical College of Fire Engg &amp; Safety Management.</p>
+//       <p class="prose-line">The student has been awarded the qualification with ${divisionPhrase}  in the year <strong>${session}</strong>.</p>
+//     </div>
+
+//     <div class="spacer"></div>
+
+//     <!-- FOOTER -->
+//     <div class="footer">
+//       <!-- PRINCIPAL + purple stamp -->
+//       <div class="sig-col">
+//         <div class="sig-unit">
+//           <div class="sig-space">
+//             ${
+//               result?.directorSig
+//                 ? `<img src="${escapeHtml(result.directorSig)}" class="sig-img" alt="Principal Signature" onerror="this.style.display='none'">`
+//                 : ""
+//             }
+//           </div>
+//           <div class="sig-line">
+//             <div class="sig-label">Principal</div>
+//           </div>
+//           ${pic(stamp, "stamp-round", "Principal Stamp")}
+//         </div>
+//       </div>
+
+//       <!-- CENTER: Govt + MSME + ISO -->
+//       <div class="center-badges">
+//         <div class="badge-row">
+//           ${pic(msme, "", "MSME")}
+//           ${pic(ISO, "", "ISO Certified")}
+//         </div>
+//         ${certificateDate ? `<div class="issue-date">Issued on:           </div>` : ""}
+//       </div>
+
+//       <!-- CHAIRMAN + gold seal -->
+//       <div class="sig-col right">
+//         <div class="sig-unit">
+//           <div class="sig-space">
+//             ${
+//               result?.controllerSig
+//                 ? `<img src="${escapeHtml(result.controllerSig)}" class="sig-img" alt="Chairman Signature" onerror="this.style.display='none'">`
+//                 : ""
+//             }
+//           </div>
+//           <div class="sig-line">
+//             <div class="sig-label">Chairman</div>
+//           </div>
+//           ${pic(gold, "gold-seal", "Gold Seal")}
+//         </div>
+//       </div>
+//     </div>
+
+//   </div>
+//  </div>
+// </div>
+
+// <script>
+//   window.addEventListener("load", function () {
+//     const imgs = Array.from(document.images || []);
+//     const imgReady = Promise.all(
+//       imgs.map((img) =>
+//         img.complete
+//           ? Promise.resolve()
+//           : new Promise((res) => {
+//               img.onload = res;
+//               img.onerror = res;
+//             }),
+//       ),
+//     );
+//     const fontsReady = document.fonts
+//       ? Promise.race([document.fonts.ready, new Promise((res) => setTimeout(res, 1500))])
+//       : Promise.resolve();
+
+//     Promise.all([imgReady, fontsReady]).then(function () {
+//       setTimeout(function () { window.print(); }, 350);
+//     });
+//   });
+// </script>
+// </body>
+// </html>`;
+
+//   printWindow.document.open();
+//   printWindow.document.write(printContent);
+//   printWindow.document.close();
+//   setTimeout(() => setIsPrinting(false), 3000);
+// };
+
+const handlePrint = () => {
   setIsPrinting(true);
 
   const printWindow = window.open(
@@ -1285,6 +1958,11 @@ const Certificate = () => {
       .replace(/"/g, "&quot;")
       .replace(/'/g, "&#39;");
 
+  const titleCase = (s) =>
+    String(s || "")
+      .toLowerCase()
+      .replace(/(^|[\s,])([a-z])/g, (m, a, b) => a + b.toUpperCase());
+
   // Renders an <img> only when the source exists (no broken-image icons)
   const pic = (src, cls, alt = "") =>
     src
@@ -1294,7 +1972,7 @@ const Certificate = () => {
   const studentName = escapeHtml(
     (result?.studentName || "CANDIDATE NAME").toUpperCase(),
   );
-  const fatherPrefix = escapeHtml(result?.fatherPrefix || "S/O");
+  const fatherPrefix = escapeHtml((result?.fatherPrefix || "S/O").toUpperCase());
   const fatherName = escapeHtml((result?.fatherName || "").toUpperCase());
   const enrollmentNo = escapeHtml(result?.enrollmentNo || "N/A");
   const courseName = escapeHtml(
@@ -1304,10 +1982,24 @@ const Certificate = () => {
   );
   const session = escapeHtml(result?.session || "N/A");
   const certificateDate = escapeHtml(result?.certificateDate || "");
-  const rawGrade = String(result?.grade || "FIRST").trim().toUpperCase();
-  const divisionPhrase = /DIVISION|DISTINCTION/i.test(rawGrade)
-    ? `<strong>${escapeHtml(rawGrade)}</strong>`
-    : `<strong>${escapeHtml(rawGrade)}</strong> division`;
+
+  // Shows both: "Grade B+, First Division"
+  // Needs result.grade (e.g. "B+") and result.division (e.g. "First")
+  const rawGrade = String(result?.grade || "").trim();
+  const rawDivision = String(result?.division || "").trim();
+  const gradePart = rawGrade
+    ? /^grade/i.test(rawGrade)
+      ? rawGrade
+      : `Grade ${rawGrade}`
+    : "";
+  const divisionPart = rawDivision
+    ? /DIVISION|DISTINCTION/i.test(rawDivision)
+      ? rawDivision
+      : `${rawDivision} Division`
+    : "";
+  const awardText =
+    [gradePart, divisionPart].filter(Boolean).join(", ") || "First Division";
+  const awardPhrase = escapeHtml(titleCase(awardText));
 
   const borderPatternSvg = encodeURIComponent(
     `<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'>
@@ -1332,13 +2024,11 @@ const Certificate = () => {
 <style>
   :root {
     --paper: #fcf8ee;
-    --paper-deep: #f4ead2;
-    --maroon: #5c1616;
+    --maroon: #4d1420;
     --navy: #162b4d;
     --ink: #1b2028;
     --muted: #4c5563;
     --gold: #b4862c;
-    --gold-bright: #dfb75c;
   }
 
   @page {
@@ -1366,7 +2056,7 @@ const Certificate = () => {
   .page {
     width: 297mm;
     height: 210mm;
-    background: #ffffff;
+    background: #fbf7ec;
     padding: 7mm;
     box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
   }
@@ -1377,62 +2067,39 @@ const Certificate = () => {
     padding: 4.5mm;
     background-image: url("data:image/svg+xml,${borderPatternSvg}");
     background-repeat: repeat;
-    border: 2px solid var(--gold);
-    box-shadow: inset 0 0 0 1px rgba(92, 22, 22, 0.25);
+    border: 1.5px solid var(--gold);
+    box-shadow: inset 0 0 0 1px rgba(92, 22, 22, 0.2);
   }
 
   .frame {
     width: 100%;
     height: 100%;
     background: radial-gradient(circle at 50% 48%, #fffdf7 0%, var(--paper) 76%, #f5ecda 100%);
-    border: 2.25px solid var(--navy);
-    outline: 1.5px solid var(--gold);
+    border: 1.5px solid var(--gold);
+    outline: 1px solid rgba(180, 134, 44, 0.55);
     outline-offset: -6px;
-    padding: 8mm 12mm 7mm;
+    padding: 8mm 12mm 6mm;
     position: relative;
     display: flex;
     flex-direction: column;
     overflow: hidden;
   }
 
-  .frame::before {
-    content: "";
-    position: absolute;
-    inset: 9px;
-    border: 0.75px solid rgba(180, 134, 44, 0.45);
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .frame > *:not(.watermark):not(.corner) {
+  .frame > *:not(.watermark) {
     position: relative;
     z-index: 1;
   }
 
-  .corner {
-    position: absolute;
-    width: 18px;
-    height: 18px;
-    border-color: var(--maroon);
-    border-style: solid;
-    z-index: 2;
-    pointer-events: none;
-  }
-  .corner.tl { top: 6px; left: 6px; border-width: 2.5px 0 0 2.5px; }
-  .corner.tr { top: 6px; right: 6px; border-width: 2.5px 2.5px 0 0; }
-  .corner.bl { bottom: 6px; left: 6px; border-width: 0 0 2.5px 2.5px; }
-  .corner.br { bottom: 6px; right: 6px; border-width: 0 2.5px 2.5px 0; }
-
   .watermark {
     position: absolute;
-    top: 53%;
+    top: 54%;
     left: 50%;
     transform: translate(-50%, -50%);
-    width: 370px;
-    height: 370px;
+    width: 440px;
+    height: 440px;
     object-fit: contain;
-    opacity: 0.055;
-    filter: sepia(0.35) saturate(0.7);
+    opacity: 0.08;
+    filter: sepia(0.35) saturate(0.8);
     pointer-events: none;
     z-index: 0;
   }
@@ -1443,7 +2110,7 @@ const Certificate = () => {
     align-items: center;
     gap: 16px;
     padding-bottom: 10px;
-    border-bottom: 1.75px solid var(--gold);
+    border-bottom: 1.75px solid #c8ae74;
     position: relative;
   }
   .header::after {
@@ -1457,16 +2124,16 @@ const Certificate = () => {
   }
 
   .emblem-wrap {
-    width: 96px;
-    height: 96px;
+    width: 92px;
+    height: 92px;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
   }
   .emblem-wrap img {
-    width: 94px;
-    height: 94px;
+    width: 90px;
+    height: 90px;
     object-fit: contain;
   }
 
@@ -1477,7 +2144,7 @@ const Certificate = () => {
   }
   .title h1 {
     font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
-    font-size: 28px;
+    font-size: 29px;
     font-weight: 800;
     color: var(--maroon);
     line-height: 1.12;
@@ -1485,7 +2152,7 @@ const Certificate = () => {
   }
   .title h2 {
     font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
-    font-size: 23px;
+    font-size: 22px;
     font-weight: 700;
     color: var(--navy);
     line-height: 1.18;
@@ -1495,29 +2162,28 @@ const Certificate = () => {
   .title .accred {
     font-family: 'Inter', sans-serif;
     font-size: 11px;
-    font-weight: 700;
-    color: var(--muted);
+    font-weight: 600;
+    color: var(--ink);
     margin-top: 5px;
-    line-height: 1.42;
-    letter-spacing: 0.7px;
+    line-height: 1.4;
+    letter-spacing: 0.3px;
     text-transform: uppercase;
   }
 
   /* ───── HERO ROW: QR | CERTIFICATE + CANDIDATE | PHOTO ───── */
   .hero-row {
     display: grid;
-    grid-template-columns: 205px 1fr 205px;
+    grid-template-columns: 190px 1fr 190px;
     align-items: start;
     gap: 14px;
-    margin-top: 20px;
+    margin-top: 14px;
   }
 
   .qr-col {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 8px;
-    padding-left: 4px;
+    gap: 6px;
   }
   .qr-frame {
     position: relative;
@@ -1533,7 +2199,7 @@ const Certificate = () => {
     position: absolute;
     width: 13px;
     height: 13px;
-    border-color: var(--navy);
+    border-color: var(--ink);
     border-style: solid;
     pointer-events: none;
   }
@@ -1551,25 +2217,26 @@ const Certificate = () => {
     bottom: 0;
     width: 13px;
     height: 13px;
-    border-color: var(--navy);
+    border-color: var(--ink);
     border-style: solid;
   }
   .qr-corners-bottom::before { left: 0; border-width: 0 0 2px 2px; }
   .qr-corners-bottom::after { right: 0; border-width: 0 2px 2px 0; }
   .qr-frame img {
-    width: 94px;
-    height: 94px;
+    width: 100px;
+    height: 100px;
     object-fit: contain;
   }
   .enroll-tag {
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--muted);
-    line-height: 1.35;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink);
+    line-height: 1.3;
   }
   .enroll-tag b {
-    color: var(--navy);
-    font-weight: 800;
+    display: block;
+    font-weight: 700;
+    letter-spacing: 0.3px;
   }
 
   .center-hero {
@@ -1581,49 +2248,47 @@ const Certificate = () => {
     font-size: 42px;
     font-weight: 800;
     color: var(--navy);
-    letter-spacing: 4.5px;
+    letter-spacing: 5px;
     line-height: 1.05;
   }
   .cert-rule {
-    width: 260px;
-    height: 2px;
-    margin: 7px auto 12px;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    width: 300px;
+    height: 1px;
+    margin: 6px auto 10px;
+    background: linear-gradient(90deg, transparent, rgba(22, 43, 77, 0.6), transparent);
   }
   .cert-intro {
     font-family: 'Cormorant Garamond', Georgia, serif;
     font-style: italic;
-    font-size: 22px;
+    font-size: 21px;
     font-weight: 600;
     color: var(--muted);
-    margin-bottom: 6px;
+    margin-bottom: 4px;
   }
   .candidate-name {
     font-family: 'Cinzel', Georgia, serif;
     font-size: 27px;
-    font-weight: 800;
-    color: var(--maroon);
-    letter-spacing: 1.2px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 1.5px;
     display: inline-block;
-    padding: 3px 26px 5px;
-    border-bottom: 1.75px solid var(--gold);
+    padding: 2px 30px 4px;
+    border-bottom: 1.25px solid rgba(22, 43, 77, 0.55);
   }
 
   .photo-col {
     display: flex;
     justify-content: flex-end;
-    padding-right: 4px;
   }
   .photo-wrap {
-    padding: 3.5px;
-    border: 1.75px solid var(--navy);
+    padding: 3px;
+    border: 1px solid #c9c2b0;
     background: #ffffff;
-    box-shadow: 0 2px 8px rgba(22, 43, 77, 0.14);
+    box-shadow: 0 2px 8px rgba(22, 43, 77, 0.18);
   }
   .photo-box {
-    width: 106px;
-    height: 126px;
-    border: 1px solid var(--gold);
+    width: 112px;
+    height: 134px;
     background: #f9f6ee;
     display: flex;
     align-items: center;
@@ -1644,41 +2309,63 @@ const Certificate = () => {
   /* ───── BODY PROSE ───── */
   .cert-body {
     text-align: center;
-    margin: 20px auto 0;
-    max-width: 95%;
-    line-height: 1.65;
+    margin: 4px auto 0;
+    max-width: 96%;
+    line-height: 1.5;
+  }
+  .father-line {
+    font-family: 'Inter', sans-serif;
+    font-size: 17.5px;
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
   }
   .prose-line {
     font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 21.5px;
+    font-size: 21px;
     font-weight: 600;
     color: var(--ink);
-    margin-bottom: 3px;
-  }
-  .course-banner {
-    font-family: 'Cinzel', Georgia, serif;
-    font-size: 19.5px;
-    font-weight: 800;
-    color: var(--navy);
-    letter-spacing: 0.85px;
-    margin: 9px auto;
-    padding: 7px 26px;
-    display: inline-block;
-    background: linear-gradient(90deg, rgba(244,234,210,0.15), rgba(244,234,210,0.9), rgba(244,234,210,0.15));
-    border-top: 1.25px solid rgba(180, 134, 44, 0.65);
-    border-bottom: 1.25px solid rgba(180, 134, 44, 0.65);
+    margin-bottom: 2px;
   }
   .prose-line strong {
     font-family: 'Inter', sans-serif;
-    font-size: 17px;
+    font-size: 16.5px;
     font-weight: 800;
-    color: var(--maroon);
-    letter-spacing: 0.45px;
+    color: var(--ink);
+    letter-spacing: 0.3px;
+  }
+  .course-banner {
+    display: block;
+    width: max-content;
+    min-width: 66%;
+    max-width: 94%;
+    margin: 10px auto;
+    padding: 7px 26px;
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.3;
+    color: var(--navy);
+    letter-spacing: 0.85px;
+    background: linear-gradient(90deg, rgba(232,218,184,0.55), rgba(244,234,210,0.95), rgba(232,218,184,0.55));
+    border-top: 1.25px solid rgba(180, 134, 44, 0.65);
+    border-bottom: 1.25px solid rgba(180, 134, 44, 0.65);
   }
 
   .spacer {
     flex: 1;
-    min-height: 8px;
+    min-height: 6px;
+  }
+
+  .issue-date {
+    text-align: center;
+    padding-right: 160px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: 0.3px;
+    margin-bottom: 6px;
   }
 
   /* ───── FOOTER ───── */
@@ -1686,8 +2373,7 @@ const Certificate = () => {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: end;
-    gap: 18px;
-    padding-top: 8px;
+    gap: 14px;
   }
 
   .sig-col {
@@ -1699,17 +2385,14 @@ const Certificate = () => {
   }
 
   .sig-unit {
-    position: relative;
     text-align: center;
-    width: 200px;
+    width: 210px;
   }
   .sig-space {
-    height: 46px;
+    height: 44px;
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    position: relative;
-    z-index: 2;
   }
   .sig-img {
     max-height: 44px;
@@ -1717,66 +2400,33 @@ const Certificate = () => {
     object-fit: contain;
   }
   .sig-line {
-    border-top: 1.5px solid var(--navy);
+    border-top: 1.5px solid rgba(22, 43, 77, 0.75);
     margin-top: 3px;
-    padding-top: 4px;
+    padding-top: 6px;
   }
   .sig-label {
     font-family: 'Inter', sans-serif;
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 800;
     color: var(--navy);
-    letter-spacing: 0.5px;
+    letter-spacing: 0.4px;
   }
 
-  /* Stamps overlap the signature line like a real stamped certificate */
-  .stamp-round {
-    position: absolute;
-    width: 88px;
-    height: 88px;
-    object-fit: contain;
-    mix-blend-mode: multiply;
-    opacity: 0.92;
-    right: -22px;
-    bottom: 10px;
-    z-index: 1;
-  }
-  .gold-seal {
-    position: absolute;
-    width: 96px;
-    height: 96px;
-    object-fit: contain;
-    right: -26px;
-    bottom: 4px;
-    z-index: 3;
-    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
-  }
-
-  .center-badges {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    padding-bottom: 2px;
-  }
+  /* Center row: Stamp | MSME | ISO | Gold seal */
   .badge-row {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 24px;
+    gap: 26px;
   }
   .badge-row img {
-    height: 44px;
     width: auto;
-    max-width: 92px;
     object-fit: contain;
   }
-  .issue-date {
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--muted);
-    letter-spacing: 0.35px;
-  }
+  .b-stamp { height: 92px; mix-blend-mode: multiply; opacity: 0.95; }
+  .b-msme  { height: 30px; max-width: 90px; }
+  .b-iso   { height: 56px; max-width: 70px; }
+  .b-gold  { height: 104px; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25)); }
 
   @media print {
     body {
@@ -1794,10 +2444,6 @@ const Certificate = () => {
 <div class="page">
  <div class="outer-mat">
   <div class="frame">
-    <span class="corner tl"></span>
-    <span class="corner tr"></span>
-    <span class="corner bl"></span>
-    <span class="corner br"></span>
 
     ${pic(logo, "watermark")}
 
@@ -1821,7 +2467,7 @@ const Certificate = () => {
           <div class="qr-corners-bottom"></div>
           ${pic(VRQR, "", "Verification QR")}
         </div>
-        <div class="enroll-tag">Enrollment No.: <b>${enrollmentNo}</b></div>
+        <div class="enroll-tag">Enrollment No.:<b>${enrollmentNo}</b></div>
       </div>
 
       <div class="center-hero">
@@ -1846,17 +2492,20 @@ const Certificate = () => {
 
     <!-- BODY TEXT -->
     <div class="cert-body">
-      <p class="prose-line">${fatherPrefix} ${fatherName ? `<strong>${fatherName}</strong>` : ""} has successfully completed the program of study and has passed the prescribed examinations in</p>
+      ${fatherName ? `<p class="father-line">${fatherPrefix} ${fatherName}</p>` : ""}
+      <p class="prose-line">has successfully completed the program of study and has passed the prescribed examinations in</p>
       <div class="course-banner">${courseName}</div>
-      <p class="prose-line">conducted by Bharat Technical College of Fire Engg &amp; Safety Management.</p>
-      <p class="prose-line">The student has been awarded the qualification with ${divisionPhrase}  in the year <strong>${session}</strong>.</p>
+      <p class="prose-line">conducted by <strong>Bharat Technical College of Fire Engg &amp; Safety Management.</strong></p>
+      <p class="prose-line">The student has been awarded the qualification with <strong>${awardPhrase}</strong> in the year<br><strong>${session}.</strong></p>
     </div>
 
     <div class="spacer"></div>
 
+    <div class="issue-date">Issued on: </div>
+
     <!-- FOOTER -->
     <div class="footer">
-      <!-- PRINCIPAL + purple stamp -->
+      <!-- PRINCIPAL -->
       <div class="sig-col">
         <div class="sig-unit">
           <div class="sig-space">
@@ -1869,21 +2518,18 @@ const Certificate = () => {
           <div class="sig-line">
             <div class="sig-label">Principal</div>
           </div>
-          ${pic(stamp, "stamp-round", "Principal Stamp")}
         </div>
       </div>
 
-      <!-- CENTER: Govt + MSME + ISO -->
-      <div class="center-badges">
-        <div class="badge-row">
-          ${pic(gov, "", "Government Emblem")}
-          ${pic(msme, "", "MSME")}
-          ${pic(ISO, "", "ISO Certified")}
-        </div>
-        ${certificateDate ? `<div class="issue-date">Issued on:           </div>` : ""}
+      <!-- CENTER: Stamp + MSME + ISO + Gold seal -->
+      <div class="badge-row">
+        ${pic(stamp, "b-stamp", "Principal Stamp")}
+        ${pic(msme, "b-msme", "MSME")}
+        ${pic(ISO, "b-iso", "ISO Certified")}
+        ${pic(gold, "b-gold", "Gold Seal")}
       </div>
 
-      <!-- CHAIRMAN + gold seal -->
+      <!-- CHAIRMAN -->
       <div class="sig-col right">
         <div class="sig-unit">
           <div class="sig-space">
@@ -1896,7 +2542,6 @@ const Certificate = () => {
           <div class="sig-line">
             <div class="sig-label">Chairman</div>
           </div>
-          ${pic(gold, "gold-seal", "Gold Seal")}
         </div>
       </div>
     </div>
@@ -1935,7 +2580,6 @@ const Certificate = () => {
   printWindow.document.close();
   setTimeout(() => setIsPrinting(false), 3000);
 };
-
   const clearSearch = () => {
     setSearchValue("");
     setResult(null);
