@@ -732,7 +732,7 @@ const AdminResult = () => {
   /* ───── FOOTER ───── */
   .footer { padding-top: 4px; }
 
-  .qr-mini { width: 54px; height: 54px; object-fit: contain; }
+  .qr-mini { width: 82px; height: 82px; object-fit: contain; }
 
   /* Principal | Stamp · MSME · ISO · Gold seal | Chairman */
   .footer-row {
@@ -829,6 +829,9 @@ const AdminResult = () => {
           ESTABLISHED UNDER ACT 21, 1980 UNDER GOVT. OF U.P.
         </p>
       </div>
+       <div>
+        ${LOGOS.qr ? `<img class="qr-mini" src="${escapeHtml(LOGOS.qr)}" alt="QR">` : ""}
+      </div>
     </div>
 
     <!-- STATEMENT HEADING -->
@@ -920,9 +923,7 @@ const AdminResult = () => {
 
     <!-- FOOTER -->
     <div class="footer">
-      <div>
-        ${LOGOS.qr ? `<img class="qr-mini" src="${escapeHtml(LOGOS.qr)}" alt="QR">` : ""}
-      </div>
+     
 
       <div class="footer-row">
         <!-- PRINCIPAL -->
@@ -940,10 +941,10 @@ const AdminResult = () => {
           ${pic("chairmanStamp", "b-stamp")}
         </div>
 
-        <!-- CHAIRMAN -->
+        <!-- Controller of examinations -->
         <div class="sig-unit right">
           <div class="sig-space">${pic("chairmanSign", "sign-img")}</div>
-          <div class="sig-line"><div class="sig-label">Chairman</div></div>
+          <div class="sig-line"><div class="sig-label">Controller of Examinations</div></div>
         </div>
       </div>
     </div>

@@ -2529,7 +2529,7 @@ const handlePrint = () => {
         ${pic(gold, "b-gold", "Gold Seal")}
       </div>
 
-      <!-- CHAIRMAN -->
+      <!-- Controller of examinations -->
       <div class="sig-col right">
         <div class="sig-unit">
           <div class="sig-space">
@@ -2540,7 +2540,7 @@ const handlePrint = () => {
             }
           </div>
           <div class="sig-line">
-            <div class="sig-label">Chairman</div>
+            <div class="sig-label">Controller of Examinations</div>
           </div>
         </div>
       </div>
