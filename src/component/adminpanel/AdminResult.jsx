@@ -913,7 +913,7 @@ const AdminResult = () => {
       </table>
 
       <div class="result-row">
-        <div class="cell-div"><span>DIVISION:</span> ${grade}</div>
+        <div class="cell-div"><span>GRADE:</span> ${grade}</div>
         <div class="cell-pct-label">PERCENTAGE</div>
         <div class="cell-pct-val">${percentageText}</div>
       </div>
