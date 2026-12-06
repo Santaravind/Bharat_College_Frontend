@@ -21,9 +21,12 @@ import toast from "react-hot-toast";
 import { IoLocationSharp } from "react-icons/io5";
 import logo from "../assets/logonobg.png";
 import ISO from "../assets/ISO.png";
-import VRQR from "../assets/VRQR.png";
+import VRQR from "../assets/VRQR.jpeg";
 import Result from "../assets/resultStamp.png";
-
+import msme from "../assets/msme.png";
+import stamp from "../assets/stamp.png";
+import gold from "../assets/goldenStamp.png";
+import gov from "../assets/gov.png";
 // Number to words converter
 const convertToWords = (number) => {
   const units = [
@@ -209,9 +212,9 @@ const AdminResult = () => {
         institutionAddress:
           "Pusauli, Robertsganj, Sonbhadra, Uttar Pradesh - 231216",
         centreCode: data["Examination Center"] || "JH/NCVTE/N1047669", // ADD THIS
-        certificateDate: formatDate(
-          data["Issue Date"] || data.issueDate || new Date().toISOString(),
-        ),
+        // certificateDate: formatDate(
+        //   data["Issue Date"] || data.issueDate || new Date().toISOString(),
+        // ),
         courseDuration: data["Course Duration"] || "ONE YEAR",
       };
 
@@ -224,798 +227,766 @@ const AdminResult = () => {
     }
   };
 
-  // this working but clint now want student can print result
-  // const handlePrint = () => {
-  //   setIsPrinting(true);
-
-  //   const printWindow = window.open(
-  //     "",
-  //     "_blank",
-  //     "width=900,height=700,scrollbars=yes",
-  //   );
-
-  //   if (!printWindow) {
-  //     alert("Please allow popups to print the marksheet");
-  //     setIsPrinting(false);
-  //     return;
-  //   }
   const handlePrint = () => {
     setIsPrinting(true);
 
     const printWindow = window.open(
       "",
       "_blank",
-      "width=900,height=700,scrollbars=yes",
+      "width=960,height=800,scrollbars=yes",
     );
-
     if (!printWindow) {
       alert("Please allow popups to print the marksheet");
       setIsPrinting(false);
       return;
     }
 
-    // 🔢 Calculate total rows to decide compact sizing
-    const subjectCount = result?.subjects?.length || 0;
-    const practicalCount = result?.practicals?.length || 0;
-    const totalRows = subjectCount + practicalCount;
+    const escapeHtml = (val) =>
+      String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
 
-    // Tiered sizing — adjust thresholds as you add more subjects
-    let tableFontSize = "11px";
-    let cellPadding = "6px 4px";
-    let rowFont = "13.5px";       // student info text
-    let detailMinWidth = "150px";
-    let containerPadding = "30px";
-    let headerLogoWidth = "140px";
-    let statementFont = "20px";
+    // ───────────────────────── LOGO SLOTS ─────────────────────────
+    const LOGOS = {
+      emblem: logo,
+      watermark: logo,
+      principalSign: "", // principal signature image
+      chairmanSign: "", // chairman signature image
+      principalStamp: stamp, // purple round stamp
+      chairmanStamp: "", // optional second round stamp
+      goldSeal: gold, // gold embossed seal
+      msme: msme,
+      iso: ISO,
+      qr: VRQR,
+    };
 
-    if (totalRows > 8 && totalRows <= 12) {
-      tableFontSize = "10px";
-      cellPadding = "4px 3px";
-      rowFont = "12.5px";
-      containerPadding = "22px";
-      headerLogoWidth = "110px";
-      statementFont = "17px";
-    } else if (totalRows > 12 && totalRows <= 16) {
-      tableFontSize = "9px";
-      cellPadding = "3px 2px";
-      rowFont = "11.5px";
-      containerPadding = "16px";
-      headerLogoWidth = "90px";
-      statementFont = "15px";
-    } else if (totalRows > 16) {
-      tableFontSize = "8px";
-      cellPadding = "2px 2px";
-      rowFont = "10.5px";
-      containerPadding = "12px";
-      headerLogoWidth = "75px";
-      statementFont = "13px";
+    const pic = (key, cls) =>
+      LOGOS[key]
+        ? `<img class="${cls}" src="${escapeHtml(LOGOS[key])}" alt="${key}">`
+        : "";
+
+    const slot = (key, label, w, h, extraStyle = "") =>
+      LOGOS[key]
+        ? `<img src="${escapeHtml(LOGOS[key])}" style="width:${w}px;height:${h}px;object-fit:contain;${extraStyle}" alt="${escapeHtml(label)}">`
+        : "";
+
+    // ───────────────────── Size tiers (fit cleanly on 1 A4 page) ─────────────────────
+    const subjects = Array.isArray(result?.subjects) ? result.subjects : [];
+    const n = subjects.length;
+    let rowPad = "6px 8px";
+    let tableFont = "12.5px";
+    let infoFont = "12.5px";
+    let infoGap = "4px";
+    let sectionGap = "12px";
+
+    if (n > 9 && n <= 13) {
+      rowPad = "4.5px 7px";
+      tableFont = "11.5px";
+      infoFont = "12px";
+      infoGap = "3px";
+      sectionGap = "9px";
+    } else if (n > 13 && n <= 17) {
+      rowPad = "3px 6px";
+      tableFont = "10.5px";
+      infoFont = "11.5px";
+      infoGap = "2.5px";
+      sectionGap = "7px";
+    } else if (n > 17) {
+      rowPad = "2px 5px";
+      tableFont = "9.5px";
+      infoFont = "10.5px";
+      infoGap = "2px";
+      sectionGap = "5px";
     }
-const printContent = `
-    <!DOCTYPE html>
-    <html>
-    <head>
-        <title>Marksheet - ${result?.studentName || "Student"}</title>
-        <meta charset="UTF-8">
-        <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Hind:wght@400;600&display=swap" rel="stylesheet">
-        <style>
-        @import url('https://fonts.googleapis.com/css2?family=Hind:wght@400;600;700&family=Playfair+Display:wght@700;900&family=Roboto:wght@400;700&display=swap');
-            @page { size: A4; margin: 0; }
-            * { margin: 0; padding: 0; box-sizing: border-box; }
-            body {
-                font-family: 'Roboto', sans-serif;
-                background-color: #f0f0f0;
-                display: flex;
-                justify-content: center;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-            }
 
-            .certificate-container {
-                width: 210mm;
-                height: 297mm;
-                background: white;
-                padding: ${containerPadding};
-                position: relative;
-                overflow: hidden;
-                border: 12px solid transparent;
-                border-image: url('https://img.icons8.com/color/48/star--v1.png') 30 round;
-                outline: 6px solid #1a3a6c;
-                outline-offset: -8px;
-                transform-origin: top center;
-            }
+    const rowsHtml = subjects
+      .map(
+        (s) => `
+      <tr>
+        <td class="c code-cell">${escapeHtml(s?.code || "-")}</td>
+        <td class="l name-cell">${escapeHtml(s?.name || "")}</td>
+        <td class="c num-cell">${escapeHtml(s?.maxMarks ?? "")}</td>
+        <td class="c num-cell score-cell">${escapeHtml(s?.obtainedMarks ?? "")}</td>
+      </tr>`,
+      )
+      .join("");
 
-            .header-container { font-family: 'Roboto', sans-serif; color: #1a3a6c; padding: 10px; background-color: #fff; }
+    const studentName = escapeHtml(result?.studentName || "N/A");
+    const fatherName = escapeHtml(result?.fatherName || "N/A");
+    const dateOfBirth = escapeHtml(result?.dateOfBirth || "N/A");
+    const rollNo = escapeHtml(result?.rollNo);
+    const enrollmentNo = escapeHtml(result?.enrollmentNo || "N/A");
+    const courseName = escapeHtml((result?.courseName || "N/A").toUpperCase());
+    const session = escapeHtml(result?.session || "N/A");
+    const examinationCenter = escapeHtml(
+      (result?.examinationCenter || "BHARAT TECHNICAL COLLEGE").toUpperCase(),
+    );
+    const totalMarks = escapeHtml(result?.totalMarks ?? 0);
+    const obtainedMarks = escapeHtml(result?.obtainedMarks ?? 0);
+    const grade = escapeHtml((result?.grade || "PASS").toUpperCase());
+    const percentageRaw = result?.percentage ?? "";
+    const percentageText =
+      percentageRaw === ""
+        ? "—"
+        : String(percentageRaw).includes("%")
+          ? escapeHtml(percentageRaw)
+          : `${escapeHtml(percentageRaw)}%`;
 
-            .brand-section {
-                display: flex; justify-content: space-between; align-items: center;
-                text-align: center; border-bottom: 2px solid #d4af37;
-                padding-bottom: 10px; margin-bottom: 10px;
-            }
+    // Subtle woven guilloché-style SVG border pattern
+    const borderPatternSvg = encodeURIComponent(
+      `<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'>
+      <rect width='24' height='24' fill='#efe4c8'/>
+      <path d='M0 12 L12 0 L24 12 L12 24 Z' fill='none' stroke='#c8ae74' stroke-width='0.9' opacity='0.65'/>
+      <circle cx='12' cy='12' r='3.2' fill='none' stroke='#b39149' stroke-width='0.8' opacity='0.55'/>
+      <circle cx='0' cy='0' r='2' fill='none' stroke='#c8ae74' stroke-width='0.7' opacity='0.45'/>
+      <circle cx='24' cy='0' r='2' fill='none' stroke='#c8ae74' stroke-width='0.7' opacity='0.45'/>
+      <circle cx='0' cy='24' r='2' fill='none' stroke='#c8ae74' stroke-width='0.7' opacity='0.45'/>
+      <circle cx='24' cy='24' r='2' fill='none' stroke='#c8ae74' stroke-width='0.7' opacity='0.45'/>
+    </svg>`,
+    );
 
-            .college-info { flex: 1; padding: 0 10px; }
-            .college-info h1 {
-                font-family: 'Playfair Display', serif;
-                font-size: ${totalRows > 12 ? "16px" : "20px"};
-                text-transform: uppercase; margin: 6px 0; letter-spacing: 0.5px; color: #202f34;
-            }
-            .accreditation { font-size: ${totalRows > 12 ? "10px" : "12px"}; color: #444; line-height: 1.3; font-weight: 500; }
-            .logo-img { width: ${headerLogoWidth}; height: auto; }
+    const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Statement of Marks - ${studentName}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #fcf8ee;
+    --paper-deep: #f2e8cf;
+    --paper-tint: rgba(235, 222, 189, 0.36);
+    --maroon: #5c1616;
+    --navy: #162b4d;
+    --ink: #1b2028;
+    --muted: #4c5563;
+    --gold: #b4862c;
+    --gold-light: #d7be82;
+    --border-navy: #1d3557;
+    --border-grid: #8f7e58;
+  }
 
-            .statement-header {
-                text-align: center; background-color: #f8f9fa; padding: ${totalRows > 12 ? "5px" : "8px"};
-                border-radius: 4px; border-top: 2px solid #1a3a6c; border-bottom: 2px solid #1a3a6c;
-                margin: 8px 0;
-            }
-            .statement-header h3 { font-size: ${statementFont}; letter-spacing: 1px; }
-            .hindi-title { font-family: 'Hind', sans-serif; font-size: calc(${statementFont} + 2px); margin-bottom: 2px !important; color: #c41e3a; }
-            .document-type { font-size: ${totalRows > 12 ? "11px" : "13px"}; font-weight: 700; margin-top: 4px; text-transform: uppercase; color: #555; border-top: 1px solid #ccc; display: inline-block; padding-top: 4px; }
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
 
-            .top-meta-table { width: 100%; border-collapse: collapse; margin-bottom: ${totalRows > 12 ? "8px" : "12px"}; font-size: ${totalRows > 12 ? "9px" : "11px"}; }
-            .top-meta-table td { border: 1px solid #ccc; padding: ${totalRows > 12 ? "4px" : "6px"}; text-align: center; background: #f9f9f9; }
-            .label-hindi { display: block; font-size: 8px; font-family: 'Hind', sans-serif; color: #444; }
+  *, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
 
-            .student-container { display: flex; justify-content: space-between; align-items: flex-start; margin: 2px 0; gap: 15px; padding: 0 10px; font-family: 'Roboto', sans-serif; }
-            .student-info-text { flex: 1; line-height: 1.15; color: #333; }
-            .student-info-text p { margin: 0; font-size: ${rowFont}; }
-            .detail-row { font-weight: 600; color: #1a3a6c; padding: 0 2px; display: inline-block; min-width: ${totalRows > 12 ? "110px" : detailMinWidth}; text-transform: uppercase; border-bottom: 1px dotted #666; }
-            .hindi-inline { font-family: 'Hind', sans-serif; font-weight: 600; font-size: ${totalRows > 12 ? "11px" : "14px"}; color: #444; }
+  body {
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+    background: #2b303a;
+    color: var(--ink);
+    display: flex;
+    justify-content: center;
+    padding: 16px 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
 
-            .photo-container { width: ${totalRows > 12 ? "100px" : "130px"}; text-align: center; }
-            .photo-box { width: ${totalRows > 12 ? "92px" : "120px"}; height: ${totalRows > 12 ? "112px" : "145px"}; border: 2px solid #1a3a6c; background: #fdfdfd; padding: 3px; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 4px; box-shadow: 2px 2px 5px rgba(0,0,0,0.1); }
-            .student-photo { width: 100%; height: 100%; object-fit: cover; }
-            .no-photo-text { font-size: 9px; color: #999; text-transform: uppercase; font-weight: bold; }
+  .page {
+    width: 210mm;
+    height: 297mm;
+    background: #ffffff;
+    padding: 7.5mm;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+  }
 
-            .marks-table { width: 100%; border-collapse: collapse; margin-top: ${totalRows > 12 ? "8px" : "14px"}; text-align: center; font-size: ${tableFontSize}; }
-            .marks-table th, .marks-table td { border: 1px solid #000; padding: ${cellPadding}; }
-            .marks-table th { background-color: #f2f2f2; color: #1a3a6c; font-size: calc(${tableFontSize} - 1px); }
-            .total-row { background-color: #f2f2f2; font-weight: bold; }
+  .outer-mat {
+    width: 100%;
+    height: 100%;
+    padding: 4.5mm;
+    background-image: url("data:image/svg+xml,${borderPatternSvg}");
+    background-repeat: repeat;
+    border: 2px solid var(--gold);
+    box-shadow: inset 0 0 0 1px rgba(92, 22, 22, 0.25);
+  }
 
-            .footer-container { margin-top: ${totalRows > 12 ? "10px" : "20px"}; display: flex; justify-content: space-between; align-items: flex-end; padding: 0 10px; font-family: 'Roboto', sans-serif; }
-            .footer-left { flex: 1; max-width: 30%; }
-            .result-legend { font-size: 8px; color: #444; line-height: 1.3; border: 1px solid #000; padding: 5px; background-color: #fcfcfc; border-radius: 4px; width: 180px; }
-            .footer-center { flex: 1; display: flex; justify-content: center; align-items: center; height: ${totalRows > 12 ? "70px" : "100px"}; }
-            .signature-img { max-width: ${totalRows > 12 ? "90px" : "120px"}; max-height: ${totalRows > 12 ? "60px" : "80px"}; object-fit: contain; }
-            .footer-right { flex: 1; max-width: 30%; text-align: center; }
-            .signature-line { border-top: 1.5px solid #1a3a6c; width: 100%; margin-bottom: 6px; }
-            .signature-title { font-size: 11px; font-weight: 700; text-transform: uppercase; color: #1a3a6c; line-height: 1.2; }
-            .issue-details { margin-top: 8px; font-size: 10px; font-weight: 600; color: #555; }
+  .frame {
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 42%, #fffdf7 0%, var(--paper) 78%, #f6eedb 100%);
+    border: 2.2px solid var(--navy);
+    outline: 1.5px solid var(--gold);
+    outline-offset: -6px;
+    padding: 7.5mm 9mm 6.5mm;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
 
-            .watermark { position: absolute; top: 55%; left: 50%; transform: translate(-50%, -50%); opacity: 0.06; width: 400px; pointer-events: none; z-index: 0; }
+  .frame::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 0.75px solid rgba(180, 134, 44, 0.45);
+    pointer-events: none;
+    z-index: 0;
+  }
 
-            @media print {
-                body { background: none; padding: 0; }
-                .certificate-container { margin: 0; border-width: 12px !important; }
-            }
-        </style>
-    </head>
-    <body>
+  .frame > *:not(.watermark):not(.corner) {
+    position: relative;
+    z-index: 1;
+  }
 
-        <div class="certificate-container">
-            <img src="${logo}" class="watermark" alt="watermark">
-
-           <div class="header-container">
-           <div class="brand-section">
-           <img src="${logo}" class="logo-img" alt="College Logo" />
-        
-            <div class="college-info">
-              <h1>Bharat Technical College of Fire Engineering & Safety Management</h1>
-               <p class="accreditation">
-                An Autonomous Body, Under Govt. Act Established Under Act 1882<br>
-                Registered Under Govt. of U.P. & Ministry of MSME, Govt. of India | Registration No. SON/01794/2025-2026<br>
-                <strong>ISO 9001:2015 Certified Institution</strong>
-              </p>
-            </div>
-
-              <img src="${VRQR}" class="logo-img" style="width: 100px;" alt="QR Verification" />
-            </div>
- 
-           <div class="statement-header">
-             <h3 class="hindi-title">सेंट्रल बोर्ड परीक्षा</h3>
-            <h3>CENTRAL BOARD OF EXAMINATION</h3>
-            <p class="document-type">STATEMENT OF MARKS / मार्क्स के वक्तव्य</p>
-            </div>
-          </div>
-
-            <table class="top-meta-table">
-                <tr>
-                    <td><span class="label-hindi">नामांकन संख्या</span> Enrollment No</td>
-                    <td><span class="label-hindi">अनुक्रमांक</span> Roll No.</td>
-                    <td><span class="label-hindi">पंजीकरण संख्या </span> Registration No</td>
-                    <td><span class="label-hindi">प्रमाण-पत्र क्रमांक</span> Cert No.</td>
-                </tr>
-                <tr style="font-weight: bold; font-size: 13px;">
-                    <td>${result?.enrollmentNo || "BSTC100984168"}</td>                     
-                    <td>${result?.rollNo || "CHDS1000"}</td>
-                    <td>${result?.registrationNo || "JH/NCVTE/N1047669"}</td>
-                    <td>${result?.serialNo || "NSDVE12343"}</td>
-                </tr>
-            </table>
-
-        <div class="student-container">
-         <div class="student-info-text">
-        <p>
-            <span class="hindi-inline">प्रमाणित किया जाता है कि</span> (This is to certify that) 
-            <span class="detail-row">${result?.studentName?.toUpperCase() || "N/A"}</span>
-        </p>
-        
-        <p><span class="hindi-inline">परिषद् के अभिलेखानुसार</span> (According to the Board's Record)</p>
-        
-       
-        
-        <p>
-            <span class="hindi-inline">एवं श्री</span> (and Mr.) 
-            <span class="detail-row">${result?.fatherName || "N/A"}</span>
-        </p>
-        
-        <p>
-            <span class="hindi-inline">जिनकी जन्मतिथि</span> (Whose Date of Birth is) 
-            <span class="detail-row">${result?.dateOfBirth || "N/A"}</span>
-        </p>
-        
-        <p>
-            <span class="hindi-inline">पाठ्यक्रम का नाम</span> (Course Name :) 
-            <span class="detail-row">${result?.courseName || "N/A"}</span>
-        </p> 
-
-        <p>
-            <span class="hindi-inline">की सेंट्रल बोर्ड परीक्षा</span> (Passed Central Board Exam held in) 
-            <span class="detail-row">${result?.session || "N/A"}</span>
-        </p>
-        
-
-        <p>
-            <span class="hindi-inline">कोर्स और अवधि</span> (Course with Duration) 
-            <span class="detail-row">${result?.courseDuration || "N/A"}</span>
-        </p>
-
-        <p>
-            <span class="hindi-inline">परीक्षा केंद्र</span> (Center Name) 
-            <span class="detail-row" style="min-width: 250px;">${result?.examinationCenter?.toUpperCase() || "BHARAT TECHNICAL COLLEGE"}</span>
-        </p>
-
-        <p>
-            <span class="hindi-inline">श्रेणी</span> (Division) 
-            <span class="detail-row" style="min-width: 50px;">${result?.grade ?? "A"}</span>
-        </p>
-    </div>
-
-    <div class="photo-container">
-        <div class="photo-box">
-            ${
-              result?.photoUrl
-                ? `<img class="student-photo" src="${result.photoUrl}" alt="Student" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-                   <div class="no-photo-text" style="display:none;">PHOTO<br>REQUIRED</div>`
-                : '<div class="no-photo-text">PASTE PHOTO<br>HERE</div>'
-            }
-        </div>
-    </div>
-</div>
-
-            <table class="marks-table">
-                <thead>
-                    <tr>
-                        <th rowspan="2" style="width:35%">विषय<br>(SUBJECTS)</th>
-                        <th rowspan="2">विषय कोड<br>(CODE)</th>
-                        <th rowspan="2">अधिकतम अंक<br>(MAX)</th>
-                        <th colspan="2">प्राप्तांक (MARKS OBTAINED)</th>
-                        <th rowspan="2">योग<br>(TOTAL)</th>
-                        <th rowspan="2">योग शब्दों में<br>(TOTAL IN WORDS)</th>
-                    </tr>
-                    <tr>
-                        <th>लिखित</th>
-                        <th>प्रायो.</th>
-                    </tr>
-                </thead>
-                <tbody>
-              ${result?.subjects
-                ?.map(
-                  (sub) => `
-               <tr>
-                <td style="text-align: left; font-weight: bold; padding-left: 8px;">${sub.name}</td>
-                <td>${sub.code || "FSS400"}</td>
-                <td>${sub.maxMarks}</td>
-                <td>${sub.type === "theory" ? sub.obtainedMarks : "-"}</td>
-                <td>${sub.type === "practical" ? sub.obtainedMarks : "-"}</td>
-                <td><strong>${sub.obtainedMarks}</strong></td>
-                <td style="text-transform: uppercase; font-size: 9px;">${sub.inWords}</td>
-             </tr>
-           `,
-                )
-                .join("")}
+  .corner {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-color: var(--maroon);
+    border-style: solid;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .corner.tl { top: 6px; left: 6px; border-width: 2.5px 0 0 2.5px; }
+  .corner.tr { top: 6px; right: 6px; border-width: 2.5px 2.5px 0 0; }
+  .corner.bl { bottom: 6px; left: 6px; border-width: 0 0 2.5px 2.5px; }
+  .corner.br { bottom: 6px; right: 6px; border-width: 0 2.5px 2.5px 0; }
   
-  <!-- Add practical subjects separately if they exist -->
-            ${result?.practicals
-              ?.map(
-                (practical, index) => `
-              <tr>
-      <td style="text-align: left; font-weight: bold; padding-left: 8px;">${practical.name}</td>
-      <td>${practical.practicalCode || `PRAC${String(index + 1).padStart(3, "0")}`}</td>
-      <td>${practical.maxMarks}</td>
-      <td>-</td>
-      <td>${practical.obtainedMarks}</td>
-      <td><strong>${practical.obtainedMarks}</strong></td>
-      <td style="text-transform: uppercase; font-size: 9px;">${convertToWords(practical.obtainedMarks)}</td>
-    </tr>
-  `,
-              )
-              .join("")}
+.watermark {
+  position: absolute;
+  top: 54%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 480px;
+  height: 480px;
+  object-fit: contain;
+  opacity: 0.16;
+  filter: saturate(0.9);
+  pointer-events: none;
+  z-index: 0;
+}
 
-  <tr class="total-row">
-    <td colspan="2" style="text-align: right; padding-right: 10px;">TOTAL / योग</td>
-    <td>${result?.totalMarks || 0}</td>
-    <td colspan="2"></td>
-    <td><strong>${result?.obtainedMarks || 0}</strong></td>
-    <td style="text-transform: uppercase; font-size: 9px;">${result?.totalInWords || ""}</td>
-  </tr>
-</tbody>
-            </table>
+  /* ───── HEADER ───── */
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1.5px solid var(--gold);
+    position: relative;
+  }
+  .header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 1px;
+    background: rgba(22, 43, 77, 0.35);
+  }
 
-             <!-- Grand Total    
-              <div style=" text-align: right; font-weight: semi-bold;">
-           कुल योग एवं परिणाम (GRAND TOTAL & RESULT): ${result?.totalMarks || 0} /${result?.obtainedMarks || 0} 
-        </div>  -->   
+  .emblem-wrap {
+    width: 82px;
+    height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
 
-    <div class="footer-container">
-    
-    <div class="footer-left">
-        <div class="result-legend">
-            <strong style="display:block; border-bottom:1px solid #ddd; margin-bottom:4px; font-size:9px;">
-                GRADING SCALE / ग्रेडिंग पैमाना
-            </strong>
-            AA - Absent | &lt; 39% - Fail<br>
-            40% to 59% - Second Class<br>
-            60% to 79% - First Class<br>
-            &gt;= 80% - Distinction
-        </div>
-        <div class="issue-details">
-            <div>Place: Sonbhadra, U.P.</div>
-            <!--<div>Date: ${result?.certificateDate || "15/06/2025"}</div>-->
-             
-            <div> Date:     </div>
-        </div>
+  .title {
+    flex: 1;
+    text-align: center;
+    padding-right: 14px;
+  }
+  .title h1 {
+    font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+    font-size: 20.5px;
+    font-weight: 800;
+    color: var(--maroon);
+    line-height: 1.15;
+    letter-spacing: 0.7px;
+  }
+  .title h2 {
+    font-family: 'Cinzel', 'Cormorant Garamond', Georgia, serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.2;
+    letter-spacing: 0.5px;
+    margin-top: 1px;
+  }
+  .title .accred {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    margin-top: 5px;
+    line-height: 1.42;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+  }
+
+  /* ───── STATEMENT HEADING ───── */
+  .stmt-heading-wrap {
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  .stmt-rule {
+    flex: 1;
+    max-width: 110px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold));
+  }
+  .stmt-rule.right {
+    background: linear-gradient(to left, transparent, var(--gold));
+  }
+  .stmt-title {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 16.5px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: 1.8px;
+    padding: 3px 16px;
+    border-top: 1.5px solid var(--navy);
+    border-bottom: 1.5px solid var(--navy);
+    background: linear-gradient(90deg, rgba(242,232,207,0.15), rgba(242,232,207,0.75), rgba(242,232,207,0.15));
+  }
+
+  /* ───── CANDIDATE DETAILS + PHOTO ───── */
+  .stmt-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 2px 2px 0;
+  }
+
+  .info {
+    flex: 1;
+    font-size: ${infoFont};
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: ${infoGap};
+  }
+  .info-line {
+    display: flex;
+    align-items: baseline;
+    line-height: 1.35;
+  }
+  .info-split {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 12px;
+    line-height: 1.35;
+  }
+  .info-pair {
+    display: flex;
+    align-items: baseline;
+  }
+  .lbl {
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+    margin-right: 6px;
+  }
+  .val {
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 0.15px;
+  }
+  .val-strong {
+    font-weight: 800;
+    color: var(--maroon);
+  }
+
+  .photo-wrap {
+    flex-shrink: 0;
+    padding: 3px;
+    border: 1.5px solid var(--navy);
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(22, 43, 77, 0.12);
+  }
+  .photo {
+    width: 94px;
+    height: 112px;
+    border: 1px solid var(--gold);
+    background: #f9f6ee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+    line-height: 1.3;
+    overflow: hidden;
+  }
+  .photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* ───── MARKS TABLE ───── */
+  .table-shell {
+    margin-top: ${sectionGap};
+    border: 1.75px solid var(--navy);
+    background: rgba(255, 255, 255, 0.42);
+  }
+
+  table.marks {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: ${tableFont};
+    font-variant-numeric: tabular-nums;
+  }
+  .marks th,
+  .marks td {
+    border: 1px solid var(--border-grid);
+    padding: ${rowPad};
+  }
+  .marks thead th {
+    background: linear-gradient(180deg, #efe2bf 0%, #e6d5a9 100%);
+    color: var(--navy);
+    font-weight: 800;
+    font-size: calc(${tableFont} - 0.5px);
+    text-transform: uppercase;
+    letter-spacing: 0.45px;
+    text-align: center;
+    line-height: 1.2;
+    border-top: none;
+    border-bottom: 1.5px solid var(--navy);
+  }
+  .marks th:first-child,
+  .marks td:first-child { border-left: none; }
+  .marks th:last-child,
+  .marks td:last-child { border-right: none; }
+
+  .marks td.c { text-align: center; }
+  .marks td.l { text-align: left; padding-left: 10px; }
+  .marks td.code-cell { font-weight: 600; color: var(--muted); letter-spacing: 0.3px; }
+  .marks td.name-cell { font-weight: 600; color: var(--ink); }
+  .marks td.num-cell { font-weight: 600; color: var(--ink); }
+  .marks td.score-cell { font-weight: 700; color: var(--navy); }
+  .marks tbody tr:nth-child(even) td { background: var(--paper-tint); }
+
+  .marks tr.total td {
+    background: linear-gradient(180deg, #efe2bf 0%, #e7d7ad 100%) !important;
+    font-weight: 800;
+    color: var(--maroon);
+    border-top: 1.5px solid var(--navy);
+    border-bottom: 1.5px solid var(--navy);
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  .marks tr.total td.c {
+    color: var(--navy);
+    font-size: calc(${tableFont} + 0.5px);
+  }
+
+  /* ───── DIVISION & PERCENTAGE ───── */
+  .result-row {
+    display: grid;
+    grid-template-columns: 1.45fr 0.85fr 0.45fr;
+    align-items: center;
+    background: var(--paper-deep);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    border-top: none;
+  }
+  .result-row .cell-div {
+    padding: 6px 10px;
+    color: var(--maroon);
+    border-right: 1px solid var(--border-grid);
+  }
+  .result-row .cell-div span { color: var(--navy); }
+  .result-row .cell-pct-label {
+    padding: 6px 10px;
+    text-align: right;
+    color: var(--muted);
+    border-right: 1px solid var(--border-grid);
+  }
+  .result-row .cell-pct-val {
+    padding: 6px 8px;
+    text-align: center;
+    color: var(--navy);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .spacer {
+    flex: 1;
+    min-height: 8px;
+  }
+
+  /* ───── FOOTER ───── */
+  .footer { padding-top: 4px; }
+
+  .qr-mini { width: 82px; height: 82px; object-fit: contain; }
+
+  /* Principal | Stamp · MSME · ISO · Gold seal | Chairman */
+  .footer-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: end;
+    gap: 10px;
+    padding: 0 2px;
+  }
+  .sig-unit {
+    text-align: center;
+    width: 100%;
+    max-width: 160px;
+  }
+     .issue-date {
+    text-align: center;
+    padding-right: 160px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: 0.3px;
+    margin-bottom: 6px;
+  }
+  .sig-unit.right { justify-self: end; }
+  .sig-space {
+    height: 40px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .sign-img {
+    max-height: 40px;
+    max-width: 130px;
+    object-fit: contain;
+  }
+  .sig-line {
+    border-top: 1.25px solid rgba(22, 43, 77, 0.75);
+    margin-top: 3px;
+    padding-top: 5px;
+  }
+  .sig-label {
+    font-size: 12.5px;
+    font-weight: 800;
+    color: var(--navy);
+    letter-spacing: 0.3px;
+  }
+
+  .badge-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  .badge-row img {
+    width: auto;
+    object-fit: contain;
+  }
+  .b-stamp { height: 68px; mix-blend-mode: multiply; opacity: 0.95; }
+  .b-msme  { height: 22px; max-width: 58px; }
+  .b-iso   { height: 42px; max-width: 54px; }
+  .b-gold  { height: 78px; filter: drop-shadow(0 2px 3px rgba(0,0,0,0.25)); }
+
+  @media print {
+    body {
+      background: none;
+      padding: 0;
+    }
+    .page {
+      margin: 0;
+      box-shadow: none;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+ <div class="outer-mat">
+  <div class="frame">
+    <span class="corner tl"></span>
+    <span class="corner tr"></span>
+    <span class="corner bl"></span>
+    <span class="corner br"></span>
+
+    ${LOGOS.watermark ? `<img class="watermark" src="${escapeHtml(LOGOS.watermark)}" alt="">` : ""}
+
+    <!-- HEADER -->
+    <div class="header">
+      <div class="emblem-wrap">${slot("emblem", "Emblem", 78, 78)}</div>
+      <div class="title">
+        <h1>BHARAT TECHNICAL COLLEGE OF</h1>
+        <h2>FIRE ENGG &amp; SAFETY MANAGEMENT</h2>
+        <p class="accred">
+          AN AUTONOMOUS BODY UNDER GOVT. ACT<br>
+          ESTABLISHED UNDER ACT 21, 1980 UNDER GOVT. OF U.P.
+        </p>
+      </div>
+       <div>
+        ${LOGOS.qr ? `<img class="qr-mini" src="${escapeHtml(LOGOS.qr)}" alt="QR">` : ""}
+      </div>
     </div>
 
-    <div class="footer-center">
-        <img src="${Result}" alt="Official Stamp/Signature" class="signature-img" />
+    <!-- STATEMENT HEADING -->
+    <div class="stmt-heading-wrap">
+      <div class="stmt-rule"></div>
+      <div class="stmt-title">STATEMENT OF MARKS</div>
+      <div class="stmt-rule right"></div>
     </div>
 
-    <div class="footer-right">
-        <div class="signature-line"></div>
-        <div class="signature-title">
-            Controller of Examination<br>
-            <span style="font-size: 9px; font-weight: 400;">CENTRAL BOARD OF EXAMINATION</span>
+    <!-- CANDIDATE DETAILS + PHOTO -->
+    <div class="stmt-row">
+      <div class="info">
+        <div class="info-line">
+          <span class="lbl">Name of the Candidate:</span>
+          <span class="val val-strong">${studentName}</span>
         </div>
+        <div class="info-line">
+          <span class="lbl">Father's Name:</span>
+          <span class="val">${fatherName}</span>
+        </div>
+        <div class="info-line">
+          <span class="lbl">Date of Birth:</span>
+          <span class="val">${dateOfBirth}</span>
+        </div>
+        <div class="info-split">
+          <div class="info-pair">
+            <span class="lbl">Roll No:</span>
+            <span class="val">${rollNo}</span>
+          </div>
+          <div class="info-pair">
+            <span class="lbl">Enrollment No:</span>
+            <span class="val">${enrollmentNo}</span>
+          </div>
+        </div>
+        <div class="info-line">
+          <span class="lbl">Course Name:</span>
+          <span class="val">${courseName}</span>
+        </div>
+        <div class="info-line">
+          <span class="lbl">Passing Year:</span>
+          <span class="val">${session}</span>
+        </div>
+        <div class="info-line">
+          <span class="lbl">Centre Name:</span>
+          <span class="val">${examinationCenter}</span>
+        </div>
+      </div>
+
+      <div class="photo-wrap">
+        <div class="photo">
+          ${
+            result?.photoUrl
+              ? `<img src="${escapeHtml(result.photoUrl)}" alt="Candidate" onerror="this.outerHTML='CANDIDATE<br>PHOTO'">`
+              : "CANDIDATE<br>PHOTO"
+          }
+        </div>
+      </div>
     </div>
 
-</div>
-            </div>
+    <!-- MARKS TABLE + RESULT SUMMARY -->
+    <div class="table-shell">
+      <table class="marks">
+        <thead>
+          <tr>
+            <th style="width:13%">Subject<br>Code</th>
+            <th>Subject Name</th>
+            <th style="width:12%">Max<br>Marks</th>
+            <th style="width:15%">Marks<br>Obtained</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${rowsHtml}
+          <tr class="total">
+            <td colspan="2" style="text-align:right;padding-right:10px;">TOTAL MARKS (out of ${totalMarks})</td>
+            <td class="c">${totalMarks}</td>
+            <td class="c">${obtainedMarks}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="result-row">
+        <div class="cell-div"><span>GRADE:</span> ${grade}</div>
+        <div class="cell-pct-label">PERCENTAGE</div>
+        <div class="cell-pct-val">${percentageText}</div>
+      </div>
+    </div>
+
+    <div class="spacer"></div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+     
+
+      <div class="footer-row">
+        <!-- PRINCIPAL -->
+        <div class="sig-unit">
+          <div class="sig-space">${pic("principalSign", "sign-img")}</div>
+          <div class="sig-line"><div class="sig-label">Principal</div></div>
         </div>
 
-      <script>
-            window.onload = function() {
-                const container = document.querySelector('.certificate-container');
-                const pageHeightPx = 297 * 3.7795; // mm to px at 96dpi
-                
-                // Reset overflow temporarily to measure real content height
-                container.style.overflow = 'visible';
-                const contentHeight = container.scrollHeight;
-                container.style.overflow = 'hidden';
+        <!-- CENTER: all logos in one row -->
+        <div class="badge-row">
+          ${pic("principalStamp", "b-stamp")}
+          ${pic("msme", "b-msme")}
+          ${pic("iso", "b-iso")}
+          ${pic("goldSeal", "b-gold")}
+          ${pic("chairmanStamp", "b-stamp")}
+        </div>
 
-                if (contentHeight > pageHeightPx) {
-                    const scale = pageHeightPx / contentHeight;
-                    container.style.transform = 'scale(' + scale + ')';
-                    container.style.transformOrigin = 'top center';
-                    // Compensate the white space scale leaves below
-                    document.body.style.height = pageHeightPx + 'px';
-                }
+        <!-- Controller of examinations -->
+        <div class="sig-unit right">
+          <div class="sig-space">${pic("chairmanSign", "sign-img")}</div>
+          <div class="sig-line"><div class="sig-label">Controller of Examinations</div></div>
+        </div>
+      </div>
+    </div>
+  <div class="issue-date">Issued on: </div>
+  </div><!-- /frame -->
+ </div><!-- /outer-mat -->
+</div><!-- /page -->
 
-                setTimeout(function() { 
-                    window.print(); 
-                }, 1000);
-            };
-        </script>
-    </body>
-    </html>
-`;
-    const cleanContent = printContent.replace(/undefined/g, "");
-    printWindow.document.write(cleanContent);
-    // printWindow.document.write(printContent);
+<script>
+  window.addEventListener("load", function () {
+    const imgs = Array.from(document.images || []);
+    const imgReady = Promise.all(
+      imgs.map((img) =>
+        img.complete
+          ? Promise.resolve()
+          : new Promise((res) => {
+              img.onload = res;
+              img.onerror = res;
+            }),
+      ),
+    );
+    const fontsReady = document.fonts
+      ? Promise.race([document.fonts.ready, new Promise((res) => setTimeout(res, 1500))])
+      : Promise.resolve();
+
+    Promise.all([imgReady, fontsReady]).then(function () {
+      setTimeout(function () { window.print(); }, 350);
+    });
+  });
+</script>
+</body>
+</html>`;
+
+    printWindow.document.open();
+    printWindow.document.write(html);
     printWindow.document.close();
     setTimeout(() => setIsPrinting(false), 3000);
   };
 
-  // const handlePrint = () => {
-  //   setIsPrinting(true);
-
-  //   const printWindow = window.open('', '_blank', 'width=900,height=700,scrollbars=yes');
-
-  //   if (!printWindow) {
-  //     alert("Please allow popups to print the marksheet");
-  //     setIsPrinting(false);
-  //     return;
-  //   }
-
-  //   const printContent = `
-  //     <!DOCTYPE html>
-  //     <html>
-  //     <head>
-  //       <title>Marksheet - ${result?.studentName || 'Student'}</title>
-  //       <meta charset="UTF-8">
-  //       <style>
-  //         @page {
-  //           size: A4;
-  //           margin: 15mm;
-  //         }
-
-  //         * {
-  //           margin: 0;
-  //           padding: 0;
-  //           box-sizing: border-box;
-  //         }
-
-  //         body {
-  //           font-family: 'Times New Roman', Times, serif;
-  //           color: #000;
-  //           -webkit-print-color-adjust: exact;
-  //           print-color-adjust: exact;
-  //           position: relative;
-  //           min-height: 100vh;
-  //           background: #fff;
-  //         }
-
-  //         /* Watermark */
-  //         body::after {
-  //           content: "BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM BTCFSM";
-  //           position: absolute;
-  //           top: 50%;
-  //           left: 50%;
-  //           transform: translate(-50%, -50%) rotate(-30deg);
-  //           font-size: 36px;
-  //           font-weight: bold;
-  //           color: rgba(0,0,0,0.03);
-  //           white-space: nowrap;
-  //           pointer-events: none;
-  //           z-index: 1;
-  //           width: 200%;
-  //           text-align: center;
-  //         }
-
-  //         .certificate-container {
-  //           max-width: 210mm;
-  //           margin: 0 auto;
-  //           padding: 20px;
-  //           background: white;
-  //           border: 2px solid #000;
-  //           position: relative;
-  //           z-index: 2;
-  //         }
-
-  //         .header {
-  //           text-align: center;
-  //           margin-bottom: 20px;
-  //         }
-
-  //         .main-title {
-  //           font-size: 22px;
-  //           font-weight: bold;
-  //           text-transform: uppercase;
-  //           letter-spacing: 1px;
-  //           line-height: 1.3;
-  //         }
-
-  //         .hindi-title {
-  //           font-size: 18px;
-  //           font-weight: bold;
-  //           margin-bottom: 5px;
-  //         }
-
-  //         .sub-title {
-  //           font-size: 14px;
-  //           font-weight: 500;
-  //           margin: 5px 0;
-  //         }
-
-  //         .govt-info {
-  //           font-size: 12px;
-  //           border-top: 1px solid #000;
-  //           border-bottom: 1px solid #000;
-  //           padding: 5px 0;
-  //           margin: 10px 0;
-  //         }
-
-  //         .board-title {
-  //           font-size: 18px;
-  //           font-weight: bold;
-  //           text-transform: uppercase;
-  //           margin: 15px 0 5px;
-  //         }
-
-  //         .statement-title {
-  //           font-size: 24px;
-  //           font-weight: bold;
-  //           text-transform: uppercase;
-  //           border-bottom: 2px solid #000;
-  //           display: inline-block;
-  //           padding-bottom: 5px;
-  //           margin-bottom: 20px;
-  //         }
-
-  //         /* Three column layout */
-  //         .details-grid {
-  //           display: grid;
-  //           grid-template-columns: repeat(3, 1fr);
-  //           gap: 20px;
-  //           border: 1px solid #000;
-  //           padding: 10px;
-  //           margin-bottom: 20px;
-  //         }
-
-  //         .detail-item {
-  //           text-align: center;
-  //         }
-
-  //         .detail-label {
-  //           font-size: 12px;
-  //           font-weight: normal;
-  //         }
-
-  //         .detail-value {
-  //           font-size: 14px;
-  //           font-weight: bold;
-  //           margin-top: 5px;
-  //           word-break: break-word;
-  //         }
-
-  //         /* Student info section */
-  //         .student-info-section {
-  //           margin-bottom: 20px;
-  //         }
-
-  //         .info-line {
-  //           display: flex;
-  //           margin-bottom: 8px;
-  //           font-size: 14px;
-  //         }
-
-  //         .info-label {
-  //           font-weight: bold;
-  //           width: 200px;
-  //         }
-
-  //         .info-value {
-  //           font-weight: normal;
-  //           border-bottom: 1px dotted #000;
-  //           flex: 1;
-  //           padding-left: 10px;
-  //         }
-
-  //         /* Marks table */
-  //         .marks-table {
-  //           width: 100%;
-  //           border-collapse: collapse;
-  //           margin: 20px 0;
-  //           font-size: 12px;
-  //         }
-
-  //         .marks-table th,
-  //         .marks-table td {
-  //           border: 1px solid #000;
-  //           padding: 8px 5px;
-  //           text-align: center;
-  //         }
-
-  //         .marks-table th {
-  //           background: #f0f0f0;
-  //           font-weight: bold;
-  //           font-size: 11px;
-  //         }
-
-  //         .marks-table .subject-cell {
-  //           text-align: left;
-  //         }
-
-  //         .total-row {
-  //           font-weight: bold;
-  //           background: #f0f0f0;
-  //         }
-
-  //         .grand-total {
-  //           margin-top: 10px;
-  //           text-align: right;
-  //           font-size: 14px;
-  //           font-weight: bold;
-  //         }
-
-  //         /* Grade scale */
-  //         .grade-scale {
-  //           margin: 20px 0;
-  //           font-size: 11px;
-  //           display: flex;
-  //           gap: 20px;
-  //           flex-wrap: wrap;
-  //         }
-
-  //         .grade-item {
-  //           margin-right: 15px;
-  //         }
-
-  //         /* Footer */
-  //         .footer {
-  //           display: flex;
-  //           justify-content: space-between;
-  //           margin-top: 40px;
-  //           font-size: 12px;
-  //         }
-
-  //         .signature {
-  //           text-align: center;
-  //           width: 200px;
-  //         }
-
-  //         .signature-line {
-  //           border-top: 1px solid #000;
-  //           margin: 30px 0 5px;
-  //           width: 100%;
-  //         }
-
-  //         .place-date {
-  //           display: flex;
-  //           justify-content: space-between;
-  //           margin: 20px 0;
-  //           font-size: 12px;
-  //         }
-
-  //         .controller {
-  //           text-align: right;
-  //           margin-top: 20px;
-  //           font-weight: bold;
-  //         }
-
-  //         @media print {
-  //           body { background: white; }
-  //           body::after { opacity: 0.1; }
-  //         }
-  //       </style>
-  //     </head>
-  //     <body>
-  //       <div class="certificate-container">
-  //         <!-- Header -->
-  //         <div class="header">
-  //           <div class="hindi-title">राष्ट्रीय कौशल विकास संगठन</div>
-  //           <div class="main-title">NATIONAL SKILL DEVELOPMENT ORGANISATION</div>
-  //           <div class="sub-title">(An Autonomous Body, Registered Under Govt. of India)</div>
-  //           <div class="sub-title">In Collaboration with Skill Council For Vocational Education, Govt of India</div>
-  //           <div class="sub-title">In Associated with NCVTE Foundation, Incorporated with Government of India</div>
-
-  //           <div class="board-title">केन्द्रीय बोर्ड परीक्षा</div>
-  //           <div class="board-title">CENTRAL BOARD OF EXAMINATION</div>
-  //           <div class="statement-title">STATEMENT OF MARKS / अंकों का विवरण</div>
-  //         </div>
-
-  //         <!-- Three column details -->
-  //         <div class="details-grid">
-  //           <div class="detail-item">
-  //             <div class="detail-label">नामांकन संख्या / Enrollment No.</div>
-  //             <div class="detail-value">${result?.enrollmentNo || ''}</div>
-  //           </div>
-  //           <div class="detail-item">
-  //             <div class="detail-label">अनुक्रमांक / Roll No.</div>
-  //             <div class="detail-value">${result?.rollNo || 'CUS12343'}</div>
-  //           </div>
-  //           <div class="detail-item">
-  //             <div class="detail-label">प्रमाण-पत्र क्रमांक / Certificate No.</div>
-  //             <div class="detail-value">${result?.certificateNo || 'NSDVE' + (result?.enrollmentNo?.slice(-5) || '12343')}</div>
-  //           </div>
-  //         </div>
-
-  //         <!-- Student Information -->
-  //         <div class="student-info-section">
-  //           <div class="info-line">
-  //             <span class="info-label">प्रमाणित किया जाता है कि (This is to certify that)</span>
-  //             <span class="info-value">${result?.studentName || ''}</span>
-  //           </div>
-  //           <div class="info-line">
-  //             <span class="info-label">परिषद के अभिलेखानुसार (According to the Board's Record)</span>
-  //             <span class="info-value"></span>
-  //           </div>
-  //           <div class="info-line">
-  //             <span class="info-label">आत्मज / आत्मजा श्रीमती (Son/Daughter of Mrs.)</span>
-  //             <span class="info-value">${result?.motherName || ''}</span>
-  //           </div>
-  //           <div class="info-line">
-  //             <span class="info-label">एवं श्री (and Mr.)</span>
-  //             <span class="info-value">${result?.fatherName || ''}</span>
-  //           </div>
-  //           <div class="info-line">
-  //             <span class="info-label">जिनकी जन्मतिथि (Whose Date of Birth is)</span>
-  //             <span class="info-value">${result?.dateOfBirth || ''}</span>
-  //           </div>
-  //           <div class="info-line">
-  //             <span class="info-label">की केन्द्रीय बोर्ड परीक्षा / केन्द्र (has passed Central Board Examination held in)</span>
-  //             <span class="info-value">Jun-2023</span>
-  //           </div>
-  //           <div class="info-line">
-  //             <span class="info-label">से श्रेणी (with Division)</span>
-  //             <span class="info-value">${result?.grade || 'DISTINCTION'}</span>
-  //           </div>
-  //           <div class="info-line">
-  //             <span class="info-label">परीक्षार्थी के विषयवार प्राप्तांक निम्नलिखित हैं। (Marks obtained by the candidate subject wise are as under)</span>
-  //             <span class="info-value"></span>
-  //           </div>
-  //         </div>
-
-  //         <!-- Marks Table -->
-  //         <table class="marks-table">
-  //           <thead>
-  //             <tr>
-  //               <th>विषय (SUBJECTS)</th>
-  //               <th>विषय कोड (SUBJECT CODE)</th>
-  //               <th>अधिकतम अंक (MAXIMUM MARKS)</th>
-  //               <th>प्राप्तांक (MARKS OBTAINED)</th>
-  //               <th>योग (TOTAL)</th>
-  //               <th>योग शब्दों में (TOTAL IN WORDS)</th>
-  //             </tr>
-  //           </thead>
-  //           <tbody>
-  //             ${result?.subjects?.map((subject, index) => `
-  //               <tr>
-  //                 <td class="subject-cell">${subject.name}</td>
-  //                 <td>FSS400-${(index + 1).toString().padStart(2, '0')}</td>
-  //                 <td>${subject.maxMarks}</td>
-  //                 <td>${subject.obtainedMarks}</td>
-  //                 <td>${subject.obtainedMarks}</td>
-  //                 <td style="font-size: 11px;">${subject.inWords}</td>
-  //               </tr>
-  //             `).join('') || ''}
-  //           </tbody>
-  //         </table>
-
-  //         <!-- Grand Total -->
-  //         <div style="margin: 10px 0; text-align: right; font-weight: bold;">
-  //           कुल योग एवं परिणाम (GRAND TOTAL & RESULT): ${result?.totalMarks || 0} ${result?.obtainedMarks || 0} 568
-  //         </div>
-
-  //         <!-- Grade Scale -->
-  //         <div class="grade-scale">
-  //           <span class="grade-item">AA - Absent</span>
-  //           <span class="grade-item">&lt;35% - Fail</span>
-  //           <span class="grade-item">40% - Third Class</span>
-  //           <span class="grade-item">41% to 59% - Second Class</span>
-  //           <span class="grade-item">60% to 79% - First Class</span>
-  //           <span class="grade-item">&gt;=80% - Distinction</span>
-  //         </div>
-
-  //         <!-- Place/Date and Signature -->
-  //         <div class="place-date">
-  //           <div>स्थान / Place: Chennai</div>
-  //           <div>दिनांक / Date: 28-06-2023</div>
-  //         </div>
-
-  //         <div class="controller">
-  //           Controller of Examination
-  //         </div>
-
-  //         <!-- Print Info -->
-  //         <div style="text-align: center; font-size: 9px; margin-top: 20px; color: #666;">
-  //           This is a computer-generated document. Printed on: ${new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'long', year: 'numeric' })}
-  //         </div>
-  //       </div>
-
-  //       <script>
-  //         window.onload = function() {
-  //           setTimeout(function() { window.print(); }, 500);
-  //           window.onafterprint = function() { setTimeout(function() { window.close(); }, 500); };
-  //         };
-  //       </script>
-  //     </body>
-  //     </html>
-  //   `;
-
-  //   printWindow.document.write(printContent);
-  //   printWindow.document.close();
-  //   setTimeout(() => setIsPrinting(false), 3000);
-  // };
-
+  {
+    /* <FollowUp label="Want the division text to append 'PASSED' automatically?" query="Append 'PASSED' to the division value when grade is provided, or keep it strictly from result.grade."/> */
+  }
   const clearSearch = () => {
     setSearchValue("");
     setResult(null);
