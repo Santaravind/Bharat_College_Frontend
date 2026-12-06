@@ -21,7 +21,7 @@ import toast from "react-hot-toast";
 import { IoLocationSharp } from "react-icons/io5";
 import logo from "../assets/logonobg.png";
 import ISO from "../assets/ISO.png";
-import VRQR from "../assets/VRQR.png";
+import VRQR from "../assets/VRQR.jpeg";
 import Result from "../assets/resultStamp.png";
 import msme from "../assets/msme.png";
 import stamp from "../assets/stamp.png";
