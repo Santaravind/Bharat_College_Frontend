@@ -203,7 +203,7 @@ const Verification = () => {
                 Pusanli, Robertsganj Sonbhadra, Uttar Pradesh, India - 231216
               </p>
               <p className="text-xs text-blue-700 font-medium mt-1 print:text-[10px]">
-                www.bharatechnicalcollege.com | bharatechnicalcollege@gmail.com
+                www.bharatechanicalcollege.com | bharatechnicalcollege@gmail.com
               </p>
             </div>
 
