@@ -293,7 +293,6 @@ const Verification = () => {
                     { label: "Academic Session", value: result.Session || result.session },
                     { label: "Course", value: result["Course Name"] || result.courseName },
                     { label: "College Branch", value: "Bharat Technical College Robertsganj" },
-                    { label: "Certificate Issue Date", value: formatDate(result["Issue Date"] || result.issueDate) },
                   ].map((item, index) => (
                     <div key={index} className="flex justify-between items-center py-2 print:py-1 border-b border-gray-200">
                       <span className="font-semibold text-gray-700">{item.label}:</span>

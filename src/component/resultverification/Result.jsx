@@ -609,7 +609,6 @@ const Result = () => {
       institutionName: "BHARAT TECHNICAL COLLEGE",
       institutionAddress: "Pusauli, Robertsganj, Sonbhadra, Uttar Pradesh - 231216",
       // centreCode: "UP/504",
-      certificateDate: formatDate(data["Issue Date"] || data.issueDate || new Date().toISOString()),
       courseDuration: "ONE YEAR"
     };
 
