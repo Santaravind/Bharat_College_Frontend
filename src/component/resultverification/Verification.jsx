@@ -203,7 +203,7 @@ const Verification = () => {
                 Pusanli, Robertsganj Sonbhadra, Uttar Pradesh, India - 231216
               </p>
               <p className="text-xs text-blue-700 font-medium mt-1 print:text-[10px]">
-                www.bharatechnicalcollege.com | bharatechnicalcollege@gmail.com
+                www.bharatechanicalcollege.com | bharatechnicalcollege@gmail.com
               </p>
             </div>
 
@@ -293,7 +293,6 @@ const Verification = () => {
                     { label: "Academic Session", value: result.Session || result.session },
                     { label: "Course", value: result["Course Name"] || result.courseName },
                     { label: "College Branch", value: "Bharat Technical College Robertsganj" },
-                    { label: "Certificate Issue Date", value: formatDate(result["Issue Date"] || result.issueDate) },
                   ].map((item, index) => (
                     <div key={index} className="flex justify-between items-center py-2 print:py-1 border-b border-gray-200">
                       <span className="font-semibold text-gray-700">{item.label}:</span>
